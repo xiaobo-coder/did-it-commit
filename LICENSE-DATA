@@ -1,0 +1,19 @@
+Data and documentation license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Xiaobo Chen
+
+Unless a file states otherwise, the data and documentation in this repository (JSON, CSV, .dat and .tex files,
+README.md and other Markdown files) are licensed under CC BY 4.0. The code (.py and .sh files) is licensed under
+the MIT License in LICENSE.
+
+You are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform and
+build upon the material) for any purpose, even commercially, under the following term: Attribution - you must give
+appropriate credit, provide a link to the license, and indicate if changes were made.
+
+Suggested attribution: Xiaobo Chen, "DidItCommit: diagnosability checking for agent tool contracts" artifact,
+https://github.com/xiaobo-coder/did-it-commit, CC BY 4.0.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party material: contract labels describe public third-party MCP servers (MIT or Apache-2.0; listed per server
+in lint-001/contracts.py). Short quoted phrases in evidence fields remain under their original licenses.

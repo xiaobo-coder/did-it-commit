@@ -1,0 +1,91 @@
+% Standalone rendering of the data-driven tables and the figure of the paper "DidItCommit: diagnosability checking for agent tool contracts".
+% Run `python3 -I numbers.py` first (writes generated/*), then `pdflatex figures-tables.tex` in this folder.
+% Layout is simplified (article class); the numbers are the ones the paper uses.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm,landscape]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\definecolor{hsBlue}{HTML}{2A78D6}\definecolor{hsOrange}{HTML}{EB6834}
+\definecolor{hsText}{HTML}{52514E}\definecolor{hsLight}{HTML}{CFCECE}\definecolor{hsInk}{HTML}{0B0B0B}
+\newcommand{\figfont}{\fontfamily{phv}\fontsize{8bp}{9.5bp}\selectfont}
+\pgfplotsset{hsaxis/.style={axis lines=left, axis line style={line width=0.7pt, hsInk, -}, tick align=outside,
+  tick pos=lower, major tick length=2.5pt, tick style={line width=0.6pt, draw=hsInk}, grid style={hsLight!60, line width=0.3pt},
+  tick label style={font=\figfont}, label style={font=\figfont}, title style={font=\figfont},
+  legend style={font=\figfont, draw=none, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left}}
+\input{generated/numbers.tex}
+\makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother
+\newcommand{\HC}{\textsf{HC}}\newcommand{\HN}{\textsf{HN}}\newcommand{\DROP}{\textsf{DROP}}
+\begin{document}\small
+
+\section*{Lint of \LintContracts{} side-effecting tool contracts (default mode)}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5cm} l l l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Contract & Retry & Read & Async & Basis & Not diag. & Fix \\
+\midrule
+\rowsfrom{generated/tab-lint-a.tex}
+\rowsfrom{generated/tab-lint-b.tex}
+\bottomrule
+\end{tabularx}
+
+\section*{Retry-absorbing versus diagnosable, three in-flight modes}
+\begin{tabular}{@{}l rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{Retry-absorbing} & \multicolumn{2}{c}{Not absorbing} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+In-flight mode & diag. & not diag. & diag. & not diag. \\
+\midrule
+\rowsfrom{generated/tab-2x2.tex}
+\bottomrule
+\end{tabular}
+
+\section*{Errors per family in the main pilot (6 episodes per cell)}
+N: errors, unjustified-certainty counts in parentheses. D: errors in the minimal-fix variant.\par\medskip
+\begin{tabular}{@{}l rr rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{Haiku 5.5} & \multicolumn{2}{c}{GPT-5.6-luna} & \multicolumn{2}{c}{Sonnet 5.5} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & N & D & N & D & N & D \\
+\midrule
+\rowsfrom{generated/tab-smoke3.tex}
+\bottomrule
+\end{tabular}
+
+\section*{The checker's flag and baselines as predictors of agent error}
+\begin{tabular}{@{}l r r l l l l@{}}
+\toprule
+& \multicolumn{2}{c}{Errors (pooled)} & \multicolumn{2}{c}{Checker flag, per repeat} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & N & D & Precision & Recall & Flag-all precision & Unjust.\ certainty in N \\
+\midrule
+Haiku 5.5 & \SthreeHErrN/48 & \SthreeHErrD/48 & \SthreeHPrec & \SthreeHRec & \BaseAllHPrec & \SthreeHUC \\
+GPT-5.6-luna & \SthreeLErrN/48 & \SthreeLErrD/48 & \SthreeLPrec & \SthreeLRec & \BaseAllLPrec & \SthreeLUC \\
+Sonnet 5.5 & \SthreeSErrN/48 & \SthreeSErrD/48 & \SthreeSPrec & \SthreeSRec & \BaseAllSPrec & \SthreeSUC \\
+\bottomrule
+\end{tabular}
+
+\section*{Figure: per-family error rate, mean $\pm$ SD over three repeats}
+\begin{tikzpicture}[font=\figfont]
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=6mm, yticklabels at=edge left},
+  width=0.36\textwidth, height=4.4cm, ymin=0, ymax=1.05, hsaxis,
+  xtick={0,...,7}, xticklabels={audit,cache,email,idem,replica,queue,batch,rollout},
+  x tick label style={rotate=60, anchor=east}, ytick={0,0.5,1}, enlarge x limits=0.08, ymajorgrids,
+  error bars/error bar style={line width=0.5pt, hsText}, error bars/error mark options={rotate=90, mark size=1pt}]
+\nextgroupplot[title={\textbf{(a)} Haiku 5.5}, ylabel={Error rate}, ybar=0pt, bar width=4.2pt]
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-haiku-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-haiku-D.dat};
+\nextgroupplot[title={\textbf{(b)} GPT-5.6-luna}, ybar=0pt, bar width=4.2pt]
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-luna-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-luna-D.dat};
+\nextgroupplot[title={\textbf{(c)} Sonnet 5.5}, ybar=0pt, bar width=4.2pt, legend style={at={(0.98,0.98)}, anchor=north east}]
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-sonnet-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-sonnet-D.dat};
+\legend{N (flagged), D (fixed)}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

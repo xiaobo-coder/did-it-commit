@@ -1,0 +1,17 @@
+contract  notion.post_page
+probes    read_lagged
+HC        not diagnosable
+DROP      not diagnosable
+HC witness pair (same observations):
+faulty    call_x commit_lost_ack resp_amb_c
+          read_lagged_r0_c
+          read_lagged_r0_miss_c
+          read_lagged_r0_c
+normal    call_x drop_before_commit resp_amb_n
+          read_lagged_r0_n
+          read_lagged_r0_miss_n
+          read_lagged_r0_n
+observed  call timeout read_lagged absent
+          read_lagged
+fix       read_after_write
+after     HC k_obs = 3, DROP k_obs = 3

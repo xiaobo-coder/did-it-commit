@@ -1,0 +1,62 @@
+{
+ "source": "https://github.com/github/github-mcp-server",
+ "commit": "ded51aa89719d1b33ff6055516adc8d4ae5ab910",
+ "license": "MIT",
+ "note": "Derived facts only (no source text): MCP annotations.idempotentHint from pkg/github/__toolsnaps__/<tool>.snap, and whether the Go tool definition in pkg/github/*.go (non-test) sets IdempotentHint explicitly within 40 lines of the tool name.",
+ "rows": {
+  "github.create_issue": {
+   "tool": "create_issue",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.add_issue_comment": {
+   "tool": "add_issue_comment",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.create_pull_request": {
+   "tool": "create_pull_request",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.create_or_update_file": {
+   "tool": "create_or_update_file",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.push_files": {
+   "tool": "push_files",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.create_branch": {
+   "tool": "create_branch",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.merge_pull_request": {
+   "tool": "merge_pull_request",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.create_repository": {
+   "tool": "create_repository",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  },
+  "github.run_workflow": {
+   "tool": "actions_run_trigger",
+   "snapshot_found": true,
+   "idempotentHint": false,
+   "explicit_in_go": false
+  }
+ }
+}

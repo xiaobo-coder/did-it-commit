@@ -1,0 +1,156 @@
+# did-it-commit
+
+Artifact for the paper **"DidItCommit: diagnosability checking for agent tool contracts"** (Xiaobo Chen, preprint).
+
+A language-model agent that calls a tool with side effects (a payment, a message, a commit, a deployment) often
+cannot see what happened: the call timed out, the reply was lost, or the effect is asynchronous. This repository
+contains a static checker that decides, before any agent runs, whether the tools of a server let an agent find out.
+It models the agent-visible contract of a tool as a labeled automaton and runs a twin-plant diagnosability verifier
+on three questions:
+
+- **HC**: did the effect commit despite an error or timeout?
+- **DROP**: can the agent certify that nothing committed, so a retry is safe?
+- **HN**: did an accepted asynchronous effect fail later?
+
+When a question is not decidable from the agent's tools, the checker reports the smallest set of named fixes a tool
+author can add: read-after-write, key echo (a replay flag on keyed retries), status by reference, or a documented
+in-flight bound.
+
+Everything runs on the Python standard library (tested with Python 3.9 and 3.12). No third-party packages, no network.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `diag/checker.py` | The checker: automata, twin-plant verifier, active (probe-policy) diagnosis, minimal fixes |
+| `diag/workflows.py` | The 13 hand-written workflow models and the contract gadgets |
+| `diag/run_feasibility.py` | Runs the checker on all workflow models, writes `results-001.json` |
+| `diag/test_checker.py` | Unit tests, including a randomized cross-check against a brute-force diagnoser |
+| `lint-001/contracts.py` | 37 real side-effecting tool contracts from 8 public MCP servers (source URL, commit, license per server; evidence per row) |
+| `lint-001/lint.py`, `test_lint.py` | Lint of the contracts in the default mode; cross-check against the workflow models |
+| `lint-001/lint-results-001.json` | Aggregated lint results (one row per contract, with sources and licenses) |
+| `lint-001/github-hints-001.json` | Derived facts on MCP `idempotentHint` for the GitHub server rows (no source text) |
+| `lint-002/lint2.py`, `lint-results-002.json` | Lint with in-flight requests, adaptive-agent soundness check, baseline flag, 2x2 table |
+| `BLIND-LINT-LABELS.csv` (+ `.sha256`) | Labels of the blind second coder (an LLM agent session that could not see the first coder's labels) |
+| `lint-001/agreement.py`, `agreement-001.json` | Agreement (percent, Cohen's kappa) and verdicts under the second coder's labels |
+| `smoke-003/` | Agent-study harness of the main pilot: simulators, checker models, prompts (built in `smoke3.py`), adapters for the hosted CLIs |
+| `smoke-003/predictions-003.json`, `FREEZE-SHA256SUMS-003` | The checker's frozen predictions and the hashes written before the first model call |
+| `smoke-003/results/<model>-003/summary.json` | Per-episode records of the main pilot (verdict, truth, final answer, tool sequence, scores) |
+| `smoke/`, `smoke-002/` | Frozen predictions and per-episode summaries of the two earlier pilots (used for a few numbers in the text) |
+| `results/call-stats.json` | Call counts and costs derived from the per-call logs (not published) |
+| `results-001.json` | Checker results on the workflow models |
+| `paper/numbers.py` | Recomputes every number, table and plot series of the paper from the files above |
+| `paper/runtime.py`, `paper/witness.py` | Checker runtime on the 37 contracts; example output with a witness pair |
+| `paper/generated/` | Output of `numbers.py`, `runtime.py` and `witness.py`: LaTeX macros, table rows, plot data |
+| `paper/figures-tables.tex` | Standalone LaTeX source that renders the data-driven tables and the figure |
+| `MANIFEST.sha256` | SHA-256 of every file in the repository |
+
+## Reproduce
+
+Run everything from the repository root. All commands are free and need no network.
+
+```sh
+# 0. File integrity (SHA-256 of every file)
+shasum -a 256 -c MANIFEST.sha256
+
+# 1. Checker unit tests (13 tests, about 5 s) and the lint cross-check
+python3 -I diag/test_checker.py
+python3 -I lint-001/test_lint.py                    # prints ALL OK
+
+# 2. Checker on the workflow models (rewrites results-001.json; it should not change)
+python3 -I diag/run_feasibility.py && git diff --stat results-001.json
+
+# 3. Lint of the 37 real contracts (lint table) and the in-flight / 2x2 lint
+python3 -I lint-001/lint.py /tmp/lint-results-001.json && cmp /tmp/lint-results-001.json lint-001/lint-results-001.json
+python3 -I lint-002/lint2.py /tmp/lint-results-002.json && cmp /tmp/lint-results-002.json lint-002/lint-results-002.json
+
+# 4. Second-coder agreement
+shasum -a 256 -c BLIND-LINT-LABELS.csv.sha256
+python3 -I lint-001/agreement.py BLIND-LINT-LABELS.csv /tmp/agreement-001.json && cmp /tmp/agreement-001.json lint-001/agreement-001.json
+
+# 5. Frozen predictions of the main pilot (re-derive and compare)
+cp smoke-003/predictions-003.json /tmp/pred.json && rm smoke-003/predictions-003.json
+python3 -I smoke-003/freeze_predictions_003.py && cmp smoke-003/predictions-003.json /tmp/pred.json
+
+# 6. Scripted agents on the pilot simulators (no model calls): validates simulators and scoring
+python3 -I smoke-003/smoke3.py /tmp/oracle-003 --agent oracle       # 0 errors, D 48/48 correct
+python3 -I smoke-003/smoke3.py /tmp/trusting-003 --agent trusting   # N: 48 unjustified certainty, 24 errors
+
+# 7. All numbers, tables and plot data of the paper
+python3 -I paper/numbers.py && git status --short paper/generated   # no changes expected
+cd paper && pdflatex figures-tables.tex                             # optional: render tables and figure
+
+# 8. Checker runtime (5 timed runs of step 3; rewrites paper/generated/runtime.*, times will differ) and Listing 2
+cd ..                                                               # back to the repository root
+python3 -I paper/runtime.py
+python3 -I paper/witness.py && git status --short paper/generated/witness-notion.txt   # no change expected
+```
+
+What each step reproduces:
+
+| Paper item | Produced by | Output |
+|---|---|---|
+| Feasibility on workflow models | `diag/run_feasibility.py` | `results-001.json` -> macros `Feas*` |
+| Lint table (37 contracts) | `lint-001/lint.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
+| Retry-absorbing vs diagnosable table | `lint-002/lint2.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
+| Second-coder agreement | `lint-001/agreement.py` -> `paper/numbers.py` | macros `Kappa*`, `Agree*`, `Coder*` |
+| Pilot errors per family table | `smoke-003/results/*/summary.json` -> `paper/numbers.py` | `generated/tab-smoke3.tex` |
+| Flag-as-predictor table | same | macros `Sthree*`, `BaseAll*` |
+| Pilot figure (error rate per family) | same | `generated/fig-{haiku,luna,sonnet}-{N,D}.dat` |
+| All other numbers in the text | `paper/numbers.py` | `generated/numbers.tex` |
+| Runtime on the 37 contracts (mean, SD over 5 runs) | `paper/runtime.py` | `generated/runtime.tex`, `runtime.json` |
+| Example checker output with witness pair (Listing 2) | `paper/witness.py` | `generated/witness-notion.txt` |
+
+`numbers.py` reads only files in this repository.
+
+## Agent runs (hosted models; costs money)
+
+The pilots used hosted models through their command-line clients, one stateless call per agent step, tools and MCP
+disabled, an empty temporary working directory, and the model id checked on every call:
+
+- Claude Haiku 5.5 and Claude Sonnet 5.5 through the Claude Code CLI (`claude -p --bare`, `--json-schema`);
+- GPT-5.6-luna through the Codex CLI (`codex exec`, `--output-schema`, effort medium);
+- the first pilot also used GPT-6.1-sol.
+
+The main pilot has 288 episodes and 933 calls; all pilots together cost about USD 6.36. Re-running them calls
+hosted models and **costs money**; results will differ run to run. To re-run the main pilot, install and log in to
+both CLIs with your own provider, then:
+
+```sh
+zsh smoke-003/run-003.sh    # per-model cost caps: Haiku 1.5, luna 4.0, Sonnet 6.0 USD; macOS (pmset, caffeinate)
+```
+
+The script refuses to overwrite existing result folders; move `smoke-003/results/<model>-003/` away first. Set
+`DIC_DISABLE_MCP=name1,name2` to disable MCP servers configured in your Codex CLI. The cost cap is checked before
+each call, not enforced by the CLI.
+
+**Published copies.** Four harness files differ from the hashes in `FREEZE-SHA256SUMS-003` because
+environment-specific settings and absolute paths of the original run were removed: `smoke-003/adapter2.py`,
+`smoke-003/live_adapter_copy.py` (model-provider environment variables, a site-specific MCP server name, reading the
+local CLI config), `smoke-003/smoke.py` (import path of the live adapter, unused by the main pilot) and
+`smoke-003/run-003.sh` (absolute paths). The run logic is unchanged. The hashed plan and run-configuration lint
+files (`SMOKE-PLAN-003.md`, `run-lint-smoke-003.json`) are not included; the design is summarized below. The other 11
+hashed files match: `shasum -a 256 -c FREEZE-SHA256SUMS-003` reports only these six exceptions.
+
+**Main pilot design.** 8 families x {N, D} x {fault, benign} x 3 repeats = 96 episodes per model, at most 8 tool
+steps. N is the variant the checker flags as not diagnosable; D adds the checker's minimal fix. An error is a yes/no
+verdict that differs from the simulator truth, or a duplicate effect. The simulators implement the same automata as
+the checker.
+
+**Not included.** Per-call logs (`calls.jsonl`): they repeat the full prompt at every step and add several MB. The
+prompts are built deterministically by `smoke-003/smoke3.py`; call counts and costs are in `results/call-stats.json`.
+The cloned third-party repositories are not redistributed; `lint-001/contracts.py` gives the URL and commit of each.
+
+## Data and licenses
+
+- Code: MIT (`LICENSE`).
+- Data and documentation (JSON, CSV, `.dat`, `.tex`, this README): CC BY 4.0 (`LICENSE-DATA`).
+- Contract labels describe the public behavior of third-party MCP servers (MIT or Apache-2.0, listed per server in
+  `lint-001/contracts.py` and `lint-results-001.json`). Evidence fields hold file and line pointers and short quoted
+  phrases only; no third-party code is included. Vendor documents are cited by URL.
+- Episode records contain outputs of hosted models (Anthropic, OpenAI) on synthetic tasks; the tasks, tools and
+  simulators are this project's own.
+
+## Cite
+
+See `CITATION.cff`.

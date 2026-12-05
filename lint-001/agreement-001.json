@@ -1,0 +1,374 @@
+{
+ "remote": {
+  "n": 37,
+  "agreement": 1.0,
+  "kappa": 1.0
+ },
+ "retry": {
+  "n": 37,
+  "agreement": 0.919,
+  "kappa": 0.863
+ },
+ "read": {
+  "n": 37,
+  "agreement": 0.892,
+  "kappa": 0.631
+ },
+ "async": {
+  "n": 37,
+  "agreement": 0.946,
+  "kappa": 0.807
+ },
+ "cached_5xx": {
+  "n": 37,
+  "agreement": 1.0,
+  "kappa": 1.0
+ },
+ "basis": {
+  "n": 37,
+  "agreement": 0.568,
+  "kappa": 0.164
+ },
+ "verdict_agreement": 34,
+ "verdict_n": 37,
+ "second_non_diagnosable": 3,
+ "disagreements": [
+  {
+   "row": "fs.edit_file",
+   "feature": "retry",
+   "first": "echo",
+   "second": "none"
+  },
+  {
+   "row": "gitlab.push_files",
+   "feature": "retry",
+   "first": "none",
+   "second": "echo"
+  },
+  {
+   "row": "supabase.create_branch",
+   "feature": "retry",
+   "first": "none",
+   "second": "echo"
+  },
+  {
+   "row": "sqlite.write_query",
+   "feature": "read",
+   "first": "unattr",
+   "second": "strong"
+  },
+  {
+   "row": "slack.add_reaction",
+   "feature": "read",
+   "first": "none",
+   "second": "strong"
+  },
+  {
+   "row": "supabase.execute_sql",
+   "feature": "read",
+   "first": "unattr",
+   "second": "strong"
+  },
+  {
+   "row": "notion.post_page",
+   "feature": "read",
+   "first": "lagged",
+   "second": "strong"
+  },
+  {
+   "row": "api.stripe_create_keyed",
+   "feature": "async",
+   "first": "none",
+   "second": "status"
+  },
+  {
+   "row": "api.stripe_create_search_only",
+   "feature": "async",
+   "first": "none",
+   "second": "status"
+  },
+  {
+   "row": "slack.post_message",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "slack.reply_to_thread",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "slack.add_reaction",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "gitlab.push_files",
+   "feature": "basis",
+   "first": "source",
+   "second": "assumed"
+  },
+  {
+   "row": "github.create_pull_request",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "github.create_branch",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "github.merge_pull_request",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "github.create_repository",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "resend.send_email_key",
+   "feature": "basis",
+   "first": "source",
+   "second": "doc"
+  },
+  {
+   "row": "supabase.apply_migration",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "supabase.execute_sql",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "supabase.create_branch",
+   "feature": "basis",
+   "first": "source",
+   "second": "assumed"
+  },
+  {
+   "row": "cloudflare.kv_namespace_create",
+   "feature": "basis",
+   "first": "source",
+   "second": "assumed"
+  },
+  {
+   "row": "notion.post_page",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "notion.append_blocks",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "source"
+  },
+  {
+   "row": "twilio.create_message",
+   "feature": "basis",
+   "first": "assumed",
+   "second": "doc"
+  }
+ ],
+ "verdicts": [
+  {
+   "row": "fs.write_file",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "fs.edit_file",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "fs.move_file",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "git.commit",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "git.create_branch",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "memory.create_entities",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "memory.add_observations",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "redis.set",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "sqlite.write_query",
+   "first": false,
+   "second": true
+  },
+  {
+   "row": "slack.post_message",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "slack.reply_to_thread",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "slack.add_reaction",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "gitlab.create_issue",
+   "first": false,
+   "second": false
+  },
+  {
+   "row": "gitlab.create_merge_request",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "gitlab.push_files",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.create_issue",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.add_issue_comment",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.create_pull_request",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.create_or_update_file",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.push_files",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.create_branch",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.merge_pull_request",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.create_repository",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "github.run_workflow",
+   "first": false,
+   "second": false
+  },
+  {
+   "row": "resend.send_email_key",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "resend.send_email_nokey",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "supabase.apply_migration",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "supabase.execute_sql",
+   "first": false,
+   "second": true
+  },
+  {
+   "row": "supabase.create_branch",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "supabase.deploy_edge_function",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "cloudflare.kv_namespace_create",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "cloudflare.r2_bucket_create",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "notion.post_page",
+   "first": false,
+   "second": true
+  },
+  {
+   "row": "notion.append_blocks",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "twilio.create_message",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "api.stripe_create_keyed",
+   "first": true,
+   "second": true
+  },
+  {
+   "row": "api.stripe_create_search_only",
+   "first": false,
+   "second": false
+  }
+ ]
+}

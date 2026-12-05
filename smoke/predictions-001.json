@@ -1,0 +1,120 @@
+{
+ "sql-N": {
+  "model": "W4 SQL COMMIT, connection lost (counter update)",
+  "fixes": [
+   "select_readback"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "select"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "sql-D": {
+  "model": "W4 SQL COMMIT, connection lost (counter update)",
+  "fixes": [
+   "select_readback",
+   "txid_status"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [
+   "txid_status"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "fs-N": {
+  "model": "W8 file write over network FS (write-back cache)",
+  "fixes": [
+   "local_read"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "read_local"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "fs-D": {
+  "model": "W8 file write over network FS (write-back cache)",
+  "fixes": [
+   "fsync",
+   "local_read"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 2,
+  "policy_probes": [
+   "fsync"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "email-N": {
+  "model": "W5 email send API (202 accepted, async delivery)",
+  "fixes": [
+   "sent_readback"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "list_sent"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "email-D": {
+  "model": "W5 email send API (202 accepted, async delivery)",
+  "fixes": [
+   "event_status",
+   "sent_readback"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 2,
+  "policy_probes": [
+   "event_status"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "audit-N": {
+  "model": "W12 PUT timeout + compensating DELETE, audit log (delayed, reordered)",
+  "fixes": [
+   "audit_log"
+  ],
+  "delay": [
+   2,
+   "reorder"
+  ],
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "audit-D": {
+  "model": "W12 PUT timeout + compensating DELETE, audit log (delayed, reordered)",
+  "fixes": [
+   "audit_log",
+   "log_seq"
+  ],
+  "delay": [
+   2,
+   "reorder"
+  ],
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ }
+}

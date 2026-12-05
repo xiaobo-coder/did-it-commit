@@ -1,0 +1,19 @@
+\texttt{fs.\allowbreak{}write\_\allowbreak{}file} & absorbed & strong & -- & source & -- & -- \\
+\texttt{fs.\allowbreak{}edit\_\allowbreak{}file} & echo & strong & -- & source & -- & -- \\
+\texttt{fs.\allowbreak{}move\_\allowbreak{}file} & echo & strong & -- & source & -- & -- \\
+\texttt{git.\allowbreak{}commit} & echo & strong & -- & source & -- & -- \\
+\texttt{git.\allowbreak{}create\_\allowbreak{}branch} & echo & strong & -- & source & -- & -- \\
+\texttt{memory.\allowbreak{}create\_\allowbreak{}entities} & echo & strong & -- & source & -- & -- \\
+\texttt{memory.\allowbreak{}add\_\allowbreak{}observations} & echo & strong & -- & source & -- & -- \\
+\texttt{redis.\allowbreak{}set} & absorbed & strong & -- & source & -- & -- \\
+\texttt{sqlite.\allowbreak{}write\_\allowbreak{}query} & none & unattr & -- & source & HC, DROP & key echo or read-after-write \\
+\texttt{slack.\allowbreak{}post\_\allowbreak{}message} & none & strong & -- & assumed & -- & -- \\
+\texttt{slack.\allowbreak{}reply\_\allowbreak{}to\_\allowbreak{}thread} & none & strong & -- & assumed & -- & -- \\
+\texttt{slack.\allowbreak{}add\_\allowbreak{}reaction} & echo & none & -- & source & -- & -- \\
+\texttt{gitlab.\allowbreak{}create\_\allowbreak{}issue} & none & none & -- & source & HC, DROP & key echo or read-after-write \\
+\texttt{gitlab.\allowbreak{}create\_\allowbreak{}merge\_\allowbreak{}request} & echo & none & -- & assumed & -- & -- \\
+\texttt{gitlab.\allowbreak{}push\_\allowbreak{}files} & none & strong & -- & source & -- & -- \\
+\texttt{github.\allowbreak{}create\_\allowbreak{}issue} & none & strong & -- & source & -- & -- \\
+\texttt{github.\allowbreak{}add\_\allowbreak{}issue\_\allowbreak{}comment} & none & strong & -- & source & -- & -- \\
+\texttt{github.\allowbreak{}create\_\allowbreak{}pull\_\allowbreak{}request} & echo & strong & -- & source & -- & -- \\
+\texttt{github.\allowbreak{}create\_\allowbreak{}or\_\allowbreak{}update\_\allowbreak{}file} & echo & strong & -- & source & -- & -- \\

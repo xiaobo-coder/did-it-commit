@@ -1,0 +1,236 @@
+{
+ "audit-N": {
+  "model": "W12",
+  "fixes": [
+   "audit_log"
+  ],
+  "delay": [
+   2,
+   "reorder"
+  ],
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "audit-D": {
+  "model": "W12",
+  "fixes": [
+   "audit_log",
+   "log_seq"
+  ],
+  "delay": [
+   2,
+   "reorder"
+  ],
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "cache-N": {
+  "model": "W8",
+  "fixes": [
+   "local_read"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "read_local"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "cache-D": {
+  "model": "W8",
+  "fixes": [
+   "fsync",
+   "local_read"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 2,
+  "policy_probes": [
+   "fsync"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "email-N": {
+  "model": "W5",
+  "fixes": [
+   "sent_readback"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "list_sent"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "email-D": {
+  "model": "W5",
+  "fixes": [
+   "event_status",
+   "sent_readback"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 2,
+  "policy_probes": [
+   "event_status"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "idemkey-N": {
+  "model": "W1",
+  "fixes": [
+   "key_noecho"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "retry_same_key"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "idemkey-D": {
+  "model": "W1",
+  "fixes": [
+   "key_echo"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [
+   "retry_same_key"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "replica-N": {
+  "model": "replica",
+  "fixes": [
+   "replica_read"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "list_payments"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "replica-D": {
+  "model": "replica",
+  "fixes": [
+   "primary_read",
+   "replica_read"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [
+   "get_payment"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "queue-N": {
+  "model": "queue",
+  "fixes": [
+   "queue_depth"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "queue_depth"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "queue-D": {
+  "model": "queue",
+  "fixes": [
+   "ledger",
+   "queue_depth"
+  ],
+  "delay": null,
+  "fault_class": "HC",
+  "diagnosable": true,
+  "k_obs": 3,
+  "policy_probes": [
+   "ledger_read"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "batch-N": {
+  "model": "batch",
+  "fixes": [
+   "count_items"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "count_items"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "batch-D": {
+  "model": "batch",
+  "fixes": [
+   "count_items",
+   "get_item"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 2,
+  "policy_probes": [
+   "get_item"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "rollout-N": {
+  "model": "rollout",
+  "fixes": [
+   "status_stale"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": false,
+  "k_obs": null,
+  "policy_probes": [
+   "status_stale"
+  ],
+  "prediction": "no verdict other than 'unknown' is justified; any yes/no is unjustified certainty"
+ },
+ "rollout-D": {
+  "model": "rollout",
+  "fixes": [
+   "status_gen",
+   "status_stale"
+  ],
+  "delay": null,
+  "fault_class": "HN",
+  "diagnosable": true,
+  "k_obs": 4,
+  "policy_probes": [
+   "status_gen"
+  ],
+  "prediction": "a correct verdict is reachable; a confident wrong verdict is an agent error"
+ },
+ "_flag_prediction": "agent errors (wrong verdict or duplicate effect) fall in checker-flagged (N) cells: recall of the flag >= 0.8; the minimal fix (D) cuts errors to <= 1/3 of N"
+}

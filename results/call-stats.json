@@ -1,0 +1,29 @@
+{
+ "note": "Derived from the per-call logs of the runs (calls.jsonl, not published: they repeat the full prompt at every step). calls = number of model calls; usd = sum of the per-call cost reported by the CLI.",
+ "runs": {
+  "smoke-003/results/haiku-003": {
+   "calls": 328,
+   "usd": 0.121471
+  },
+  "smoke-003/results/luna-003": {
+   "calls": 247,
+   "usd": 2.041328
+  },
+  "smoke-003/results/sonnet-003": {
+   "calls": 358,
+   "usd": 1.928068
+  },
+  "smoke-002/results/aborted-a/luna-002": {
+   "calls": 8,
+   "usd": 0.071737
+  },
+  "smoke-002/results/aborted-a/haiku-002": {
+   "calls": 6,
+   "usd": 0.002164
+  },
+  "smoke-002/results/aborted-a/devcheck-b-luna-partial": {
+   "calls": 2,
+   "usd": 0.016556
+  }
+ }
+}

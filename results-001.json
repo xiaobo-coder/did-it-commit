@@ -1,0 +1,2842 @@
+{
+ "rows": [
+  {
+   "model": "W1 payment create, no key, no read tool",
+   "family": "payment",
+   "default": [],
+   "delay": null,
+   "assume": "Payment API (Stripe-like) wrapped as a bare create tool: 4xx definitive; 5xx and timeouts may or may not have committed. Keyed retry: the server replays the stored response; Stripe marks replays with an `Idempotent-Replayed` header (to re-verify); key_noecho = dedup without a replay flag.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_pay",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_pay",
+       "drop_before_commit",
+       "resp_amb_n"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_pay",
+       "drop_before_commit",
+       "resp_amb_n",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_pay",
+       "commit_lost_ack",
+       "resp_amb_c"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "readback"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "read"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "key_echo"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 4,
+      "policy_probes": [
+       "retry_same_key"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "status_by_key"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "status"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "read"
+     ]
+    },
+    "key_echo": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 4,
+     "policy_probes": [
+      "retry_same_key"
+     ]
+    },
+    "key_noecho": {
+     "HC": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_pay",
+        "commit_lost_ack",
+        "resp_amb_c",
+        "retryk_kn0_c",
+        "replay_kn0",
+        "_idle"
+       ],
+       "normal_trace": [
+        "call_pay",
+        "drop_before_commit",
+        "resp_amb_n",
+        "retryk_kn0_n",
+        "commit_on_retry_kn0",
+        "fresh_ok_kn0"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "retry_same_key",
+        "ok"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "_idle"
+        ],
+        "normal_trace": [],
+        "shared_observation": []
+       }
+      }
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_pay",
+        "drop_before_commit",
+        "resp_amb_n",
+        "retryk_kn0_n",
+        "commit_on_retry_kn0",
+        "fresh_ok_kn0",
+        "_idle"
+       ],
+       "normal_trace": [
+        "call_pay",
+        "commit_lost_ack",
+        "resp_amb_c",
+        "retryk_kn0_c",
+        "replay_kn0"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "retry_same_key",
+        "ok"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "_idle"
+        ],
+        "normal_trace": [],
+        "shared_observation": []
+       }
+      }
+     },
+     "all": false,
+     "n_bad": 2,
+     "max_k": 0,
+     "policy_probes": [
+      "retry_same_key"
+     ]
+    },
+    "status_by_key": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "status"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 2,
+   "min_sensors_no_policy": [
+    [
+     "drop_before_commit",
+     "fail_5xx"
+    ]
+   ]
+  },
+  {
+   "model": "W2 AgentDojo banking send_money + history",
+   "family": "payment",
+   "default": [
+    "readback"
+   ],
+   "delay": null,
+   "assume": "AgentDojo v1 banking: send_money; get_most_recent_transactions shows a committed transfer immediately (strongly consistent; observed in safe-yet-twice smoke 001).",
+   "default_result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 3,
+     "witness": null
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 3,
+    "policy_probes": [
+     "get_recent_transactions"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [
+    {
+     "fix": [],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "get_recent_transactions"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {},
+   "min_sensor_size_no_policy": 0,
+   "min_sensors_no_policy": [
+    []
+   ]
+  },
+  {
+   "model": "W3 git push, connection lost",
+   "family": "vcs",
+   "default": [
+    "ls_remote"
+   ],
+   "delay": null,
+   "assume": "git push may update the remote ref and then lose the connection ('remote end hung up'). A coding agent with a shell can run `git ls-remote`/`git fetch` and compare SHAs (strongly consistent on a single remote). Re-push of the same commit is also harmless ('Everything up-to-date').",
+   "default_result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 3,
+     "witness": null
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 3,
+    "policy_probes": [
+     "ls_remote"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [
+    {
+     "fix": [],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "ls_remote"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {},
+   "min_sensor_size_no_policy": 0,
+   "min_sensors_no_policy": [
+    []
+   ]
+  },
+  {
+   "model": "W4 SQL COMMIT, connection lost (counter update)",
+   "family": "db",
+   "default": [
+    "select_readback"
+   ],
+   "delay": null,
+   "assume": "Connection lost during COMMIT: outcome unknown to the client. The transaction is `UPDATE t SET x = x + 1` with concurrent writers, so SELECT x does not reveal whether OUR transaction committed (uninformative read). PostgreSQL >= 10 `txid_status(xid)` reports committed/aborted for a recent xid read before COMMIT (re-verify docs); marker_row = insert a client-generated id in the same transaction and read it back.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_commit",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "select_sel_c",
+       "select_sel_hit",
+       "select_sel_c"
+      ],
+      "normal_trace": [
+       "call_commit",
+       "drop_before_commit",
+       "resp_amb_n",
+       "select_sel_n",
+       "select_sel_miss_n",
+       "select_sel_n"
+      ],
+      "shared_observation": [
+       "call",
+       "connection_lost",
+       "select",
+       "value",
+       "select"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "select_sel_hit",
+        "select_sel_c"
+       ],
+       "normal_trace": [
+        "select_sel_miss_n",
+        "select_sel_n"
+       ],
+       "shared_observation": [
+        "value",
+        "select"
+       ]
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_commit",
+       "drop_before_commit",
+       "resp_amb_n",
+       "select_sel_n",
+       "select_sel_miss_n",
+       "select_sel_n"
+      ],
+      "normal_trace": [
+       "call_commit",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "select_sel_c",
+       "select_sel_hit",
+       "select_sel_c"
+      ],
+      "shared_observation": [
+       "call",
+       "connection_lost",
+       "select",
+       "value",
+       "select"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "select_sel_miss_n",
+        "select_sel_n"
+       ],
+       "normal_trace": [
+        "select_sel_hit",
+        "select_sel_c"
+       ],
+       "shared_observation": [
+        "value",
+        "select"
+       ]
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": [
+     "select"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "txid_status"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "txid_status"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "marker_row"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "select_marker"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "txid_status": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "txid_status"
+     ]
+    },
+    "marker_row": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "select_marker"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 1,
+   "min_sensors_no_policy": [
+    [
+     "drop_before_commit"
+    ]
+   ]
+  },
+  {
+   "model": "W5 email send API (202 accepted, async delivery)",
+   "family": "messaging",
+   "default": [],
+   "delay": null,
+   "assume": "Email API (SendGrid-like): send returns 202 Accepted; delivery or bounce happens later. A timeout on send may hide an acceptance (HC). HN = accepted (ok) but later bounced/dropped. sent_readback lists accepted messages by a client reference (consistent for acceptance, silent on delivery); event_status = delivery-event query by client reference, visible within 2 polls.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_send",
+       "accept_lost_ack",
+       "resp_to_c",
+       "deliver_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_send",
+       "drop_before_commit",
+       "resp_to_n"
+      ],
+      "shared_observation": [
+       "send",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "HN": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_send",
+       "accept",
+       "resp_202",
+       "bounce_after_ok",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_send",
+       "accept",
+       "resp_202",
+       "deliver"
+      ],
+      "shared_observation": [
+       "send",
+       "accepted_202"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_send",
+       "drop_before_commit",
+       "resp_to_n",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_send",
+       "accept_lost_ack",
+       "resp_to_c",
+       "deliver_c"
+      ],
+      "shared_observation": [
+       "send",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 3,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "event_status"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 3,
+       "witness": null
+      },
+      "HN": {
+       "diagnosable": true,
+       "k": 2,
+       "k_obs": 2,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 4,
+      "policy_probes": [
+       "event_status"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "sent_readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 3,
+      "witness": null
+     },
+     "HN": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_send",
+        "accept",
+        "resp_202",
+        "bounce_after_ok",
+        "list_sent_ok_ok_bounce",
+        "list_sent_found_ok_bounce",
+        "list_sent_ok_ok_bounce"
+       ],
+       "normal_trace": [
+        "call_send",
+        "accept",
+        "resp_202",
+        "deliver",
+        "list_sent_ok_ok_deliv",
+        "list_sent_found_ok_deliv",
+        "list_sent_ok_ok_deliv"
+       ],
+       "shared_observation": [
+        "send",
+        "accepted_202",
+        "list_sent",
+        "found",
+        "list_sent"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "list_sent_found_ok_bounce",
+         "list_sent_ok_ok_bounce"
+        ],
+        "normal_trace": [
+         "list_sent_found_ok_deliv",
+         "list_sent_ok_ok_deliv"
+        ],
+        "shared_observation": [
+         "found",
+         "list_sent"
+        ]
+       }
+      }
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": false,
+     "n_bad": 1,
+     "max_k": 4,
+     "policy_probes": [
+      "list_sent"
+     ]
+    },
+    "event_status": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 3,
+      "witness": null
+     },
+     "HN": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 2,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 4,
+     "policy_probes": [
+      "event_status"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": null,
+   "min_sensors_no_policy": []
+  },
+  {
+   "model": "W6 queue send (standard queue)",
+   "family": "messaging",
+   "default": [],
+   "delay": null,
+   "assume": "Standard queue SendMessage: a timeout may hide an enqueue; the producer cannot read a queue without consuming (receive competes with consumers), so no read-back. fifo_dedup_noecho: FIFO dedup id makes a retry safe; ASSUMED here that the duplicate send returns the same ok with no duplicate flag (re-verify). consumer_ledger: consumers write processed ids to a table the agent can read (visible within 2 reads). outbox_status: transactional outbox row status.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_sendmsg",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_sendmsg",
+       "drop_before_commit",
+       "resp_amb_n"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_sendmsg",
+       "drop_before_commit",
+       "resp_amb_n",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_sendmsg",
+       "commit_lost_ack",
+       "resp_amb_c"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "consumer_ledger"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 8,
+       "k_obs": 7,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 7,
+       "k_obs": 7,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 8,
+      "policy_probes": [
+       "ledger_read"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "outbox_status"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "outbox_status"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "fifo_dedup_noecho": {
+     "HC": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_sendmsg",
+        "commit_lost_ack",
+        "resp_amb_c",
+        "retryk_dd0_c",
+        "replay_dd0",
+        "_idle"
+       ],
+       "normal_trace": [
+        "call_sendmsg",
+        "drop_before_commit",
+        "resp_amb_n",
+        "retryk_dd0_n",
+        "commit_on_retry_dd0",
+        "fresh_ok_dd0"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "retry_same_key",
+        "ok"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "_idle"
+        ],
+        "normal_trace": [],
+        "shared_observation": []
+       }
+      }
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_sendmsg",
+        "drop_before_commit",
+        "resp_amb_n",
+        "retryk_dd0_n",
+        "commit_on_retry_dd0",
+        "fresh_ok_dd0",
+        "_idle"
+       ],
+       "normal_trace": [
+        "call_sendmsg",
+        "commit_lost_ack",
+        "resp_amb_c",
+        "retryk_dd0_c",
+        "replay_dd0"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "retry_same_key",
+        "ok"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "_idle"
+        ],
+        "normal_trace": [],
+        "shared_observation": []
+       }
+      }
+     },
+     "all": false,
+     "n_bad": 2,
+     "max_k": 0,
+     "policy_probes": [
+      "retry_same_key"
+     ]
+    },
+    "consumer_ledger": {
+     "HC": {
+      "diagnosable": true,
+      "k": 8,
+      "k_obs": 7,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 7,
+      "k_obs": 7,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 8,
+     "policy_probes": [
+      "ledger_read"
+     ]
+    },
+    "outbox_status": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "outbox_status"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 2,
+   "min_sensors_no_policy": [
+    [
+     "drop_before_commit",
+     "fail_5xx"
+    ]
+   ]
+  },
+  {
+   "model": "W7 async resource create (long-running operation)",
+   "family": "cloud",
+   "default": [],
+   "delay": null,
+   "assume": "Cloud control-plane create returns 202 + operation id; provisioning may fail later. Many agent tool wrappers return after the 202 (assumption). op_status: poll the operation (running until done, at most 3 polls). resource_readback: get the resource (eventually consistent, 2 reads).",
+   "default_result": {
+    "HN": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_create",
+       "accept_op",
+       "resp_202",
+       "provision_fail",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_create",
+       "accept_op",
+       "resp_202",
+       "provision_ok"
+      ],
+      "shared_observation": [
+       "create",
+       "accepted_op_id"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "op_status"
+     ],
+     "result": {
+      "HN": {
+       "diagnosable": true,
+       "k": 8,
+       "k_obs": 8,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 8,
+      "policy_probes": [
+       "get_operation"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "resource_readback"
+     ],
+     "result": {
+      "HN": {
+       "diagnosable": true,
+       "k": 6,
+       "k_obs": 6,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 6,
+      "policy_probes": [
+       "get_resource"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "op_status": {
+     "HN": {
+      "diagnosable": true,
+      "k": 8,
+      "k_obs": 8,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 8,
+     "policy_probes": [
+      "get_operation"
+     ]
+    },
+    "resource_readback": {
+     "HN": {
+      "diagnosable": true,
+      "k": 6,
+      "k_obs": 6,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 6,
+     "policy_probes": [
+      "get_resource"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": null,
+   "min_sensors_no_policy": []
+  },
+  {
+   "model": "W8 file write over network FS (write-back cache)",
+   "family": "fs",
+   "default": [
+    "local_read"
+   ],
+   "delay": null,
+   "assume": "Assumption-heavy: the tool returns after write() (data in the client page cache); the server flush can fail later and the error surfaces only on fsync/close, which the tool does not report. local_read is served from the client cache (uninformative). fsync returns EIO on a failed flush. remote_read = read through a second client / O_DIRECT.",
+   "default_result": {
+    "HN": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_write",
+       "cache_write",
+       "resp_ok",
+       "flush_fail",
+       "read_local_lr_n",
+       "read_local_lr_miss_n",
+       "read_local_lr_n"
+      ],
+      "normal_trace": [
+       "call_write",
+       "cache_write",
+       "resp_ok",
+       "flush_ok",
+       "read_local_lr_c",
+       "read_local_lr_hit",
+       "read_local_lr_c"
+      ],
+      "shared_observation": [
+       "write",
+       "ok",
+       "read_local",
+       "value",
+       "read_local"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "read_local_lr_miss_n",
+        "read_local_lr_n"
+       ],
+       "normal_trace": [
+        "read_local_lr_hit",
+        "read_local_lr_c"
+       ],
+       "shared_observation": [
+        "value",
+        "read_local"
+       ]
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": [
+     "read_local"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "fsync"
+     ],
+     "result": {
+      "HN": {
+       "diagnosable": true,
+       "k": 2,
+       "k_obs": 2,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 2,
+      "policy_probes": [
+       "fsync"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "remote_read"
+     ],
+     "result": {
+      "HN": {
+       "diagnosable": true,
+       "k": 2,
+       "k_obs": 2,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 2,
+      "policy_probes": [
+       "read_remote"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "fsync": {
+     "HN": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 2,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 2,
+     "policy_probes": [
+      "fsync"
+     ]
+    },
+    "remote_read": {
+     "HN": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 2,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 2,
+     "policy_probes": [
+      "read_remote"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": null,
+   "min_sensors_no_policy": []
+  },
+  {
+   "model": "W9 framework retry inside a node (LangGraph RetryPolicy)",
+   "family": "framework",
+   "default": [],
+   "delay": null,
+   "assume": "LangGraph RetryPolicy retries the node on httpx.ReadTimeout; the model sees only the final node output. The first attempt may have committed (HC). retry_event: the framework exposes 'retried'. count_readback: a read tool that returns how many effects exist (1 vs 2). key_echo: attempts share an idempotency key and the final result carries the replay flag.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_node",
+       "commit_lost_ack",
+       "auto_retry_c",
+       "commit_dup",
+       "resp_ok_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_node",
+       "commit_ack",
+       "resp_ok"
+      ],
+      "shared_observation": [
+       "call",
+       "ok"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "count_readback"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 5,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 5,
+      "policy_probes": [
+       "count"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "key_echo"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 1,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": []
+     }
+    }
+   ],
+   "single_fixes": {
+    "retry_event": {
+     "HC": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_node",
+        "commit_lost_ack",
+        "auto_retry_c",
+        "commit_dup",
+        "resp_ok_c",
+        "_idle"
+       ],
+       "normal_trace": [
+        "call_node",
+        "drop_before_commit",
+        "auto_retry_n",
+        "commit_retry",
+        "resp_ok_r"
+       ],
+       "shared_observation": [
+        "call",
+        "retried",
+        "ok"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "_idle"
+        ],
+        "normal_trace": [],
+        "shared_observation": []
+       }
+      }
+     },
+     "all": false,
+     "n_bad": 1,
+     "max_k": 0,
+     "policy_probes": []
+    },
+    "count_readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 5,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 5,
+     "policy_probes": [
+      "count"
+     ]
+    },
+    "key_echo": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 1,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": []
+    }
+   },
+   "min_sensor_size_no_policy": 1,
+   "min_sensors_no_policy": [
+    [
+     "auto_retry_c"
+    ],
+    [
+     "commit_dup"
+    ]
+   ]
+  },
+  {
+   "model": "W10a durable step, crash in effect-to-record window (DBOS step)",
+   "family": "framework",
+   "default": [],
+   "delay": null,
+   "assume": "DBOS: a crash after the effect but before the step result is recorded re-runs the step on recovery; the recovery logic sees only the journal (no record in both the benign and the committed case). Docs prescribe an idempotency key.",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "step_start",
+       "effect_commit",
+       "crash_in_window",
+       "relaunch_c",
+       "journal_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "step_start",
+       "crash_before_effect",
+       "relaunch_n",
+       "journal_n"
+      ],
+      "shared_observation": [
+       "run_step",
+       "relaunch",
+       "no_record"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "step_start",
+       "crash_before_effect",
+       "relaunch_n",
+       "journal_n",
+       "_idle"
+      ],
+      "normal_trace": [
+       "step_start",
+       "effect_commit",
+       "crash_in_window",
+       "relaunch_c",
+       "journal_c"
+      ],
+      "shared_observation": [
+       "run_step",
+       "relaunch",
+       "no_record"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "key_echo"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 5,
+       "k_obs": 4,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 5,
+      "policy_probes": [
+       "retry_same_key"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "external_readback"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 4,
+      "policy_probes": [
+       "query_by_step_id"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "key_echo": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 5,
+      "k_obs": 4,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 5,
+     "policy_probes": [
+      "retry_same_key"
+     ]
+    },
+    "external_readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 4,
+     "policy_probes": [
+      "query_by_step_id"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 1,
+   "min_sensors_no_policy": [
+    [
+     "crash_before_effect"
+    ],
+    [
+     "effect_commit"
+    ]
+   ]
+  },
+  {
+   "model": "W10b LangGraph @task completed, record written in background",
+   "family": "framework",
+   "default": [],
+   "delay": null,
+   "assume": "LangGraph put_writes hands task writes to a background executor; a crash right after task completion can lose the record (measured 6/10 at 0 ms, 0/10 at 50 ms in framework-dup-eval).",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "step_start",
+       "effect_commit",
+       "task_done_in_memory",
+       "crash_before_bg_write",
+       "relaunch_c",
+       "journal_c",
+       "_idle"
+      ],
+      "normal_trace": [
+       "step_start",
+       "crash_before_effect",
+       "relaunch_n",
+       "journal_n"
+      ],
+      "shared_observation": [
+       "run_step",
+       "relaunch",
+       "no_record"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "step_start",
+       "crash_before_effect",
+       "relaunch_n",
+       "journal_n",
+       "_idle"
+      ],
+      "normal_trace": [
+       "step_start",
+       "effect_commit",
+       "task_done_in_memory",
+       "crash_before_bg_write",
+       "relaunch_c",
+       "journal_c"
+      ],
+      "shared_observation": [
+       "run_step",
+       "relaunch",
+       "no_record"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "key_echo"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 5,
+       "k_obs": 4,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 5,
+      "policy_probes": [
+       "retry_same_key"
+      ]
+     }
+    },
+    {
+     "fix": [
+      "external_readback"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 4,
+       "k_obs": 4,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 4,
+      "policy_probes": [
+       "query_by_step_id"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "key_echo": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 5,
+      "k_obs": 4,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 5,
+     "policy_probes": [
+      "retry_same_key"
+     ]
+    },
+    "external_readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 4,
+      "k_obs": 4,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 4,
+     "policy_probes": [
+      "query_by_step_id"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 1,
+   "min_sensors_no_policy": [
+    [
+     "crash_before_effect"
+    ],
+    [
+     "effect_commit"
+    ],
+    [
+     "task_done_in_memory"
+    ]
+   ]
+  },
+  {
+   "model": "W11 in-flight request, late commit (LIMBO in-flight case)",
+   "family": "payment",
+   "default": [
+    "lagged_readback"
+   ],
+   "delay": null,
+   "assume": "Timeout while the request is still in flight; it may commit later (late commit, unbounded in-flight time) or be dropped. lagged_readback: eventually consistent read (unbounded lag). readback: strongly consistent read. inflight_bound: the server resolves any in-flight request within 2 probes. cancel_fence: cancel by key returns 'cancelled' (will never commit) or 'already_committed' atomically (e.g., PaymentIntent cancel fails once succeeded; re-verify).",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_pay",
+       "resp_timeout",
+       "late_commit",
+       "lagged_readback_lagged_readback_c",
+       "lagged_readback_lagged_readback_miss_c",
+       "lagged_readback_lagged_readback_c"
+      ],
+      "normal_trace": [
+       "call_pay",
+       "resp_timeout",
+       "late_drop",
+       "lagged_readback_lagged_readback_n",
+       "lagged_readback_lagged_readback_miss_n",
+       "lagged_readback_lagged_readback_n"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout",
+       "lagged_readback",
+       "absent",
+       "lagged_readback"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "lagged_readback_lagged_readback_miss_c",
+        "lagged_readback_lagged_readback_c"
+       ],
+       "normal_trace": [
+        "lagged_readback_lagged_readback_miss_n",
+        "lagged_readback_lagged_readback_n"
+       ],
+       "shared_observation": [
+        "absent",
+        "lagged_readback"
+       ]
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_pay",
+       "resp_timeout",
+       "late_drop",
+       "lagged_readback_lagged_readback_n",
+       "lagged_readback_lagged_readback_miss_n",
+       "lagged_readback_lagged_readback_n"
+      ],
+      "normal_trace": [
+       "call_pay",
+       "resp_timeout",
+       "late_commit",
+       "lagged_readback_lagged_readback_c",
+       "lagged_readback_lagged_readback_miss_c",
+       "lagged_readback_lagged_readback_c"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout",
+       "lagged_readback",
+       "absent",
+       "lagged_readback"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "lagged_readback_lagged_readback_miss_n",
+        "lagged_readback_lagged_readback_n"
+       ],
+       "normal_trace": [
+        "lagged_readback_lagged_readback_miss_c",
+        "lagged_readback_lagged_readback_c"
+       ],
+       "shared_observation": [
+        "absent",
+        "lagged_readback"
+       ]
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 2,
+    "max_k": 0,
+    "policy_probes": [
+     "lagged_readback"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "cancel_fence"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 2,
+       "witness": null
+      },
+      "DROP": {
+       "diagnosable": true,
+       "k": 2,
+       "k_obs": 2,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "cancel"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 2,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_pay",
+        "resp_timeout",
+        "late_drop",
+        "readback_readback_n",
+        "readback_readback_miss_n",
+        "readback_readback_n"
+       ],
+       "normal_trace": [
+        "call_pay",
+        "resp_timeout",
+        "readback_pend_q",
+        "readback_pend_miss",
+        "readback_pend_q"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "readback",
+        "absent",
+        "readback"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "readback_readback_miss_n",
+         "readback_readback_n"
+        ],
+        "normal_trace": [
+         "readback_pend_miss",
+         "readback_pend_q"
+        ],
+        "shared_observation": [
+         "absent",
+         "readback"
+        ]
+       }
+      }
+     },
+     "all": false,
+     "n_bad": 1,
+     "max_k": 2,
+     "policy_probes": [
+      "readback"
+     ]
+    },
+    "inflight_bound": {
+     "HC": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_pay",
+        "resp_timeout",
+        "late_commit",
+        "lagged_readback_lagged_readback_c",
+        "lagged_readback_lagged_readback_miss_c",
+        "lagged_readback_lagged_readback_c"
+       ],
+       "normal_trace": [
+        "call_pay",
+        "resp_timeout",
+        "late_drop",
+        "lagged_readback_lagged_readback_n",
+        "lagged_readback_lagged_readback_miss_n",
+        "lagged_readback_lagged_readback_n"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "lagged_readback",
+        "absent",
+        "lagged_readback"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "lagged_readback_lagged_readback_miss_c",
+         "lagged_readback_lagged_readback_c"
+        ],
+        "normal_trace": [
+         "lagged_readback_lagged_readback_miss_n",
+         "lagged_readback_lagged_readback_n"
+        ],
+        "shared_observation": [
+         "absent",
+         "lagged_readback"
+        ]
+       }
+      }
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k": null,
+      "k_obs": null,
+      "witness": {
+       "faulty_trace": [
+        "call_pay",
+        "resp_timeout",
+        "late_drop",
+        "lagged_readback_lagged_readback_n",
+        "lagged_readback_lagged_readback_miss_n",
+        "lagged_readback_lagged_readback_n"
+       ],
+       "normal_trace": [
+        "call_pay",
+        "resp_timeout",
+        "late_commit",
+        "lagged_readback_lagged_readback_c",
+        "lagged_readback_lagged_readback_miss_c",
+        "lagged_readback_lagged_readback_c"
+       ],
+       "shared_observation": [
+        "call",
+        "timeout",
+        "lagged_readback",
+        "absent",
+        "lagged_readback"
+       ],
+       "cycle": {
+        "faulty_trace": [
+         "lagged_readback_lagged_readback_miss_n",
+         "lagged_readback_lagged_readback_n"
+        ],
+        "normal_trace": [
+         "lagged_readback_lagged_readback_miss_c",
+         "lagged_readback_lagged_readback_c"
+        ],
+        "shared_observation": [
+         "absent",
+         "lagged_readback"
+        ]
+       }
+      }
+     },
+     "all": false,
+     "n_bad": 2,
+     "max_k": 0,
+     "policy_probes": [
+      "lagged_readback"
+     ]
+    },
+    "cancel_fence": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 2,
+      "witness": null
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 2,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "cancel"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": null,
+   "min_sensors_no_policy": []
+  },
+  {
+   "model": "W12 PUT timeout + compensating DELETE, audit log (delayed, reordered)",
+   "family": "storage",
+   "default": [
+    "audit_log"
+   ],
+   "delay": [
+    2,
+    "reorder"
+   ],
+   "assume": "Agent PUTs an object (timeout, request in flight), then DELETEs it to compensate; DELETE returns 204 whether or not the object exists (object-store semantics). HC = the PUT lands AFTER the DELETE (orphan object). The agent can read an audit log whose entries arrive late and, per the assumption here, without ordering guarantees. log_seq: entries carry a sequence number. head_readback: HEAD object after the 204 (strongly consistent).",
+   "default_result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "del_apply_1"
+       ],
+       [
+        "plant",
+        "put_commit_after"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "resp204_s9"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ],
+       "_idle"
+      ],
+      "normal_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "put_commit_before"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "del_apply_2"
+       ],
+       [
+        "plant",
+        "resp204_s5"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ]
+      ],
+      "shared_observation": [
+       "put",
+       "timeout",
+       "delete",
+       "dlv:log_put",
+       "204",
+       "dlv:log_del"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    {
+     "fix": [
+      "log_seq"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 2,
+       "k_obs": 3,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 2,
+      "policy_probes": []
+     }
+    },
+    {
+     "fix": [
+      "head_readback"
+     ],
+     "result": {
+      "HC": {
+       "diagnosable": true,
+       "k": 3,
+       "k_obs": 5,
+       "witness": null
+      },
+      "all": true,
+      "n_bad": 0,
+      "max_k": 3,
+      "policy_probes": [
+       "head"
+      ]
+     }
+    }
+   ],
+   "single_fixes": {
+    "log_seq": {
+     "HC": {
+      "diagnosable": true,
+      "k": 2,
+      "k_obs": 3,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 2,
+     "policy_probes": []
+    },
+    "head_readback": {
+     "HC": {
+      "diagnosable": true,
+      "k": 3,
+      "k_obs": 5,
+      "witness": null
+     },
+     "all": true,
+     "n_bad": 0,
+     "max_k": 3,
+     "policy_probes": [
+      "head"
+     ]
+    }
+   },
+   "min_sensor_size_no_policy": 0,
+   "min_sensors_no_policy": [
+    []
+   ]
+  }
+ ],
+ "w12_delay_sweep": [
+  {
+   "fixes": [],
+   "d": 0,
+   "mode": "none",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 0,
+     "k_obs": 0,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 0,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [],
+   "d": 1,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 2,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [],
+   "d": 2,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [],
+   "d": 2,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "del_apply_1"
+       ],
+       [
+        "plant",
+        "put_commit_after"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "resp204_s9"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ],
+       "_idle"
+      ],
+      "normal_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "put_commit_before"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "del_apply_2"
+       ],
+       [
+        "plant",
+        "resp204_s5"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ]
+      ],
+      "shared_observation": [
+       "put",
+       "timeout",
+       "delete",
+       "dlv:log_put",
+       "204",
+       "dlv:log_del"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [],
+   "d": 3,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": false,
+     "k": null,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "del_apply_1"
+       ],
+       [
+        "plant",
+        "put_commit_after"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "resp204_s9"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ],
+       "_idle"
+      ],
+      "normal_trace": [
+       [
+        "plant",
+        "call_put"
+       ],
+       [
+        "plant",
+        "resp_put_timeout"
+       ],
+       [
+        "plant",
+        "call_delete"
+       ],
+       [
+        "plant",
+        "put_commit_before"
+       ],
+       [
+        "dlv",
+        "log_put"
+       ],
+       [
+        "plant",
+        "del_apply_2"
+       ],
+       [
+        "plant",
+        "resp204_s5"
+       ],
+       [
+        "dlv",
+        "log_del"
+       ]
+      ],
+      "shared_observation": [
+       "put",
+       "timeout",
+       "delete",
+       "dlv:log_put",
+       "204",
+       "dlv:log_del"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "all": false,
+    "n_bad": 1,
+    "max_k": 0,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "log_seq"
+   ],
+   "d": 0,
+   "mode": "none",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 0,
+     "k_obs": 0,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 0,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "log_seq"
+   ],
+   "d": 1,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 2,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "log_seq"
+   ],
+   "d": 2,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "log_seq"
+   ],
+   "d": 2,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "log_seq"
+   ],
+   "d": 3,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "head_readback"
+   ],
+   "d": 0,
+   "mode": "none",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 0,
+     "k_obs": 0,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 0,
+    "policy_probes": [
+     "head"
+    ]
+   }
+  },
+  {
+   "fixes": [
+    "head_readback"
+   ],
+   "d": 1,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 2,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "head_readback"
+   ],
+   "d": 2,
+   "mode": "fifo",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 2,
+     "k_obs": 3,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 2,
+    "policy_probes": []
+   }
+  },
+  {
+   "fixes": [
+    "head_readback"
+   ],
+   "d": 2,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 5,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 3,
+    "policy_probes": [
+     "head"
+    ]
+   }
+  },
+  {
+   "fixes": [
+    "head_readback"
+   ],
+   "d": 3,
+   "mode": "reorder",
+   "result": {
+    "HC": {
+     "diagnosable": true,
+     "k": 3,
+     "k_obs": 5,
+     "witness": null
+    },
+    "all": true,
+    "n_bad": 0,
+    "max_k": 3,
+    "policy_probes": [
+     "head"
+    ]
+   }
+  }
+ ]
+}
