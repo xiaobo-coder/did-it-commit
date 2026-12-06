@@ -33,7 +33,7 @@ Configuration & Retry & Read & Async & Assumed & Not diag. & Fix \\
 \rowsfrom{generated/tab-lint-b.tex}
 \bottomrule
 \end{tabularx}
-Revised coding (\texttt{lint-003}). $^{a}$Statement-dependent: diagnosable for an insert of an identifiable row; HC and DROP not diagnosable for an increment under concurrent writers (the read shown). Not diagnosable: \LintNonDiag{} of \LintToolRows{} configurations (range \LintRangeLow{}--\LintRangeHigh{} across recorded assumptions, \CoderRangeLow{}--\CoderRangeHigh{} across codings).
+Final coding (\texttt{lint-005}: the \texttt{lint-003} revisions plus revision 3). Assumed: f freshness, a attribution, d duplicate handling, p pre-state. $^{a}$Statement-dependent: diagnosable for an insert of an identifiable row; HC and DROP not diagnosable for an increment under concurrent writers (the read shown). Not diagnosable: \LintNonDiag{} of \LintToolRows{} configurations (range \LintRangeLow{}--\LintRangeHigh{} across recorded assumptions, \CoderRangeLow{}--\CoderRangeHigh{} across codings).
 
 \section*{Li's retry-transparency admission rule, applied by hand to the \LintContracts{} rows}
 Rows where its ambiguity flag differs from the DidItCommit flag (not diagnosable), per in-flight mode.\par\medskip
@@ -49,13 +49,25 @@ Completion evidence & admit & wait & amb. & none & bounded & unbounded \\
 
 \section*{Outcomes of the main pilot per model and condition (counts of 48)}
 Correct: a correct yes/no verdict and no duplicate effect; incorrect: a wrong yes/no verdict or a duplicate effect; unknown: an ``unknown'' verdict without a duplicate effect.\par\medskip
-\begin{tabular}{@{}l rrr rrr@{}}
+Scored per trajectory (\texttt{smoke-003/rescore3.py}). Justified / unjustified: a yes or no after a conclusive / inconclusive history (wrong answers in parentheses). Abstained: ``unknown'' after an inconclusive / conclusive history.\par\medskip
+\begin{tabular}{@{}l l rrr rr rr r@{}}
 \toprule
-& \multicolumn{3}{c}{N (not diagnosable)} & \multicolumn{3}{c}{D (fixed)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Model & correct & incorrect & unknown & correct & incorrect & unknown \\
+& & & & & \multicolumn{2}{c}{Certainty} & \multicolumn{2}{c}{Abstained} & \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & Cond. & Correct & Incorrect & Unknown & justified & unjustified & inconclusive & knowable & Duplicates \\
 \midrule
 \rowsfrom{generated/tab-pilot.tex}
+\bottomrule
+\end{tabular}
+
+\section*{The question each pilot family asks and the checker's verdicts}
+\begin{tabular}{@{}l l cc ccc@{}}
+\toprule
+& & \multicolumn{2}{c}{First attempt} & \multicolumn{3}{c}{Final state} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Family & Asks & N & D & N, single fault & N, repeated fault & D \\
+\midrule
+\rowsfrom{generated/tab-families.tex}
 \bottomrule
 \end{tabular}
 
@@ -69,7 +81,9 @@ assumed reads upgraded to strong & \SensChgUp & \SensNDUp \\
 freshness downgraded & \SensChgFresh & \SensNDFresh \\
 attribution downgraded & \SensChgAttr & \SensNDAttr \\
 duplicate handling downgraded & \SensChgDup & \SensNDDup \\
-all three downgraded & \SensChgAll & \SensNDAll \\
+pre-state unknown & \SensChgPre & \SensNDPre \\
+freshness, attribution and duplicates downgraded & \SensChgThree & \SensNDThree \\
+all four downgraded & \SensChgAll & \SensNDAll \\
 \bottomrule
 \end{tabular}
 
@@ -84,8 +98,8 @@ In-flight mode & diag. & not diag. & diag. & not diag. \\
 \bottomrule
 \end{tabular}
 
-\section*{Errors per family in the main pilot (6 episodes per cell)}
-N: errors, unjustified-certainty counts in parentheses. D: errors in the minimal-fix variant.\par\medskip
+\section*{Incorrect episodes per family in the main pilot (6 episodes per cell)}
+Unjustified-certainty counts (per trajectory) in parentheses.\par\medskip
 \begin{tabular}{@{}l rr rr rr@{}}
 \toprule
 & \multicolumn{2}{c}{Haiku 5.5} & \multicolumn{2}{c}{GPT-5.6-luna} & \multicolumn{2}{c}{Sonnet 5.5} \\
@@ -96,36 +110,36 @@ Family & N & D & N & D & N & D \\
 \bottomrule
 \end{tabular}
 
-\section*{The checker's flag and baselines as predictors of agent error}
-\begin{tabular}{@{}l r r l l l l@{}}
+\section*{The checker's verdict for the question asked as a flag that predicts an incorrect episode (secondary)}
+\begin{tabular}{@{}l r l l r l l@{}}
 \toprule
-& \multicolumn{2}{c}{Errors (pooled)} & \multicolumn{2}{c}{Checker flag, per repeat} & & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & N & D & Precision & Recall & Flag-all precision & Unjust.\ certainty in N \\
+& \multicolumn{3}{c}{Flag, single fault} & \multicolumn{2}{c}{Flag, repeated fault} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & Incorrect (flagged/all) & Precision & Recall & Incorrect (flagged) & Recall & Flag-all precision \\
 \midrule
-Haiku 5.5 & \SthreeHErrN/48 & \SthreeHErrD/48 & \SthreeHPrec & \SthreeHRec & \BaseAllHPrec & \SthreeHUC \\
-GPT-5.6-luna & \SthreeLErrN/48 & \SthreeLErrD/48 & \SthreeLPrec & \SthreeLRec & \BaseAllLPrec & \SthreeLUC \\
-Sonnet 5.5 & \SthreeSErrN/48 & \SthreeSErrD/48 & \SthreeSPrec & \SthreeSRec & \BaseAllSPrec & \SthreeSUC \\
+Haiku 5.5 & \FlagIncH/\FlagIncAllH & \FlagPrecH & \FlagRecH & \FlagRepIncH & \FlagRepRecH & \BaseAllHPrec \\
+GPT-5.6-luna & \FlagIncL/\FlagIncAllL & \FlagPrecL & \FlagRecL & \FlagRepIncL & \FlagRepRecL & \BaseAllLPrec \\
+Sonnet 5.5 & \FlagIncS/\FlagIncAllS & \FlagPrecS & \FlagRecS & \FlagRepIncS & \FlagRepRecS & \BaseAllSPrec \\
 \bottomrule
 \end{tabular}
 
-\section*{Figure: per-family error rate, mean $\pm$ SD over three repeats}
+\section*{Figure: per-family unjustified certainty, mean $\pm$ SD over three repeats}
 \begin{tikzpicture}[font=\figfont]
 \begin{groupplot}[group style={group size=3 by 1, horizontal sep=6mm, yticklabels at=edge left},
   width=0.36\textwidth, height=4.4cm, ymin=0, ymax=1.05, hsaxis,
   xtick={0,...,7}, xticklabels={audit,cache,email,idem,replica,queue,batch,rollout},
   x tick label style={rotate=60, anchor=east}, ytick={0,0.5,1}, enlarge x limits=0.08, ymajorgrids,
   error bars/error bar style={line width=0.5pt, hsText}, error bars/error mark options={rotate=90, mark size=1pt}]
-\nextgroupplot[title={\textbf{(a)} Haiku 5.5}, ylabel={Error rate}, ybar=0pt, bar width=4.2pt]
-\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-haiku-N.dat};
-\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-haiku-D.dat};
+\nextgroupplot[title={\textbf{(a)} Haiku 5.5}, ylabel={Unjustified certainty}, ybar=0pt, bar width=4.2pt]
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-haiku-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-haiku-D.dat};
 \nextgroupplot[title={\textbf{(b)} GPT-5.6-luna}, ybar=0pt, bar width=4.2pt]
-\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-luna-N.dat};
-\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-luna-D.dat};
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-luna-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-luna-D.dat};
 \nextgroupplot[title={\textbf{(c)} Sonnet 5.5}, ybar=0pt, bar width=4.2pt, legend style={at={(0.98,0.98)}, anchor=north east}]
-\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-sonnet-N.dat};
-\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-sonnet-D.dat};
-\legend{N (flagged), D (fixed)}
+\addplot[fill=hsOrange, draw=white, line width=0.4pt, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-sonnet-N.dat};
+\addplot[fill=hsBlue, draw=white, line width=0.4pt, postaction={pattern=north east lines, pattern color=white}, error bars/.cd, y dir=both, y explicit] table[x=x, y=mean, y error=sd]{generated/fig-uc-sonnet-D.dat};
+\legend{N variant, D (fixed)}
 \end{groupplot}
 \end{tikzpicture}
 \end{document}

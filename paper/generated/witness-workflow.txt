@@ -1,8 +1,8 @@
 contract  github.run_workflow
 features  retry=none read=unattr
-          async=status_needs_id remote=true
-states    35
-probes    read_unattr, status
+          async=none remote=true
+states    32
+probes    read_unattr
 HC        not diagnosable
 DROP      not diagnosable
 HN        not diagnosable
@@ -16,14 +16,11 @@ normal    call_x drop_before_commit
 observed  call timeout read_unattr value
           read_unattr
 HN witness pair (same observations):
-faulty    call_x commit_lost_ack resp_amb_c
-          fail_later_amb_c read_unattr_c
-          read_unattr_hit read_unattr_c
-normal    call_x commit_lost_ack resp_amb_c
-          complete_amb_c read_unattr_c
-          read_unattr_hit read_unattr_c
-observed  call timeout read_unattr value
-          read_unattr
+faulty    call_x commit_ack resp_ok
+          fail_later_done_ok _idle
+normal    call_x commit_ack resp_ok
+          complete_done_ok
+observed  call ok
 fix       status_endpoint (minimum, unique)
 after     HC k_obs = 3, DROP k_obs = 3
           HN k_obs = 2

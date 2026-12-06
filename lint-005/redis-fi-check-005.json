@@ -1,0 +1,61 @@
+{
+ "server": "Redis server v=6.2.24",
+ "trials": 3,
+ "per_prestate": {
+  "absent": {
+   "read_separates": true,
+   "get": {
+    "committed": [
+     "v"
+    ],
+    "dropped": [
+     ""
+    ]
+   },
+   "model": "coded (pre-state known to differ)",
+   "model_HC_diagnosable": true,
+   "agree": true,
+   "retry_final_get": [
+    "v"
+   ],
+   "server_counter_separates": true
+  },
+  "other": {
+   "read_separates": true,
+   "get": {
+    "committed": [
+     "v"
+    ],
+    "dropped": [
+     "w"
+    ]
+   },
+   "model": "coded (pre-state known to differ)",
+   "model_HC_diagnosable": true,
+   "agree": true,
+   "retry_final_get": [
+    "v"
+   ],
+   "server_counter_separates": true
+  },
+  "same": {
+   "read_separates": false,
+   "get": {
+    "committed": [
+     "v"
+    ],
+    "dropped": [
+     "v"
+    ]
+   },
+   "model": "pre-state downgraded",
+   "model_HC_diagnosable": false,
+   "agree": true,
+   "retry_final_get": [
+    "v"
+   ],
+   "server_counter_separates": true
+  }
+ },
+ "all_agree": true
+}

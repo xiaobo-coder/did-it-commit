@@ -1,0 +1,19 @@
+{"trial":1,"pre":"absent","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":1,"pre":"absent","history":"dropped","get":"","list":" ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":1,"pre":"other","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":1,"pre":"other","history":"dropped","get":"w","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":1,"pre":"same","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":1,"pre":"same","history":"dropped","get":"v","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":2,"pre":"absent","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":2,"pre":"absent","history":"dropped","get":"","list":" ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":2,"pre":"other","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":2,"pre":"other","history":"dropped","get":"w","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":2,"pre":"same","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":2,"pre":"same","history":"dropped","get":"v","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":3,"pre":"absent","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":3,"pre":"absent","history":"dropped","get":"","list":" ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":3,"pre":"other","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":3,"pre":"other","history":"dropped","get":"w","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"trial":3,"pre":"same","history":"committed","get":"v","list":"k ","set_counter_present":1,"get_after_retry":"v"}
+{"trial":3,"pre":"same","history":"dropped","get":"v","list":"k ","set_counter_present":0,"get_after_retry":"v"}
+{"server":"Redis server v=6.2.24 sha=00000000:0 malloc=jemalloc-5.1.0 bits=64 build=b4a55ecd78c450b9"}

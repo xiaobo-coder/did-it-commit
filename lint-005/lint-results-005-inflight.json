@@ -1,0 +1,2506 @@
+{
+ "summary": {
+  "none": {
+   "non_diagnosable": 5,
+   "by_class": {
+    "HC": 5,
+    "DROP": 5,
+    "HN": 1
+   },
+   "absorbing_diag": 20,
+   "absorbing_nondiag": 0,
+   "nonabsorbing_diag": 12,
+   "nonabsorbing_nondiag": 5,
+   "fix_counts": {
+    "key_echo": 3,
+    "read_after_write": 4,
+    "status_endpoint": 1
+   },
+   "no_fix_found": 0
+  },
+  "bounded": {
+   "non_diagnosable": 7,
+   "by_class": {
+    "HC": 5,
+    "DROP": 7,
+    "HN": 1
+   },
+   "absorbing_diag": 18,
+   "absorbing_nondiag": 2,
+   "nonabsorbing_diag": 12,
+   "nonabsorbing_nondiag": 5,
+   "fix_counts": {
+    "read_after_write": 6,
+    "status_endpoint": 1
+   },
+   "no_fix_found": 0
+  },
+  "unbounded": {
+   "non_diagnosable": 37,
+   "by_class": {
+    "HC": 5,
+    "DROP": 37,
+    "HN": 1
+   },
+   "absorbing_diag": 0,
+   "absorbing_nondiag": 20,
+   "nonabsorbing_diag": 0,
+   "nonabsorbing_nondiag": 17,
+   "fix_counts": {
+    "inflight_bound": 30,
+    "read_after_write+inflight_bound": 6,
+    "status_endpoint+inflight_bound": 1
+   },
+   "no_fix_found": 0
+  },
+  "none_adaptive_checked": 11,
+  "none_adaptive_sound": 9,
+  "baseline_no_read_flags": 3,
+  "baseline_no_read_and_checker": 1,
+  "checker_flags_missed_by_baseline": 4
+ },
+ "rows": [
+  {
+   "id": "fs.write_file",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "fs.edit_file",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "fs.move_file",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "git.commit",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "git.create_branch",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "memory.create_entities",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "memory.add_observations",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "redis.set",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "sqlite.write_query",
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "none_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "none_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "bounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "HC": false,
+    "DROP": false
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "statement_dependent"
+  },
+  {
+   "id": "slack.post_message",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "slack.add_reaction",
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "DROP": false
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": true,
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.create_issue",
+   "retry": "none",
+   "read": "none",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": []
+   },
+   "none_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "none_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "bounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": []
+   },
+   "bounded_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": []
+   },
+   "unbounded_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": true,
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "DROP": false
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": true,
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.push_files",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.create_issue",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.add_issue_comment",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.create_pull_request",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.create_or_update_file",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.push_files",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.create_branch",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.merge_pull_request",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.create_repository",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "github.run_workflow",
+   "retry": "none",
+   "read": "unattr",
+   "async_": "none",
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "none_adaptive_sound": {
+    "HC": true,
+    "DROP": true,
+    "HN": true
+   },
+   "none_fixes": [
+    [
+     "status_endpoint"
+    ]
+   ],
+   "bounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "HC": false,
+    "DROP": false,
+    "HN": false
+   },
+   "bounded_fixes": [
+    [
+     "status_endpoint"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "HC": true,
+    "DROP": true,
+    "HN": true
+   },
+   "unbounded_fixes": [
+    [
+     "status_endpoint",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "resend.send_email_key",
+   "retry": "silent",
+   "read": "strong",
+   "async_": "status",
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": false,
+    "probes": [
+     "status"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": false,
+    "probes": [
+     "status"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "supabase.apply_migration",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "supabase.execute_sql",
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "none_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "none_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "bounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "HC": false,
+    "DROP": false
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "HC": true,
+    "DROP": true
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "statement_dependent"
+  },
+  {
+   "id": "supabase.create_branch",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": false,
+    "probes": [
+     "status"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read",
+     "retry_same_key"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "notion.post_page",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "notion.append_blocks",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "twilio.create_message",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": false,
+    "probes": [
+     "status"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "absorbing": true,
+   "none": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "none_adaptive_sound": {},
+   "bounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 7
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "bounded_adaptive_sound": {},
+   "unbounded": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "retry": "none",
+   "read": "lagged",
+   "async_": null,
+   "absorbing": false,
+   "none": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_lagged"
+    ]
+   },
+   "none_adaptive_sound": {
+    "HC": false,
+    "DROP": false
+   },
+   "none_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "bounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_lagged"
+    ]
+   },
+   "bounded_adaptive_sound": {
+    "HC": false,
+    "DROP": false
+   },
+   "bounded_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "unbounded": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_lagged"
+    ]
+   },
+   "unbounded_adaptive_sound": {
+    "HC": false,
+    "DROP": false
+   },
+   "unbounded_fixes": [
+    [
+     "read_after_write",
+     "inflight_bound"
+    ]
+   ],
+   "baseline_no_read": false,
+   "category": "tool"
+  }
+ ]
+}

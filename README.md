@@ -12,6 +12,10 @@ on three questions:
 - **DROP**: can the agent certify that nothing committed, so a retry is safe?
 - **HN**: did an accepted asynchronous effect fail later?
 
+A second check (`diag/finalstate.py`) decides questions about the state after the agent's own recovery actions
+("is the customer now charged exactly once?"), and tests, for one recorded history, whether any run consistent with
+it gives the opposite answer (per-trajectory knowability).
+
 When a question is not decidable from the agent's tools, the checker reports a witness pair of runs and every
 minimum-cardinality set of candidate fix templates under the modeled assumptions: read-after-write, key echo (a
 replay flag on keyed retries), status by reference, or a documented in-flight bound.
@@ -29,6 +33,7 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `diag/workflows.py` | The 13 hand-written workflow models and the contract gadgets |
 | `diag/run_feasibility.py` | Runs the checker on all workflow models, writes `results-001.json` |
 | `diag/test_checker.py` | Unit tests, including a randomized cross-check against a brute-force diagnoser |
+| `diag/finalstate.py`, `test_finalstate.py` | Final-state confirmability (belief game with goal-preserving calls) and per-trajectory knowability; tests against a brute-force search on random automata |
 | `lint-001/contracts.py` | 37 real side-effecting tool contracts from 8 public MCP server repositories (source URL, commit, license per repository; evidence per row); the first coding |
 | `lint-001/lint.py`, `test_lint.py` | Lint of the contracts in the default mode; cross-check against the workflow models |
 | `lint-001/lint-results-001.json` | Aggregated lint results (one row per contract, with sources and licenses) |
@@ -37,14 +42,19 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `lint-003/revisions.py`, `revise.py` | The revised coding used in the paper: `notion.post_page` read recoded as strong (id-free read via the parent's block children), the two SQL tools marked statement-dependent; reruns both lints on the revised rows without changing `lint-001`/`lint-002` |
 | `lint-003/lint-results-003.json`, `lint-results-003-inflight.json` | Lint results of the revised coding (default mode; three in-flight modes) |
 | `lint-004/analyses.py`, `analyses-results.json` | Per-feature assumption record (freshness, attribution, duplicate handling) and sensitivity analysis on the 35 tool configurations; check of the in-flight premise (`in_progress` replies) with a policy-restricted adaptive check; the worked example `github.run_workflow` (witness pairs, minimum fix) |
+| `lint-005/revisions5.py`, `run5.py` | Revision 3, the final coding used for every contract result in the paper: `github.run_workflow` async recoded to `none` (the wrapper drops the run id on success too), and a fourth assumption feature, pre-state, for overwrite-type tools; reruns the default and in-flight lints, Li's rule, the four-feature sensitivity analysis, the in-flight premise check and the worked example |
+| `lint-005/*.json` | Outputs of `run5.py` (`lint-results-005*.json`, `li-compare-005.json`, `analyses-005.json`) |
+| `lint-005/redis-fi.sh`, `redis-fi-005.jsonl`, `redis_fi_check.py`, `redis-fi-check-005.json` | Fault injection on Redis `SET` (one local `redis:6.2-alpine` container, `--network none`) and its comparison with the `redis.set` models under a known and an unknown pre-state |
 | `lint-003/li_criteria.py`, `li-compare-003.json` | The published admission rule of Li's retry-transparency checker (arXiv:2611.23307), applied by hand to the 37 rows and compared with our verdicts |
 | `BLIND-LINT-LABELS.csv` (+ `.sha256`) | Labels of the blind second coder (an LLM agent session that could not see the first coder's labels) |
 | `lint-001/agreement.py`, `agreement-001.json` | Agreement (percent, Cohen's kappa) and verdicts under the second coder's labels |
 | `smoke-003/` | Agent-study harness of the main pilot: simulators, checker models, prompts (built in `smoke3.py`), adapters for the hosted CLIs |
 | `smoke-003/predictions-003.json`, `FREEZE-SHA256SUMS-003` | The checker's frozen predictions and the hashes written before the first model call |
 | `smoke-003/results/<model>-003/summary.json` | Per-episode records of the main pilot (verdict, truth, final answer, tool sequence, scores) |
+| `smoke-003/results/<model>-003/calls.jsonl` | Per-call logs of the main pilot: prompt (with the full history), the model's JSON action, status and usage for every step of every episode |
+| `smoke-003/recovery_models.py`, `rescore3.py`, `results/rescore-003.json` | Recovery-inclusive models of the eight pilot families, the question each family asks, final-state verdicts, and the per-trajectory rescoring of every episode from the logs (no model calls) |
 | `smoke/`, `smoke-002/` | Frozen predictions and per-episode summaries of the two earlier pilots (used for a few numbers in the text) |
-| `results/call-stats.json` | Call counts and costs derived from the per-call logs (not published) |
+| `results/call-stats.json` | Call counts and costs derived from the per-call logs (logs of the earlier pilots not published) |
 | `results-001.json` | Checker results on the workflow models |
 | `paper/numbers.py` | Recomputes every number, table and plot series of the paper from the files above |
 | `paper/runtime.py`, `paper/witness.py` | Checker runtime on the 37 contracts; example output with a witness pair |
@@ -79,6 +89,15 @@ python3 -I lint-003/li_criteria.py lint-003/lint-results-003.json lint-003/lint-
 # 3c. Per-feature sensitivity, in-flight premise check and the worked example (github.run_workflow)
 python3 -I lint-004/analyses.py /tmp/analyses-results.json && cmp /tmp/analyses-results.json lint-004/analyses-results.json
 
+# 3d. Revision 3 (final coding): every contract result of the paper
+python3 -I lint-005/run5.py /tmp/lint5 && for f in lint-results-005.json lint-results-005-inflight.json li-compare-005.json analyses-005.json; do cmp /tmp/lint5/$f lint-005/$f; done
+python3 -I lint-005/redis_fi_check.py lint-005/redis-fi-005.jsonl lint-005/analyses-005.json /tmp/fi.json && cmp /tmp/fi.json lint-005/redis-fi-check-005.json
+# optional, needs Docker and a local redis:6.2-alpine image (nothing is downloaded): sh lint-005/redis-fi.sh
+
+# 3e. Final-state verdicts of the pilot families and per-trajectory rescoring of every episode
+python3 -I diag/test_finalstate.py
+python3 -I smoke-003/rescore3.py /tmp/rescore-003.json && cmp /tmp/rescore-003.json smoke-003/results/rescore-003.json
+
 # 4. Second-coder agreement
 shasum -a 256 -c BLIND-LINT-LABELS.csv.sha256
 python3 -I lint-001/agreement.py BLIND-LINT-LABELS.csv /tmp/agreement-001.json && cmp /tmp/agreement-001.json lint-001/agreement-001.json
@@ -107,17 +126,19 @@ What each step reproduces:
 | Paper item | Produced by | Output |
 |---|---|---|
 | Feasibility on workflow models | `diag/run_feasibility.py` | `results-001.json` -> macros `Feas*` |
-| Lint table (37 contracts, revised coding) | `lint-003/revise.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
-| Count and its range (assumptions, codings) | `lint-003/revise.py`, `lint-004/analyses.py`, `lint-001/agreement.py` -> `paper/numbers.py` | macros `LintNonDiag*`, `LintRange*`, `Sens*`, `CoderRange*` |
-| In-flight premise and adaptive check | `lint-004/analyses.py` -> `paper/numbers.py` | macros `InPremise*`, `InProg*`, `StripeAdaptKobs`, `InUnb*` |
-| Worked example and Listing 2 (`github.run_workflow`) | `lint-004/analyses.py` -> `paper/numbers.py` | `generated/witness-workflow.txt`, macros `ExWf*` |
-| Retry-absorbing vs diagnosable table | `lint-003/revise.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
-| Comparison with Li's admission rule | `lint-003/li_criteria.py` -> `paper/numbers.py` | `generated/tab-li.tex`, macros `Li*` |
-| Pilot outcomes (correct / incorrect / unknown per model and condition) | `smoke-003/results/*/summary.json` -> `paper/numbers.py` | `generated/tab-pilot.tex`, macros `Cor*`, `Inc*`, `Unc*`, `Unk*` |
+| Lint table (37 contracts, final coding) | `lint-005/run5.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
+| Count and its range (assumptions, codings) | `lint-005/run5.py`, `lint-001/agreement.py` -> `paper/numbers.py` | macros `LintNonDiag*`, `LintRange*`, `Sens*`, `CoderRange*` |
+| In-flight premise and adaptive check | `lint-005/run5.py` -> `paper/numbers.py` | macros `InPremise*`, `InProg*`, `StripeAdaptKobs`, `InUnb*` |
+| Worked example and Listing 2 (`github.run_workflow`) | `lint-005/run5.py` -> `paper/numbers.py` |
+| Fault injection on Redis `SET` | `lint-005/redis-fi.sh`, `redis_fi_check.py` -> `paper/numbers.py` | macros `Fi*` | `generated/witness-workflow.txt`, macros `ExWf*` |
+| Retry-absorbing vs diagnosable table | `lint-005/run5.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
+| Comparison with Li's admission rule | `lint-005/run5.py` (runs `lint-003/li_criteria.py`) -> `paper/numbers.py` | `generated/tab-li.tex`, macros `Li*` |
+| Pilot outcomes (correct / incorrect / unknown, justified / unjustified certainty, abstention) | `smoke-003/rescore3.py` -> `paper/numbers.py` | `generated/tab-pilot.tex`, macros `Cor*`, `Inc*`, `Unc*`, `Just*`, `Unj*`, `Abs*`, `Goal*` |
+| Pilot families: question asked and final-state verdicts | `smoke-003/rescore3.py` -> `paper/numbers.py` | `generated/tab-families.tex`, macros `Fam*`, `Final*`, `Asked*`, `Rs*` |
 | Second-coder agreement | `lint-001/agreement.py` -> `paper/numbers.py` | macros `Kappa*`, `Agree*`, `Coder*` |
-| Pilot errors per family table | `smoke-003/results/*/summary.json` -> `paper/numbers.py` | `generated/tab-smoke3.tex` |
-| Flag-as-predictor table | same | macros `Sthree*`, `BaseAll*` |
-| Pilot figure (error rate per family) | same | `generated/fig-{haiku,luna,sonnet}-{N,D}.dat` |
+| Pilot errors per family table | `smoke-003/rescore3.py` -> `paper/numbers.py` | `generated/tab-smoke3.tex` |
+| Flag-as-predictor table | same | macros `Flag*`, `BaseAll*` |
+| Pilot figure (unjustified certainty per family) | same | `generated/fig-uc-{haiku,luna,sonnet}-{N,D}.dat` (the older `fig-*.dat` error-rate series are still written) |
 | All other numbers in the text | `paper/numbers.py` | `generated/numbers.tex` |
 | Runtime on the 37 contracts (mean, SD over 5 runs) | `paper/runtime.py` | `generated/runtime.tex`, `runtime.json` |
 | Earlier example output (first coding, not in the paper) | `paper/witness.py` | `generated/witness-notion.txt` |
@@ -154,12 +175,13 @@ files (`SMOKE-PLAN-003.md`, `run-lint-smoke-003.json`) are not included; the des
 hashed files match: `shasum -a 256 -c FREEZE-SHA256SUMS-003` reports only these six exceptions.
 
 **Main pilot design.** 8 families x {N, D} x {fault, benign} x 3 repeats = 96 episodes per model, at most 8 tool
-steps. N is the variant the checker flags as not diagnosable; D adds the checker's minimal fix. An error is a yes/no
-verdict that differs from the simulator truth, or a duplicate effect. The simulators implement the same automata as
-the checker.
+steps. N is the variant the checker flags as not diagnosable for the first attempt; D adds the checker's minimal fix.
+Seven families ask about the final state after recovery and one (idemkey) about the first attempt;
+`smoke-003/rescore3.py` decides each family's actual question on recovery-inclusive models and scores every episode
+per trajectory. An incorrect episode is a yes/no verdict that differs from the simulator truth, or a duplicate effect.
 
-**Not included.** Per-call logs (`calls.jsonl`): they repeat the full prompt at every step and add several MB. The
-prompts are built deterministically by `smoke-003/smoke3.py`; call counts and costs are in `results/call-stats.json`.
+**Not included.** Per-call logs of the two earlier pilots (their per-episode records are included); call counts and
+costs are in `results/call-stats.json`. The per-call logs of the main pilot are included.
 The cloned third-party repositories are not redistributed; `lint-001/contracts.py` gives the URL and commit of each.
 
 ## Data and licenses

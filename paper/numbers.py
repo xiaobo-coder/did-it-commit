@@ -49,7 +49,7 @@ for a, k in (("luna", "L"), ("haiku", "H"), ("sonnet", "S")):
     mac(f"Stwo{k}TerseUC", s2[a]["terse-N"]["unjustified_certainty"])
     mac(f"Stwo{k}DCorrect", s2[a]["explicit-D"]["correct_verdict"] + s2[a]["terse-D"]["correct_verdict"])
 mac("StwoUSD", f"{sum(v['usd'] for v in s2.values()):.2f}")
-# per-call logs are not published; results/call-stats.json holds their call counts and cost sums
+# per-call logs of the earlier pilots are not published; results/call-stats.json holds their call counts and cost sums
 CS = json.load(open(ROOT / "results/call-stats.json"))["runs"]
 abort = sum(CS[f"smoke-002/results/aborted-a/{p}"]["usd"] for p in ("luna-002", "haiku-002", "devcheck-b-luna-partial"))
 
@@ -57,7 +57,7 @@ abort = sum(CS[f"smoke-002/results/aborted-a/{p}"]["usd"] for p in ("luna-002", 
 FAMS = ("audit", "cache", "email", "idemkey", "replica", "queue", "batch", "rollout")
 S3 = {a: json.load(open(ROOT / f"smoke-003/results/{a}-003/summary.json")) for a in ("haiku", "luna", "sonnet")}
 mac("SthreeEpisodes", sum(len(v["results"]) for v in S3.values()))
-mac("SthreeCalls", sum(CS[f"smoke-003/results/{a}-003"]["calls"] for a in S3))
+mac("SthreeCalls", sum(len(jl(ROOT / f"smoke-003/results/{a}-003/calls.jsonl")) for a in S3))
 mac("SthreeUSD", f"{sum(v['summary']['usd'] for v in S3.values()):.2f}")
 fam_rows, fig = [], {}
 for a, k in (("haiku", "H"), ("luna", "L"), ("sonnet", "S")):
@@ -111,7 +111,7 @@ for (a, v), rows in fig.items():
 # Headline numbers use the revised coding (lint-003/revise.py: notion.post_page read strong; the two SQL tools are
 # statement-dependent, a separate category). The first coding (lint-001) is reported for comparison.
 L1 = json.load(open(ROOT / "lint-001/lint-results-001.json"))
-L = json.load(open(ROOT / "lint-003/lint-results-003.json"))
+L = json.load(open(ROOT / "lint-005/lint-results-005.json"))  # revision 3 coding (lint-005/run5.py)
 s = L["summary"]
 rows = L["rows"]
 tool = [r for r in rows if r["category"] == "tool"]
@@ -146,7 +146,7 @@ mac("LintRangeLowFirst", L1["summary"]["non_diagnosable_default"] - L1["summary"
 mac("LintRangeHighFirst", L1["summary"]["non_diagnosable_default"] + L1["summary"]["assumed_flip_pessimistic"])
 
 NICE = {"silent": "absorbed", "echo": "echo", "none": "none"}
-REV2 = json.load(open(ROOT / "lint-004/analyses-results.json"))
+REV2 = json.load(open(ROOT / "lint-005/analyses-005.json"))  # revision 3: four assumption features
 REV2_ASM = {x["id"]: x["assumed"] for x in REV2["sensitivity"]}
 FIXN = {"key_echo": "key echo", "read_after_write": "read-after-write", "status_endpoint": "status by ref."}
 lint_lines = []
@@ -161,7 +161,8 @@ if True:
         # per-feature assumptions (lint-004/analyses.py): f freshness, a attribution, d duplicate handling
         asm = REV2_ASM.get(r["id"])
         basis = ("--" if not any(asm.values()) else ", ".join(x for x, k in (("f", "freshness"), ("a", "attribution"),
-                                                                            ("d", "duplicates")) if asm[k])) \
+                                                                            ("d", "duplicates"), ("p", "prestate"))
+                                                              if asm[k])) \
             if asm is not None else "(stmt.)"
         lint_lines.append(f"\\texttt{{{name}}} & {NICE[r['retry']]} & {r['read']} & {r['async_'] or '--'} & "
                  f"{basis} & {cls} & {fix} \\\\\n".replace("status_needs_id", "status (id)"))
@@ -208,9 +209,11 @@ import lint as _lint  # noqa: E402
 from contracts import C as _C  # noqa: E402
 _sys.path.insert(0, str(ROOT / "lint-003"))
 from revisions import apply as _apply  # noqa: E402
+_sys.path.insert(0, str(ROOT / "lint-005"))
+from revisions5 import apply3 as _apply3  # noqa: E402
 import copy as _copy  # noqa: E402
 _C1 = _copy.deepcopy(_C)  # first coding, for the blind-coder agreement below
-_apply(_C)
+_apply(_C); _apply3(_C)
 from checker import _verifier  # noqa: E402
 mx, vmax, qmax = 0, 0, 0
 for c in _C:
@@ -228,7 +231,7 @@ mac("TestHorizon", 14); mac("TestRandom", 400)
 
 # ---------------------------------------------------------------- lint 002: in-flight, adaptive, baseline, 2x2
 # revised coding (lint-003), tool rows only; the statement-dependent SQL rows are reported separately
-L2 = json.load(open(ROOT / "lint-003/lint-results-003-inflight.json"))
+L2 = json.load(open(ROOT / "lint-005/lint-results-005-inflight.json"))
 R2 = [r for r in L2["rows"] if r["category"] == "tool"]
 s2l = {}
 for m in ("none", "bounded", "unbounded"):
@@ -315,7 +318,7 @@ with open(GEN / "numbers.tex", "w") as fh:
 print({k: M[k] for k in M if k.startswith(("Kappa", "Agree", "Verdict", "Coder"))})
 
 # ---------------------------------------------------------------- Li's retry-transparency criteria, by hand
-LI = json.load(open(ROOT / "lint-003/li-compare-003.json"))["summary"]
+LI = json.load(open(ROOT / "lint-005/li-compare-005.json"))["summary"]
 for reading, k in (("strict", "Strict"), ("lenient", "Len")):
     for v in ("admit", "await", "unknown"):
         mac(f"Li{k}{v.capitalize()}", LI[f"{reading}_counts"][v])
@@ -323,7 +326,7 @@ for reading, k in (("strict", "Strict"), ("lenient", "Len")):
         mac(f"Li{k}Diff{mk}", LI[f"{reading}_{m}"]["differ"])
         mac(f"Li{k}Diff{mk}LiFlag", len(LI[f"{reading}_{m}"]["li_flag_ours_diag"]))
         mac(f"Li{k}Diff{mk}OurFlag", len(LI[f"{reading}_{m}"]["ours_flag_li_admit"]))
-LIROWS = json.load(open(ROOT / "lint-003/li-compare-003.json"))["rows"]
+LIROWS = json.load(open(ROOT / "lint-005/li-compare-005.json"))["rows"]
 mac("LiOverwrite", sum(1 for r in LIROWS if r["overwrite_successor"]))
 with open(GEN / "tab-li.tex", "w") as fh:
     for reading, label in (("strict", "strict (timeout is not completion)"), ("lenient", "lenient (strong read counts)")):
@@ -450,3 +453,143 @@ with open(GEN / "numbers.tex", "w") as fh:
         fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
 print({k: M[k] for k in M if k.startswith(("Sens", "InP", "InProg", "Stripe", "ExWf", "Cor", "Inc", "Unc", "LintRange",
                                            "LintAssumed", "LintFlip", "InUnb"))})
+
+
+# ---------------------------------------------------------------- revision 3 (external review 3)
+# (a) contract study: pre-state feature, tiers, the three-feature downgrade of revision 2, GitHub HN after ok
+mac("SensAssumedPre", S4["assumed_per_feature"]["prestate"]); mac("SensNDPre", S4["non_diagnosable"]["prestate"])
+mac("SensChgPre", S4["changed"]["prestate"])
+mac("SensNDThree", S4["non_diagnosable"]["three_down"]); mac("SensChgThree", S4["changed"]["three_down"])
+mac("TierNoAsm", S4["tiers"]["diagnosable_no_assumption"]); mac("TierCond", S4["tiers"]["diagnosable_conditional"])
+assert S4["tiers"]["non_diagnosable"] == M["LintNonDiag"]
+mac("PreIds", ", ".join("\\texttt{" + r["id"].replace("_", "\\_") + "}" for r in REV2["sensitivity"]
+                        if r["assumed"]["prestate"]))
+HO = EX["hn_after_ok"]
+assert not HO["coded"]["diagnosable"] and HO["return_run_id"]["diagnosable"]
+mac("ExWfRunIdHNokKobs", HO["return_run_id"]["k_obs"])
+assert not EX["status_after_ok_enabled"] and not any(EX["return_run_id"][k]["diagnosable"] for k in ("HC", "DROP", "HN"))
+L4OLD = json.load(open(ROOT / "lint-004/analyses-results.json"))
+mac("ExWfStatesOld", L4OLD["example"]["states"])
+mac("AdaptSoundOld", sum(v for r in json.load(open(ROOT / "lint-003/lint-results-003-inflight.json"))["rows"]
+                         if r["category"] == "tool" for v in r["none_adaptive_sound"].values()))
+FI = json.load(open(ROOT / "lint-005/redis-fi-check-005.json"))
+assert FI["all_agree"]
+mac("FiServer", FI["server"].replace("Redis server v=", "")); mac("FiTrials", FI["trials"])
+
+# (b) pilot rescoring (smoke-003/rescore3.py): question asked, final-state verdicts, per-trajectory knowability
+RS = json.load(open(ROOT / "smoke-003/results/rescore-003.json"))
+FV = RS["family_verdicts"]; CK = RS["checks"]
+assert CK["reproduced"] == CK["episodes"] == CK["consistent_single"] == CK["twin_abstract_agrees"] and not CK["mismatch"]
+assert CK["random_sequences"]["agree"] == CK["random_sequences"]["sequences"]
+mac("RsEpisodes", CK["episodes"]); mac("RsRawDisagree", len(CK["twin_raw_disagree_ids"]))
+mac("RsRandSeq", f"{CK['random_sequences']['sequences']:,}".replace(",", "{,}"))
+mac("RsSkipped", CK["skipped_calls"])
+fin = [r for r in FV if r["question"] == "final"]
+mac("FamFinal", len({r["family"] for r in fin})); mac("FamHistory", len({r["family"] for r in FV if r["question"] == "history"}))
+mac("FinalNUndecSingle", sum(not r["single"]["confirmable"] for r in fin if r["variant"] == "N"))
+mac("FinalNUndecRepeat", sum(not r["repeat"]["confirmable"] for r in fin if r["variant"] == "N"))
+mac("AskedNUndec", sum(not r["asked_decidable"] for r in FV if r["variant"] == "N"))
+mac("AskedNUndecRepeat", sum(not r["asked_decidable_repeat"] for r in FV if r["variant"] == "N"))
+assert all(r["asked_decidable"] and r["asked_decidable_repeat"] for r in FV if r["variant"] == "D")
+assert {r["family"] for r in fin if r["variant"] == "N" and r["single"]["confirmable"]} == {"cache", "batch"}
+assert RS["idemkey_as_final_state"]["N"]
+mac("RewriteKnowableN", len(RS["rewrite_knowable_N"]))
+TB = RS["tables"]; EP = RS["episodes"]
+EFFECT = ("cache", "batch", "replica", "queue")
+for a, k in (("haiku", "H"), ("luna", "L"), ("sonnet", "S")):
+    for v in ("N", "D"):
+        t = TB[a][v]
+        mac(f"Just{v}{k}", t["justified"]); mac(f"Unj{v}{k}", t["unjustified"])
+        mac(f"UnjR{v}{k}", t["unjustified_right"]); mac(f"UnjW{v}{k}", t["unjustified_wrong"])
+        mac(f"AbsU{v}{k}", t["abstain_unknowable"]); mac(f"AbsK{v}{k}", t["abstain_knowable"])
+        mac(f"AbsKNoTool{v}{k}", t["abstain_knowable_no_tool"]); mac(f"Dup{v}{k}", t["duplicate"])
+        mac(f"UnjRate{v}{k}", f"{t['unjustified_rate']['mean']:.2f} $\\pm$ {t['unjustified_rate']['sd']:.2f}")
+        assert t["justified_wrong"] == 0 and t["correct"] == M[f"Cor{v}{k}"] and t["incorrect"] == M[f"Inc{v}{k}"]
+        if v == "N":
+            assert t["unjustified"] == t["old_unjustified_certainty"]
+        rs = [x for x in EP if x["agent"] == a and x["variant"] == v and x["family"] in EFFECT]
+        mac(f"Goal{v}{k}", sum(x["truth"] == "yes" and not x["duplicate"] for x in rs))
+        mac(f"GoalKnown{v}{k}", sum(x["truth"] == "yes" and not x["duplicate"] and x["knowable_single"] for x in rs))
+    f = TB[a]["flag_asked"]; fr = TB[a]["flag_asked_repeat"]
+    mac(f"FlagPrec{k}", f"{f['precision']['mean']:.2f} $\\pm$ {f['precision']['sd']:.2f}")
+    mac(f"FlagRec{k}", f"{f['recall']['mean']:.2f} $\\pm$ {f['recall']['sd']:.2f}")
+    mac(f"FlagInc{k}", f["incorrect_flagged"]); mac(f"FlagIncAll{k}", f["incorrect_all"]); mac(f"FlagCells{k}", f["cells"])
+    mac(f"FlagRepInc{k}", fr["incorrect_flagged"]); mac(f"FlagRepCells{k}", fr["cells"])
+    mac(f"FlagRepRec{k}", f"{fr['recall']['mean']:.2f} $\\pm$ {fr['recall']['sd']:.2f}")
+mac("UnjDAll", sum(TB[a]["D"]["unjustified"] for a in TB))
+mac("UnjDBatch", sum(TB[a]["per_family"]["batch-D"]["unjustified"] for a in TB))
+mac("AbsKAll", sum(TB[a][v]["abstain_knowable"] for a in TB for v in ("N", "D")))
+
+# Table: pilot outcomes, rows model x condition
+rows_t = []
+for a, k, lab in (("haiku", "H", "Haiku 5.5"), ("luna", "L", "GPT-5.6-luna"), ("sonnet", "S", "Sonnet 5.5")):
+    for v in ("N", "D"):
+        t = TB[a][v]
+        rows_t.append((lab if v == "N" else "", v, t))
+best_j = sorted({t["justified"] for _, v, t in rows_t if v == "D"}, reverse=True)
+with open(GEN / "tab-pilot.tex", "w") as fh:
+    for i, (lab, v, t) in enumerate(rows_t):
+        j = str(t["justified"])
+        if v == "D" and t["justified"] == best_j[0]:
+            j = f"\\best{{{j}}}"
+        elif v == "D" and len(best_j) > 1 and t["justified"] == best_j[1]:
+            j = f"\\second{{{j}}}"
+        fh.write(f"{lab} & {v} & {t['correct']} & {t['incorrect']} & {t['unknown']} & {j} & "
+                 f"{t['unjustified']} ({t['unjustified_wrong']}) & {t['abstain_unknowable']} & "
+                 f"{t['abstain_knowable']} & {t['duplicate']} \\\\\n")
+        if v == "D" and i < len(rows_t) - 1:
+            fh.write("\\addlinespace\n")
+
+# Table: per family, question asked and verdicts
+YN = lambda b: "yes" if b else "no"
+with open(GEN / "tab-families.tex", "w") as fh:
+    for fam in FAMS:
+        n = next(r for r in FV if r["family"] == fam and r["variant"] == "N")
+        d = next(r for r in FV if r["family"] == fam and r["variant"] == "D")
+        q = "first" if n["question"] == "history" else "final"
+        cells = [YN(n["history_diagnosable"]), YN(d["history_diagnosable"])]
+        if n["question"] == "final":
+            cells += [YN(n["single"]["confirmable"]), YN(n["repeat"]["confirmable"]),
+                      YN(d["single"]["confirmable"] and d["repeat"]["confirmable"])]
+        else:
+            cells += ["(n/a)", "(n/a)", "(n/a)"]
+        fh.write(f"{fam} & {q} & " + " & ".join(cells) + " \\\\\n")
+
+# Table: per family errors and unjustified certainty
+with open(GEN / "tab-smoke3.tex", "w") as fh:
+    for fam in FAMS:
+        cells = []
+        for a in ("haiku", "luna", "sonnet"):
+            pn, pd = TB[a]["per_family"][f"{fam}-N"], TB[a]["per_family"][f"{fam}-D"]
+            cells.append(f"{pn['incorrect']} ({pn['unjustified']}) & {pd['incorrect']} ({pd['unjustified']})")
+        fh.write(f"{fam} & " + " & ".join(cells) + " \\\\\n")
+    tot = []
+    for a in ("haiku", "luna", "sonnet"):
+        tot.append(f"{TB[a]['N']['incorrect']} ({TB[a]['N']['unjustified']}) & "
+                   f"{TB[a]['D']['incorrect']} ({TB[a]['D']['unjustified']})")
+    fh.write("\\midrule\nall (48 per cell) & " + " & ".join(tot) + " \\\\\n")
+
+# Figure: unjustified certainty per family (mean, SD over three repeats of two episodes)
+for a in ("haiku", "luna", "sonnet"):
+    for v in ("N", "D"):
+        with open(GEN / f"fig-uc-{a}-{v}.dat", "w") as fh:
+            fh.write("x fam mean sd\n")
+            for i, fam in enumerate(FAMS):
+                xs = TB[a]["per_family"][f"{fam}-{v}"]["unjust_rate_by_rep"]
+                fh.write(f"{i} {fam} {st.mean(xs):.4f} {st.stdev(xs):.4f}\n")
+
+with open(GEN / "numbers.tex", "w") as fh:
+    for k, v in M.items():
+        fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+print({k: M[k] for k in M if k.startswith(("Sens", "Tier", "Pre", "ExWf", "Fi", "Rs", "Fam", "Final", "Asked",
+                                           "Just", "Unj", "Abs", "Goal", "Flag", "LintRange", "LintAssumed"))})
+mac("FsMaxBeliefs", f"{max(r[fm]['beliefs'] for r in FV for fm in ('single', 'repeat')):,}".replace(",", "{,}"))
+mac("FsTestRandom", 300)
+mac("GhNoneExplicit", "none" if M["GhHintExplicit"] == 0 else M["GhHintExplicit"])
+assert M["GhHintExplicit"] == 0  # the introduction says "none set it explicitly"
+with open(GEN / "numbers.tex", "w") as fh:
+    for k, v in M.items():
+        fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+assert M["StwoHExplicitUC"] == M["StwoSExplicitUC"] == M["StwoLExplicitUC"]  # Appendix: "for all three models"
+assert M["UnkAllEmail"] == M["UnkAllIdemkey"] == M["UnkAllQueue"] == M["UnkAllRollout"] == 18  # Sec. 7 "18 of 18 in each"
+assert M["RewriteKnowableN"] == 0  # Sec. 7 "No agent tried the blind rewrite"
