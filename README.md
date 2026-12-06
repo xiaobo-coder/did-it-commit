@@ -1,6 +1,6 @@
 # did-it-commit
 
-Artifact for the paper **"DidItCommit: diagnosability checking for agent tool contracts"** (Xiaobo Chen, preprint).
+Artifact for the paper **"DidItCommit: diagnosability checking for agent tool contracts"** (Xiaobo Chen and Danqing Ma, preprint).
 
 A language-model agent that calls a tool with side effects (a payment, a message, a commit, a deployment) often
 cannot see what happened: the call timed out, the reply was lost, or the effect is asynchronous. This repository
@@ -12,9 +12,12 @@ on three questions:
 - **DROP**: can the agent certify that nothing committed, so a retry is safe?
 - **HN**: did an accepted asynchronous effect fail later?
 
-When a question is not decidable from the agent's tools, the checker reports the smallest set of named fixes a tool
-author can add: read-after-write, key echo (a replay flag on keyed retries), status by reference, or a documented
-in-flight bound.
+When a question is not decidable from the agent's tools, the checker reports a witness pair of runs and every
+minimum-cardinality set of candidate fix templates under the modeled assumptions: read-after-write, key echo (a
+replay flag on keyed retries), status by reference, or a documented in-flight bound.
+
+Release v1.0 is the version cited in the paper: it contains the exact configuration inventory, evidence pointers,
+analysis scripts and outputs used for the results in the paper.
 
 Everything runs on the Python standard library (tested with Python 3.9 and 3.12). No third-party packages, no network.
 
@@ -26,11 +29,15 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `diag/workflows.py` | The 13 hand-written workflow models and the contract gadgets |
 | `diag/run_feasibility.py` | Runs the checker on all workflow models, writes `results-001.json` |
 | `diag/test_checker.py` | Unit tests, including a randomized cross-check against a brute-force diagnoser |
-| `lint-001/contracts.py` | 37 real side-effecting tool contracts from 8 public MCP servers (source URL, commit, license per server; evidence per row) |
+| `lint-001/contracts.py` | 37 real side-effecting tool contracts from 8 public MCP server repositories (source URL, commit, license per repository; evidence per row); the first coding |
 | `lint-001/lint.py`, `test_lint.py` | Lint of the contracts in the default mode; cross-check against the workflow models |
 | `lint-001/lint-results-001.json` | Aggregated lint results (one row per contract, with sources and licenses) |
 | `lint-001/github-hints-001.json` | Derived facts on MCP `idempotentHint` for the GitHub server rows (no source text) |
-| `lint-002/lint2.py`, `lint-results-002.json` | Lint with in-flight requests, adaptive-agent soundness check, baseline flag, 2x2 table |
+| `lint-002/lint2.py`, `lint-results-002.json` | Lint with in-flight requests, adaptive-agent soundness check, baseline flag, 2x2 table (first coding) |
+| `lint-003/revisions.py`, `revise.py` | The revised coding used in the paper: `notion.post_page` read recoded as strong (id-free read via the parent's block children), the two SQL tools marked statement-dependent; reruns both lints on the revised rows without changing `lint-001`/`lint-002` |
+| `lint-003/lint-results-003.json`, `lint-results-003-inflight.json` | Lint results of the revised coding (default mode; three in-flight modes) |
+| `lint-004/analyses.py`, `analyses-results.json` | Per-feature assumption record (freshness, attribution, duplicate handling) and sensitivity analysis on the 35 tool configurations; check of the in-flight premise (`in_progress` replies) with a policy-restricted adaptive check; the worked example `github.run_workflow` (witness pairs, minimum fix) |
+| `lint-003/li_criteria.py`, `li-compare-003.json` | The published admission rule of Li's retry-transparency checker (arXiv:2611.23307), applied by hand to the 37 rows and compared with our verdicts |
 | `BLIND-LINT-LABELS.csv` (+ `.sha256`) | Labels of the blind second coder (an LLM agent session that could not see the first coder's labels) |
 | `lint-001/agreement.py`, `agreement-001.json` | Agreement (percent, Cohen's kappa) and verdicts under the second coder's labels |
 | `smoke-003/` | Agent-study harness of the main pilot: simulators, checker models, prompts (built in `smoke3.py`), adapters for the hosted CLIs |
@@ -41,7 +48,7 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `results-001.json` | Checker results on the workflow models |
 | `paper/numbers.py` | Recomputes every number, table and plot series of the paper from the files above |
 | `paper/runtime.py`, `paper/witness.py` | Checker runtime on the 37 contracts; example output with a witness pair |
-| `paper/generated/` | Output of `numbers.py`, `runtime.py` and `witness.py`: LaTeX macros, table rows, plot data |
+| `paper/generated/` | Output of `numbers.py`, `runtime.py` and `witness.py`: LaTeX macros, table rows, plot data, the checker output of Listing 2 (`witness-workflow.txt`) |
 | `paper/figures-tables.tex` | Standalone LaTeX source that renders the data-driven tables and the figure |
 | `MANIFEST.sha256` | SHA-256 of every file in the repository |
 
@@ -64,6 +71,14 @@ python3 -I diag/run_feasibility.py && git diff --stat results-001.json
 python3 -I lint-001/lint.py /tmp/lint-results-001.json && cmp /tmp/lint-results-001.json lint-001/lint-results-001.json
 python3 -I lint-002/lint2.py /tmp/lint-results-002.json && cmp /tmp/lint-results-002.json lint-002/lint-results-002.json
 
+# 3b. Revised coding (used for the paper's headline numbers) and the comparison with Li's admission rule
+python3 -I lint-003/revise.py /tmp/lint-results-003.json /tmp/lint-results-003-inflight.json
+cmp /tmp/lint-results-003.json lint-003/lint-results-003.json && cmp /tmp/lint-results-003-inflight.json lint-003/lint-results-003-inflight.json
+python3 -I lint-003/li_criteria.py lint-003/lint-results-003.json lint-003/lint-results-003-inflight.json /tmp/li-compare-003.json && cmp /tmp/li-compare-003.json lint-003/li-compare-003.json
+
+# 3c. Per-feature sensitivity, in-flight premise check and the worked example (github.run_workflow)
+python3 -I lint-004/analyses.py /tmp/analyses-results.json && cmp /tmp/analyses-results.json lint-004/analyses-results.json
+
 # 4. Second-coder agreement
 shasum -a 256 -c BLIND-LINT-LABELS.csv.sha256
 python3 -I lint-001/agreement.py BLIND-LINT-LABELS.csv /tmp/agreement-001.json && cmp /tmp/agreement-001.json lint-001/agreement-001.json
@@ -80,9 +95,10 @@ python3 -I smoke-003/smoke3.py /tmp/trusting-003 --agent trusting   # N: 48 unju
 python3 -I paper/numbers.py && git status --short paper/generated   # no changes expected
 cd paper && pdflatex figures-tables.tex                             # optional: render tables and figure
 
-# 8. Checker runtime (5 timed runs of step 3; rewrites paper/generated/runtime.*, times will differ) and Listing 2
+# 8. Checker runtime (5 timed runs of step 3; rewrites paper/generated/runtime.*, times will differ)
 cd ..                                                               # back to the repository root
 python3 -I paper/runtime.py
+# optional: output for the first-coding notion.post_page row (an earlier example; not used in the paper)
 python3 -I paper/witness.py && git status --short paper/generated/witness-notion.txt   # no change expected
 ```
 
@@ -91,15 +107,20 @@ What each step reproduces:
 | Paper item | Produced by | Output |
 |---|---|---|
 | Feasibility on workflow models | `diag/run_feasibility.py` | `results-001.json` -> macros `Feas*` |
-| Lint table (37 contracts) | `lint-001/lint.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
-| Retry-absorbing vs diagnosable table | `lint-002/lint2.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
+| Lint table (37 contracts, revised coding) | `lint-003/revise.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
+| Count and its range (assumptions, codings) | `lint-003/revise.py`, `lint-004/analyses.py`, `lint-001/agreement.py` -> `paper/numbers.py` | macros `LintNonDiag*`, `LintRange*`, `Sens*`, `CoderRange*` |
+| In-flight premise and adaptive check | `lint-004/analyses.py` -> `paper/numbers.py` | macros `InPremise*`, `InProg*`, `StripeAdaptKobs`, `InUnb*` |
+| Worked example and Listing 2 (`github.run_workflow`) | `lint-004/analyses.py` -> `paper/numbers.py` | `generated/witness-workflow.txt`, macros `ExWf*` |
+| Retry-absorbing vs diagnosable table | `lint-003/revise.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
+| Comparison with Li's admission rule | `lint-003/li_criteria.py` -> `paper/numbers.py` | `generated/tab-li.tex`, macros `Li*` |
+| Pilot outcomes (correct / incorrect / unknown per model and condition) | `smoke-003/results/*/summary.json` -> `paper/numbers.py` | `generated/tab-pilot.tex`, macros `Cor*`, `Inc*`, `Unc*`, `Unk*` |
 | Second-coder agreement | `lint-001/agreement.py` -> `paper/numbers.py` | macros `Kappa*`, `Agree*`, `Coder*` |
 | Pilot errors per family table | `smoke-003/results/*/summary.json` -> `paper/numbers.py` | `generated/tab-smoke3.tex` |
 | Flag-as-predictor table | same | macros `Sthree*`, `BaseAll*` |
 | Pilot figure (error rate per family) | same | `generated/fig-{haiku,luna,sonnet}-{N,D}.dat` |
 | All other numbers in the text | `paper/numbers.py` | `generated/numbers.tex` |
 | Runtime on the 37 contracts (mean, SD over 5 runs) | `paper/runtime.py` | `generated/runtime.tex`, `runtime.json` |
-| Example checker output with witness pair (Listing 2) | `paper/witness.py` | `generated/witness-notion.txt` |
+| Earlier example output (first coding, not in the paper) | `paper/witness.py` | `generated/witness-notion.txt` |
 
 `numbers.py` reads only files in this repository.
 

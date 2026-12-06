@@ -1,0 +1,1370 @@
+{
+ "summary": {
+  "tool_configurations": 35,
+  "with_any_assumption": 12,
+  "assumed_per_feature": {
+   "freshness": 7,
+   "attribution": 9,
+   "duplicates": 2
+  },
+  "non_diagnosable": {
+   "default": 3,
+   "freshness": 10,
+   "attribution": 12,
+   "duplicates": 4,
+   "all_down": 15,
+   "reads_up": 3
+  },
+  "changed": {
+   "freshness": 7,
+   "attribution": 9,
+   "duplicates": 1,
+   "all_down": 12,
+   "reads_up": 0
+  },
+  "changed_ids_all_down": [
+   "slack.post_message",
+   "slack.reply_to_thread",
+   "gitlab.create_merge_request",
+   "github.create_issue",
+   "github.add_issue_comment",
+   "resend.send_email_key",
+   "resend.send_email_nokey",
+   "supabase.apply_migration",
+   "cloudflare.r2_bucket_create",
+   "notion.post_page",
+   "notion.append_blocks",
+   "twilio.create_message"
+  ]
+ },
+ "sensitivity": [
+  {
+   "id": "fs.write_file",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "fs.edit_file",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "fs.move_file",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "git.commit",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "git.create_branch",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "memory.create_entities",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "memory.add_observations",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "redis.set",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "slack.post_message",
+   "assumed": {
+    "freshness": true,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "channel history matched by message text (unique-text assumption)",
+   "default": true,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "assumed": {
+    "freshness": true,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "thread replies matched by message text (as post_message)",
+   "default": true,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": false,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": false,
+   "all_down": false,
+   "reads_up": false
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": true
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": false,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.create_issue",
+   "assumed": {
+    "freshness": false,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "list_issues matched by title (unique-title assumption)",
+   "default": true,
+   "freshness": true,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "assumed": {
+    "freshness": false,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "get_comments matched by body (unique-body assumption)",
+   "default": true,
+   "freshness": true,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.push_files",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.create_branch",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.create_repository",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "github.run_workflow",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": false,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": false,
+   "all_down": false,
+   "reads_up": false
+  },
+  {
+   "id": "resend.send_email_key",
+   "assumed": {
+    "freshness": false,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "list-emails matched by To and Subject; status read from the same list",
+   "default": true,
+   "freshness": true,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "assumed": {
+    "freshness": false,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "list-emails matched by To and Subject; status read from the same list",
+   "default": true,
+   "freshness": true,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "assumed": {
+    "freshness": true,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": false,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "assumed": {
+    "freshness": true,
+    "attribution": false,
+    "duplicates": true
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": false,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "notion.post_page",
+   "assumed": {
+    "freshness": true,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "child_page block matched by title",
+   "default": true,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "assumed": {
+    "freshness": true,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "block children matched by content",
+   "default": true,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "twilio.create_message",
+   "assumed": {
+    "freshness": true,
+    "attribution": true,
+    "duplicates": false
+   },
+   "attribution_reason": "message list matched by To and body; status read from the same list",
+   "default": true,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": true,
+   "all_down": false,
+   "reads_up": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": true,
+   "freshness": true,
+   "attribution": true,
+   "duplicates": true,
+   "all_down": true,
+   "reads_up": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "assumed": {
+    "freshness": false,
+    "attribution": false,
+    "duplicates": false
+   },
+   "attribution_reason": null,
+   "default": false,
+   "freshness": false,
+   "attribution": false,
+   "duplicates": false,
+   "all_down": false,
+   "reads_up": false
+  }
+ ],
+ "inflight_premise": [
+  {
+   "id": "fs.write_file",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "fs.edit_file",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "fs.move_file",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "git.commit",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "git.create_branch",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "memory.create_entities",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "memory.add_observations",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "redis.set",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "sqlite.write_query",
+   "category": "statement_dependent",
+   "pending_answers_differ": false,
+   "probes": [
+    "read_unattr"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "slack.post_message",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "slack.add_reaction",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "gitlab.create_issue",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "gitlab.push_files",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.create_issue",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.add_issue_comment",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.create_pull_request",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.create_or_update_file",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.push_files",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.create_branch",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.merge_pull_request",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.create_repository",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "github.run_workflow",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read_unattr",
+    "status"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "resend.send_email_key",
+   "category": "tool",
+   "pending_answers_differ": true,
+   "probes": [
+    "read",
+    "retry_same_key",
+    "status"
+   ],
+   "DROP_by_subset": {
+    "(none)": false,
+    "read": false,
+    "retry_same_key": false,
+    "status": false,
+    "read+retry_same_key": false,
+    "read+status": false,
+    "retry_same_key+status": false,
+    "read+retry_same_key+status": false
+   },
+   "DROP_witness_all_probes": {
+    "faulty_trace": [
+     "call_x",
+     "drop_before_commit",
+     "resp_amb_n",
+     "retryk_k0_n",
+     "commit_on_retry_k0",
+     "fresh_ok_k0",
+     "_idle"
+    ],
+    "normal_trace": [
+     "call_x",
+     "commit_lost_ack",
+     "resp_amb_c",
+     "retryk_k0_c",
+     "replay_k0"
+    ],
+    "shared_observation": [
+     "call",
+     "timeout",
+     "retry_same_key",
+     "ok"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "_idle"
+     ],
+     "normal_trace": [],
+     "shared_observation": []
+    }
+   },
+   "adaptive_retry_after_timeout": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_x",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "retryk_k0_c",
+       "replay_k0",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_x",
+       "drop_before_commit",
+       "resp_amb_n",
+       "retryk_k0_n",
+       "commit_on_retry_k0",
+       "fresh_ok_k0"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout",
+       "retry_same_key",
+       "ok"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_x",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "fail_later_amb_c",
+       "read_rf0fail_c",
+       "read_rf0fail_hit",
+       "read_rf0fail_c"
+      ],
+      "normal_trace": [
+       "call_x",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "complete_amb_c",
+       "read_rf0ok_c",
+       "read_rf0ok_hit",
+       "read_rf0ok_c"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout",
+       "read",
+       "found",
+       "read"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "read_rf0fail_hit",
+        "read_rf0fail_c"
+       ],
+       "normal_trace": [
+        "read_rf0ok_hit",
+        "read_rf0ok_c"
+       ],
+       "shared_observation": [
+        "found",
+        "read"
+       ]
+      }
+     }
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null,
+     "witness": {
+      "faulty_trace": [
+       "call_x",
+       "drop_before_commit",
+       "resp_amb_n",
+       "retryk_k0_n",
+       "commit_on_retry_k0",
+       "fresh_ok_k0",
+       "_idle"
+      ],
+      "normal_trace": [
+       "call_x",
+       "commit_lost_ack",
+       "resp_amb_c",
+       "retryk_k0_c",
+       "replay_k0"
+      ],
+      "shared_observation": [
+       "call",
+       "timeout",
+       "retry_same_key",
+       "ok"
+      ],
+      "cycle": {
+       "faulty_trace": [
+        "_idle"
+       ],
+       "normal_trace": [],
+       "shared_observation": []
+      }
+     }
+    }
+   },
+   "DROP_unbounded": false
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "status"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "supabase.apply_migration",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "supabase.execute_sql",
+   "category": "statement_dependent",
+   "pending_answers_differ": false,
+   "probes": [
+    "read_unattr"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "supabase.create_branch",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "status"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "notion.post_page",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "notion.append_blocks",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "twilio.create_message",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read",
+    "status"
+   ],
+   "DROP_unbounded": false
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "category": "tool",
+   "pending_answers_differ": true,
+   "probes": [
+    "read",
+    "retry_same_key"
+   ],
+   "DROP_by_subset": {
+    "(none)": false,
+    "read": false,
+    "retry_same_key": false,
+    "read+retry_same_key": false
+   },
+   "DROP_witness_all_probes": {
+    "faulty_trace": [
+     "call_x",
+     "drop_before_commit",
+     "resp_amb_n",
+     "read_r0_n",
+     "read_r0_miss_n",
+     "read_r0_n"
+    ],
+    "normal_trace": [
+     "call_x",
+     "inflight",
+     "resp_pend",
+     "pend_probe_0_0_absent",
+     "pend_reply_0_0_absent",
+     "pend_probe_0_0_absent"
+    ],
+    "shared_observation": [
+     "call",
+     "timeout",
+     "read",
+     "absent",
+     "read"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "read_r0_miss_n",
+      "read_r0_n"
+     ],
+     "normal_trace": [
+      "pend_reply_0_0_absent",
+      "pend_probe_0_0_absent"
+     ],
+     "shared_observation": [
+      "absent",
+      "read"
+     ]
+    }
+   },
+   "adaptive_retry_after_timeout": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3,
+     "witness": null
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3,
+     "witness": null
+    }
+   },
+   "DROP_unbounded": false
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "category": "tool",
+   "pending_answers_differ": false,
+   "probes": [
+    "read_lagged"
+   ],
+   "DROP_unbounded": false
+  }
+ ],
+ "example": {
+  "id": "github.run_workflow",
+  "features": {
+   "remote": true,
+   "retry": "none",
+   "read": "unattr",
+   "async_": "status_needs_id",
+   "cached_5xx": false
+  },
+  "evidence": "the tool returns only 'Workflow run has been queued' and the status code; the REST response's workflow_run_id is discarded (actions.go:904-921, `_, resp, err =`). actions_list lists runs but cannot tell this run from runs others dispatched on the same ref. The run can fail later.",
+  "where": "pkg/github/actions.go:893-921",
+  "states": 35,
+  "probes_present": [
+   "read_unattr",
+   "status"
+  ],
+  "probes_kept": [
+   "read_unattr",
+   "status"
+  ],
+  "verdict": {
+   "HC": false,
+   "DROP": false,
+   "HN": false
+  },
+  "witness": {
+   "HC": {
+    "faulty_trace": [
+     "call_x",
+     "commit_lost_ack",
+     "resp_amb_c",
+     "complete_amb_c",
+     "read_unattr_rf0ok_c",
+     "read_unattr_rf0ok_hit",
+     "read_unattr_rf0ok_c"
+    ],
+    "normal_trace": [
+     "call_x",
+     "drop_before_commit",
+     "resp_amb_n",
+     "read_unattr_rf0fail_n",
+     "read_unattr_rf0fail_miss_n",
+     "read_unattr_rf0fail_n"
+    ],
+    "shared_observation": [
+     "call",
+     "timeout",
+     "read_unattr",
+     "value",
+     "read_unattr"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "read_unattr_rf0ok_hit",
+      "read_unattr_rf0ok_c"
+     ],
+     "normal_trace": [
+      "read_unattr_rf0fail_miss_n",
+      "read_unattr_rf0fail_n"
+     ],
+     "shared_observation": [
+      "value",
+      "read_unattr"
+     ]
+    }
+   },
+   "DROP": {
+    "faulty_trace": [
+     "call_x",
+     "drop_before_commit",
+     "resp_amb_n",
+     "read_unattr_rf0fail_n",
+     "read_unattr_rf0fail_miss_n",
+     "read_unattr_rf0fail_n"
+    ],
+    "normal_trace": [
+     "call_x",
+     "commit_lost_ack",
+     "resp_amb_c",
+     "complete_amb_c",
+     "read_unattr_rf0ok_c",
+     "read_unattr_rf0ok_hit",
+     "read_unattr_rf0ok_c"
+    ],
+    "shared_observation": [
+     "call",
+     "timeout",
+     "read_unattr",
+     "value",
+     "read_unattr"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "read_unattr_rf0fail_miss_n",
+      "read_unattr_rf0fail_n"
+     ],
+     "normal_trace": [
+      "read_unattr_rf0ok_hit",
+      "read_unattr_rf0ok_c"
+     ],
+     "shared_observation": [
+      "value",
+      "read_unattr"
+     ]
+    }
+   },
+   "HN": {
+    "faulty_trace": [
+     "call_x",
+     "commit_lost_ack",
+     "resp_amb_c",
+     "fail_later_amb_c",
+     "read_unattr_rf0fail_c",
+     "read_unattr_rf0fail_hit",
+     "read_unattr_rf0fail_c"
+    ],
+    "normal_trace": [
+     "call_x",
+     "commit_lost_ack",
+     "resp_amb_c",
+     "complete_amb_c",
+     "read_unattr_rf0ok_c",
+     "read_unattr_rf0ok_hit",
+     "read_unattr_rf0ok_c"
+    ],
+    "shared_observation": [
+     "call",
+     "timeout",
+     "read_unattr",
+     "value",
+     "read_unattr"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "read_unattr_rf0fail_hit",
+      "read_unattr_rf0fail_c"
+     ],
+     "normal_trace": [
+      "read_unattr_rf0ok_hit",
+      "read_unattr_rf0ok_c"
+     ],
+     "shared_observation": [
+      "value",
+      "read_unattr"
+     ]
+    }
+   }
+  },
+  "min_fixes": [
+   {
+    "fix": [
+     "status_endpoint"
+    ],
+    "result": {
+     "HC": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "HN": {
+      "diagnosable": true,
+      "k_obs": 2
+     },
+     "all": true,
+     "probes": [
+      "status"
+     ]
+    }
+   }
+  ],
+  "single_fixes": {
+   "key_echo": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "retry_same_key",
+     "status"
+    ]
+   },
+   "read_after_write": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_strong",
+     "status"
+    ]
+   },
+   "status_endpoint": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   }
+  }
+ }
+}

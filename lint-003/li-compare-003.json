@@ -1,0 +1,769 @@
+{
+ "summary": {
+  "strict_none": {
+   "differ": 15,
+   "rows": [
+    "fs.write_file",
+    "redis.set",
+    "slack.post_message",
+    "slack.reply_to_thread",
+    "gitlab.push_files",
+    "github.create_issue",
+    "github.add_issue_comment",
+    "github.push_files",
+    "resend.send_email_nokey",
+    "supabase.apply_migration",
+    "supabase.create_branch",
+    "supabase.deploy_edge_function",
+    "notion.post_page",
+    "notion.append_blocks",
+    "twilio.create_message"
+   ],
+   "li_flag_ours_diag": [
+    "fs.write_file",
+    "redis.set",
+    "slack.post_message",
+    "slack.reply_to_thread",
+    "gitlab.push_files",
+    "github.create_issue",
+    "github.add_issue_comment",
+    "github.push_files",
+    "resend.send_email_nokey",
+    "supabase.apply_migration",
+    "supabase.create_branch",
+    "supabase.deploy_edge_function",
+    "notion.post_page",
+    "notion.append_blocks",
+    "twilio.create_message"
+   ],
+   "ours_flag_li_admit": []
+  },
+  "strict_bounded": {
+   "differ": 17,
+   "rows": [
+    "fs.write_file",
+    "redis.set",
+    "slack.post_message",
+    "slack.reply_to_thread",
+    "slack.add_reaction",
+    "gitlab.create_merge_request",
+    "gitlab.push_files",
+    "github.create_issue",
+    "github.add_issue_comment",
+    "github.push_files",
+    "resend.send_email_nokey",
+    "supabase.apply_migration",
+    "supabase.create_branch",
+    "supabase.deploy_edge_function",
+    "notion.post_page",
+    "notion.append_blocks",
+    "twilio.create_message"
+   ],
+   "li_flag_ours_diag": [
+    "fs.write_file",
+    "redis.set",
+    "slack.post_message",
+    "slack.reply_to_thread",
+    "gitlab.push_files",
+    "github.create_issue",
+    "github.add_issue_comment",
+    "github.push_files",
+    "resend.send_email_nokey",
+    "supabase.apply_migration",
+    "supabase.create_branch",
+    "supabase.deploy_edge_function",
+    "notion.post_page",
+    "notion.append_blocks",
+    "twilio.create_message"
+   ],
+   "ours_flag_li_admit": [
+    "slack.add_reaction",
+    "gitlab.create_merge_request"
+   ]
+  },
+  "strict_unbounded": {
+   "differ": 17,
+   "rows": [
+    "fs.edit_file",
+    "fs.move_file",
+    "git.commit",
+    "git.create_branch",
+    "memory.create_entities",
+    "memory.add_observations",
+    "slack.add_reaction",
+    "gitlab.create_merge_request",
+    "github.create_pull_request",
+    "github.create_or_update_file",
+    "github.create_branch",
+    "github.merge_pull_request",
+    "github.create_repository",
+    "resend.send_email_key",
+    "cloudflare.kv_namespace_create",
+    "cloudflare.r2_bucket_create",
+    "api.stripe_create_keyed"
+   ],
+   "li_flag_ours_diag": [],
+   "ours_flag_li_admit": [
+    "fs.edit_file",
+    "fs.move_file",
+    "git.commit",
+    "git.create_branch",
+    "memory.create_entities",
+    "memory.add_observations",
+    "slack.add_reaction",
+    "gitlab.create_merge_request",
+    "github.create_pull_request",
+    "github.create_or_update_file",
+    "github.create_branch",
+    "github.merge_pull_request",
+    "github.create_repository",
+    "resend.send_email_key",
+    "cloudflare.kv_namespace_create",
+    "cloudflare.r2_bucket_create",
+    "api.stripe_create_keyed"
+   ]
+  },
+  "strict_counts": {
+   "admit": 17,
+   "await": 0,
+   "unknown": 20
+  },
+  "lenient_none": {
+   "differ": 0,
+   "rows": [],
+   "li_flag_ours_diag": [],
+   "ours_flag_li_admit": []
+  },
+  "lenient_bounded": {
+   "differ": 2,
+   "rows": [
+    "slack.add_reaction",
+    "gitlab.create_merge_request"
+   ],
+   "li_flag_ours_diag": [],
+   "ours_flag_li_admit": [
+    "slack.add_reaction",
+    "gitlab.create_merge_request"
+   ]
+  },
+  "lenient_unbounded": {
+   "differ": 32,
+   "rows": [
+    "fs.write_file",
+    "fs.edit_file",
+    "fs.move_file",
+    "git.commit",
+    "git.create_branch",
+    "memory.create_entities",
+    "memory.add_observations",
+    "redis.set",
+    "slack.post_message",
+    "slack.reply_to_thread",
+    "slack.add_reaction",
+    "gitlab.create_merge_request",
+    "gitlab.push_files",
+    "github.create_issue",
+    "github.add_issue_comment",
+    "github.create_pull_request",
+    "github.create_or_update_file",
+    "github.push_files",
+    "github.create_branch",
+    "github.merge_pull_request",
+    "github.create_repository",
+    "resend.send_email_key",
+    "resend.send_email_nokey",
+    "supabase.apply_migration",
+    "supabase.create_branch",
+    "supabase.deploy_edge_function",
+    "cloudflare.kv_namespace_create",
+    "cloudflare.r2_bucket_create",
+    "notion.post_page",
+    "notion.append_blocks",
+    "twilio.create_message",
+    "api.stripe_create_keyed"
+   ],
+   "li_flag_ours_diag": [],
+   "ours_flag_li_admit": [
+    "fs.edit_file",
+    "fs.move_file",
+    "git.commit",
+    "git.create_branch",
+    "memory.create_entities",
+    "memory.add_observations",
+    "slack.add_reaction",
+    "gitlab.create_merge_request",
+    "github.create_pull_request",
+    "github.create_or_update_file",
+    "github.create_branch",
+    "github.merge_pull_request",
+    "github.create_repository",
+    "resend.send_email_key",
+    "cloudflare.kv_namespace_create",
+    "cloudflare.r2_bucket_create",
+    "api.stripe_create_keyed"
+   ]
+  },
+  "lenient_counts": {
+   "admit": 17,
+   "await": 15,
+   "unknown": 5
+  }
+ },
+ "rows": [
+  {
+   "id": "fs.write_file",
+   "category": "tool",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": "a later write_file to the same path",
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "fs.edit_file",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "fs.move_file",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "git.commit",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "git.create_branch",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "memory.create_entities",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "memory.add_observations",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "redis.set",
+   "category": "tool",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": "a later set of the same key",
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "sqlite.write_query",
+   "category": "statement_dependent",
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "unknown",
+   "overwrite_successor": null,
+   "ours": {
+    "none": false,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "slack.post_message",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "slack.add_reaction",
+   "category": "tool",
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "gitlab.create_issue",
+   "category": "tool",
+   "retry": "none",
+   "read": "none",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "unknown",
+   "overwrite_successor": null,
+   "ours": {
+    "none": false,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "category": "tool",
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "gitlab.push_files",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.create_issue",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.add_issue_comment",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.create_pull_request",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.create_or_update_file",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.push_files",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.create_branch",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.merge_pull_request",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.create_repository",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "github.run_workflow",
+   "category": "tool",
+   "retry": "none",
+   "read": "unattr",
+   "async_": "status_needs_id",
+   "li_strict": "unknown",
+   "li_lenient": "unknown",
+   "overwrite_successor": null,
+   "ours": {
+    "none": false,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "resend.send_email_key",
+   "category": "tool",
+   "retry": "silent",
+   "read": "strong",
+   "async_": "status",
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "supabase.apply_migration",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "supabase.execute_sql",
+   "category": "statement_dependent",
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "unknown",
+   "overwrite_successor": null,
+   "ours": {
+    "none": false,
+    "bounded": false,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "supabase.create_branch",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "category": "tool",
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": "a later deploy of the same function name",
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "notion.post_page",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "notion.append_blocks",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "twilio.create_message",
+   "category": "tool",
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "li_strict": "unknown",
+   "li_lenient": "await",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "category": "tool",
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "li_strict": "admit",
+   "li_lenient": "admit",
+   "overwrite_successor": null,
+   "ours": {
+    "none": true,
+    "bounded": true,
+    "unbounded": false
+   }
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "category": "tool",
+   "retry": "none",
+   "read": "lagged",
+   "async_": null,
+   "li_strict": "unknown",
+   "li_lenient": "unknown",
+   "overwrite_successor": null,
+   "ours": {
+    "none": false,
+    "bounded": false,
+    "unbounded": false
+   }
+  }
+ ]
+}

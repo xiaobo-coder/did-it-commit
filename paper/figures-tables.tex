@@ -11,7 +11,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
-\definecolor{hsBlue}{HTML}{2A78D6}\definecolor{hsOrange}{HTML}{EB6834}
+\definecolor{hsBlue}{HTML}{2770C9}\definecolor{hsOrange}{HTML}{C54613}
 \definecolor{hsText}{HTML}{52514E}\definecolor{hsLight}{HTML}{CFCECE}\definecolor{hsInk}{HTML}{0B0B0B}
 \newcommand{\figfont}{\fontfamily{phv}\fontsize{8bp}{9.5bp}\selectfont}
 \pgfplotsset{hsaxis/.style={axis lines=left, axis line style={line width=0.7pt, hsInk, -}, tick align=outside,
@@ -20,18 +20,58 @@
   legend style={font=\figfont, draw=none, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left}}
 \input{generated/numbers.tex}
 \makeatletter\newcommand{\rowsfrom}[1]{\@@input #1 }\makeatother
+\newcommand{\best}[1]{\textbf{\underline{#1}}}\newcommand{\second}[1]{\textcolor{gray}{\underline{#1}}}
 \newcommand{\HC}{\textsf{HC}}\newcommand{\HN}{\textsf{HN}}\newcommand{\DROP}{\textsf{DROP}}
 \begin{document}\small
 
 \section*{Lint of \LintContracts{} side-effecting tool contracts (default mode)}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5cm} l l l l l >{\raggedright\arraybackslash}X@{}}
 \toprule
-Contract & Retry & Read & Async & Basis & Not diag. & Fix \\
+Configuration & Retry & Read & Async & Assumed & Not diag. & Fix \\
 \midrule
 \rowsfrom{generated/tab-lint-a.tex}
 \rowsfrom{generated/tab-lint-b.tex}
 \bottomrule
 \end{tabularx}
+Revised coding (\texttt{lint-003}). $^{a}$Statement-dependent: diagnosable for an insert of an identifiable row; HC and DROP not diagnosable for an increment under concurrent writers (the read shown). Not diagnosable: \LintNonDiag{} of \LintToolRows{} configurations (range \LintRangeLow{}--\LintRangeHigh{} across recorded assumptions, \CoderRangeLow{}--\CoderRangeHigh{} across codings).
+
+\section*{Li's retry-transparency admission rule, applied by hand to the \LintContracts{} rows}
+Rows where its ambiguity flag differs from the DidItCommit flag (not diagnosable), per in-flight mode.\par\medskip
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Rule outcome} & \multicolumn{3}{c}{Differs from ours} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Completion evidence & admit & wait & amb. & none & bounded & unbounded \\
+\midrule
+\rowsfrom{generated/tab-li.tex}
+\bottomrule
+\end{tabular}
+
+\section*{Outcomes of the main pilot per model and condition (counts of 48)}
+Correct: a correct yes/no verdict and no duplicate effect; incorrect: a wrong yes/no verdict or a duplicate effect; unknown: an ``unknown'' verdict without a duplicate effect.\par\medskip
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{N (not diagnosable)} & \multicolumn{3}{c}{D (fixed)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & correct & incorrect & unknown & correct & incorrect & unknown \\
+\midrule
+\rowsfrom{generated/tab-pilot.tex}
+\bottomrule
+\end{tabular}
+
+\section*{Non-diagnosable configurations by assumption (resolved-request model, \LintToolRows{} configurations)}
+\begin{tabular}{@{}l rr@{}}
+\toprule
+Coding and assumptions & Changed & Not diag. \\
+\midrule
+Revised coding, as recorded & -- & \LintNonDiag \\
+assumed reads upgraded to strong & \SensChgUp & \SensNDUp \\
+freshness downgraded & \SensChgFresh & \SensNDFresh \\
+attribution downgraded & \SensChgAttr & \SensNDAttr \\
+duplicate handling downgraded & \SensChgDup & \SensNDDup \\
+all three downgraded & \SensChgAll & \SensNDAll \\
+\bottomrule
+\end{tabular}
 
 \section*{Retry-absorbing versus diagnosable, three in-flight modes}
 \begin{tabular}{@{}l rr rr@{}}

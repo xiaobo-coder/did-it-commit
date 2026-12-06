@@ -1,18 +1,18 @@
-\texttt{github.\allowbreak{}push\_\allowbreak{}files} & none & strong & -- & source & -- & -- \\
-\texttt{github.\allowbreak{}create\_\allowbreak{}branch} & echo & strong & -- & source & -- & -- \\
-\texttt{github.\allowbreak{}merge\_\allowbreak{}pull\_\allowbreak{}request} & echo & strong & -- & source & -- & -- \\
-\texttt{github.\allowbreak{}create\_\allowbreak{}repository} & echo & strong & -- & source & -- & -- \\
-\texttt{github.\allowbreak{}run\_\allowbreak{}workflow} & none & unattr & status (id) & source & HC, DROP, HN & status by ref. \\
-\texttt{resend.\allowbreak{}send\_\allowbreak{}email\_\allowbreak{}key} & absorbed & strong & status & source & -- & -- \\
-\texttt{resend.\allowbreak{}send\_\allowbreak{}email\_\allowbreak{}nokey} & none & strong & status & source & -- & -- \\
-\texttt{supabase.\allowbreak{}apply\_\allowbreak{}migration} & none & strong & -- & assumed & -- & -- \\
-\texttt{supabase.\allowbreak{}execute\_\allowbreak{}sql} & none & unattr & -- & assumed & HC, DROP & key echo or read-after-write \\
-\texttt{supabase.\allowbreak{}create\_\allowbreak{}branch} & none & strong & status & source & -- & -- \\
-\texttt{supabase.\allowbreak{}deploy\_\allowbreak{}edge\_\allowbreak{}function} & absorbed & strong & -- & source & -- & -- \\
-\texttt{cloudflare.\allowbreak{}kv\_\allowbreak{}namespace\_\allowbreak{}create} & echo & strong & -- & source & -- & -- \\
-\texttt{cloudflare.\allowbreak{}r2\_\allowbreak{}bucket\_\allowbreak{}create} & echo & strong & -- & assumed & -- & -- \\
-\texttt{notion.\allowbreak{}post\_\allowbreak{}page} & none & lagged & -- & assumed & HC, DROP & read-after-write \\
-\texttt{notion.\allowbreak{}append\_\allowbreak{}blocks} & none & strong & -- & assumed & -- & -- \\
-\texttt{twilio.\allowbreak{}create\_\allowbreak{}message} & none & strong & status & assumed & -- & -- \\
-\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}keyed} & echo & strong & -- & source & -- & -- \\
-\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}search\_\allowbreak{}only} & none & lagged & -- & source & HC, DROP & read-after-write \\
+\texttt{github.\allowbreak{}push\_\allowbreak{}files} & none & strong & -- & -- & -- & -- \\
+\texttt{github.\allowbreak{}create\_\allowbreak{}branch} & echo & strong & -- & -- & -- & -- \\
+\texttt{github.\allowbreak{}merge\_\allowbreak{}pull\_\allowbreak{}request} & echo & strong & -- & -- & -- & -- \\
+\texttt{github.\allowbreak{}create\_\allowbreak{}repository} & echo & strong & -- & -- & -- & -- \\
+\texttt{github.\allowbreak{}run\_\allowbreak{}workflow} & none & unattr & status (id) & -- & HC, DROP, HN & status by ref. \\
+\texttt{resend.\allowbreak{}send\_\allowbreak{}email\_\allowbreak{}key} & absorbed & strong & status & a & -- & -- \\
+\texttt{resend.\allowbreak{}send\_\allowbreak{}email\_\allowbreak{}nokey} & none & strong & status & a & -- & -- \\
+\texttt{supabase.\allowbreak{}apply\_\allowbreak{}migration} & none & strong & -- & f & -- & -- \\
+\texttt{supabase.\allowbreak{}execute\_\allowbreak{}sql} & none & unattr & -- & (stmt.) & statement$^{a}$ & key echo or read-after-write (increment) \\
+\texttt{supabase.\allowbreak{}create\_\allowbreak{}branch} & none & strong & status & -- & -- & -- \\
+\texttt{supabase.\allowbreak{}deploy\_\allowbreak{}edge\_\allowbreak{}function} & absorbed & strong & -- & -- & -- & -- \\
+\texttt{cloudflare.\allowbreak{}kv\_\allowbreak{}namespace\_\allowbreak{}create} & echo & strong & -- & -- & -- & -- \\
+\texttt{cloudflare.\allowbreak{}r2\_\allowbreak{}bucket\_\allowbreak{}create} & echo & strong & -- & f, d & -- & -- \\
+\texttt{notion.\allowbreak{}post\_\allowbreak{}page} & none & strong & -- & f, a & -- & -- \\
+\texttt{notion.\allowbreak{}append\_\allowbreak{}blocks} & none & strong & -- & f, a & -- & -- \\
+\texttt{twilio.\allowbreak{}create\_\allowbreak{}message} & none & strong & status & f, a & -- & -- \\
+\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}keyed} & echo & strong & -- & -- & -- & -- \\
+\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}search\_\allowbreak{}only} & none & lagged & -- & -- & HC, DROP & read-after-write \\

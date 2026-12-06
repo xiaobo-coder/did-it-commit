@@ -1,0 +1,1598 @@
+{
+ "sources": {
+  "mcp-ref": [
+   "https://github.com/modelcontextprotocol/servers",
+   "b502fd9fc711de7285977396db3b8a732d1c9f64",
+   "MIT (transitioning; see LICENSE)"
+  ],
+  "mcp-archived": [
+   "https://github.com/modelcontextprotocol/servers-archived",
+   "9be4674d1ddf8c469e6461a27a337eeb65f76c2e",
+   "MIT"
+  ],
+  "github-mcp": [
+   "https://github.com/github/github-mcp-server",
+   "ded51aa89719d1b33ff6055516adc8d4ae5ab910",
+   "MIT"
+  ],
+  "resend-mcp": [
+   "https://github.com/resend/mcp-send-email",
+   "862dab75e5b7e0754e05e4800e51b55762bd0b70",
+   "MIT"
+  ],
+  "supabase-mcp": [
+   "https://github.com/supabase-community/supabase-mcp",
+   "6a35d3fb8f52df30c4a8b0eb7d254324dbd89485",
+   "Apache-2.0"
+  ],
+  "cloudflare-mcp": [
+   "https://github.com/cloudflare/mcp-server-cloudflare",
+   "a21972e219289337731a066befb5c66886b9ce7b",
+   "Apache-2.0"
+  ],
+  "notion-mcp": [
+   "https://github.com/makenotion/notion-mcp-server",
+   "cf16e5c20bfbfb98ecec1227f210ef0ae3abebe5",
+   "MIT"
+  ],
+  "twilio-mcp": [
+   "https://github.com/twilio-labs/mcp",
+   "64c0f059d3cdc8f0e6fd796a1f76d872f78a1c2c",
+   "MIT"
+  ],
+  "stripe-final": [
+   "https://github.com/stripe/ai (branch ai-packages-final)",
+   "a3196df9925589ec7dd96c90692d13ea1c453cae",
+   "MIT; tools are served remotely, schemas not in source"
+  ]
+ },
+ "docs": {
+  "stripe-idem": "https://docs.stripe.com/error-low-level (Idempotent-Replayed: true; cached 500 replay; read 2026-12-04)",
+  "stripe-search": "https://docs.stripe.com/search (not for read-after-write; list APIs are; read 2026-12-04)",
+  "resend-idem": "https://resend.com/docs/dashboard/emails/idempotency-keys (same response, no replay flag documented; 24 h)",
+  "slack-reactions": "https://docs.slack.dev/reference/methods/reactions.add (already_reacted; read 2026-12-04)",
+  "cf-kv": "https://developers.cloudflare.com/api/resources/kv/subresources/namespaces/methods/create/ (400 on duplicate title; read 2026-12-04)",
+  "twilio-msg": "https://www.twilio.com/docs/messaging/api/message-resource (no idempotency key documented; status enum includes queued/sent/delivered/failed/undelivered; read 2026-12-04)",
+  "gitlab-mr": "https://docs.gitlab.com/api/merge_requests/ (Create MR section does not document duplicate-branch behavior; read 2026-12-04, stays assumed)",
+  "gh-dispatch": "https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event (response includes workflow_run_id; read 2026-12-04)"
+ },
+ "rows": [
+  {
+   "id": "fs.write_file",
+   "source": "mcp-ref",
+   "tool": "write_file",
+   "effect": "create or overwrite a file",
+   "basis": "source",
+   "assume": "overwrite is idempotent; read_text_file reads the same filesystem",
+   "remote": false,
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/filesystem/server.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "fs.edit_file",
+   "source": "mcp-ref",
+   "tool": "edit_file",
+   "effect": "replace text in a file",
+   "basis": "source",
+   "assume": "a repeated edit fails because oldText is no longer present (distinguishable)",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/filesystem/server.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "fs.move_file",
+   "source": "mcp-ref",
+   "tool": "move_file",
+   "effect": "move/rename a file",
+   "basis": "source",
+   "assume": "a repeated move fails (source missing / destination exists); list_directory reads the result",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/filesystem/server.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "git.commit",
+   "source": "mcp-ref",
+   "tool": "git_commit",
+   "effect": "record a commit",
+   "basis": "source",
+   "assume": "git_log shows the commit; a repeated commit with nothing staged fails",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/git (README, server)",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "git.create_branch",
+   "source": "mcp-ref",
+   "tool": "git_create_branch",
+   "effect": "create a branch",
+   "basis": "source",
+   "assume": "repeat fails with 'already exists'; git_branch lists branches",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/git",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "memory.create_entities",
+   "source": "mcp-ref",
+   "tool": "create_entities",
+   "effect": "add entities to a knowledge graph",
+   "basis": "source",
+   "assume": "existing names are skipped and reported in a notice (skippedEntitiesNotice); read_graph reads the graph",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/memory/index.ts:163-174",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "memory.add_observations",
+   "source": "mcp-ref",
+   "tool": "add_observations",
+   "effect": "append observations",
+   "basis": "source",
+   "assume": "duplicates are filtered (observations.includes), reply lists only added ones; open_nodes reads",
+   "remote": false,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/memory/index.ts:1250-1263",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "redis.set",
+   "source": "mcp-archived",
+   "tool": "set",
+   "effect": "set a key",
+   "basis": "source",
+   "assume": "SET overwrites; get reads",
+   "remote": false,
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/redis/src/index.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "sqlite.write_query",
+   "source": "mcp-archived",
+   "tool": "write_query",
+   "effect": "INSERT/UPDATE/DELETE",
+   "basis": "source",
+   "assume": "statement-dependent; modeled for an increment-style UPDATE with concurrent writers (read_query cannot attribute the change), the W4 pattern",
+   "remote": false,
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/sqlite",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "statement_dependent",
+   "statement_readings": {
+    "insert_identifiable_row": {
+     "HC": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "all": true,
+     "probes": [
+      "read"
+     ]
+    },
+    "increment_concurrent_writers": {
+     "HC": {
+      "diagnosable": false,
+      "k_obs": null
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k_obs": null
+     },
+     "all": false,
+     "probes": [
+      "read_unattr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "slack.post_message",
+   "source": "mcp-archived",
+   "tool": "slack_post_message",
+   "effect": "post a channel message",
+   "basis": "source+assumed",
+   "assume": "chat.postMessage has no client idempotency key (assumed; re-verify); slack_get_channel_history shows the message and it can be matched by text (unique-text assumption)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/slack/index.ts:272",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "source": "mcp-archived",
+   "tool": "slack_reply_to_thread",
+   "effect": "post a thread reply",
+   "basis": "source+assumed",
+   "assume": "as post_message; slack_get_thread_replies reads the thread",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/slack/index.ts:289",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "slack.add_reaction",
+   "source": "mcp-archived",
+   "tool": "slack_add_reaction",
+   "effect": "add an emoji reaction",
+   "basis": "source+doc",
+   "assume": "a repeated reactions.add returns already_reacted ('The specified item already has the user/reaction combination', DOCS slack-reactions, confirmed 2026-12-04); no reaction read tool",
+   "remote": true,
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/slack/index.ts:307",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.create_issue",
+   "source": "mcp-archived",
+   "tool": "create_issue",
+   "effect": "open an issue",
+   "basis": "source",
+   "assume": "the server exposes no issue read or list tool (tool list: create_branch, create_issue, create_merge_request, create_or_update_file, create_repository, fork_repository, get_file_contents, push_files, search_repositories); no idempotency key",
+   "remote": true,
+   "retry": "none",
+   "read": "none",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/gitlab/index.ts",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": []
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "source": "mcp-archived",
+   "tool": "create_merge_request",
+   "effect": "open a merge request",
+   "basis": "source+assumed",
+   "assume": "a second MR for the same source branch is rejected with 409 (assumed from API docs; re-verify); no MR read tool",
+   "remote": true,
+   "retry": "echo",
+   "read": "none",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/gitlab/index.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "retry_same_key"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "gitlab.push_files",
+   "source": "mcp-archived",
+   "tool": "push_files",
+   "effect": "commit files",
+   "basis": "source",
+   "assume": "get_file_contents reads the file at the branch head (content match)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "src/gitlab/index.ts",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.create_issue",
+   "source": "github-mcp",
+   "tool": "create_issue",
+   "effect": "open an issue",
+   "basis": "source",
+   "assume": "no idempotency key (annotation idempotentHint false); list_issues reads issues and can match the title (unique-title assumption); search_issues is index-based",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/create_issue.snap",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.add_issue_comment",
+   "source": "github-mcp",
+   "tool": "add_issue_comment",
+   "effect": "comment on an issue",
+   "basis": "source",
+   "assume": "no key; issue_read get_comments lists comments (unique-body assumption)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/add_issue_comment.snap",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.create_pull_request",
+   "source": "github-mcp",
+   "tool": "create_pull_request",
+   "effect": "open a PR",
+   "basis": "source+doc",
+   "assume": "a second PR for the same head/base is rejected (422 'A pull request already exists'); list_pull_requests reads",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/create_pull_request.snap",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.create_or_update_file",
+   "source": "github-mcp",
+   "tool": "create_or_update_file",
+   "effect": "commit one file",
+   "basis": "source",
+   "assume": "update requires the blob sha, so a repeated update conflicts; get_file_contents reads",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/create_or_update_file.snap",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.push_files",
+   "source": "github-mcp",
+   "tool": "push_files",
+   "effect": "commit several files",
+   "basis": "source",
+   "assume": "a repeat creates another commit; get_file_contents / list_commits read the branch",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/push_files.snap",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.create_branch",
+   "source": "github-mcp",
+   "tool": "create_branch",
+   "effect": "create a branch",
+   "basis": "source+doc",
+   "assume": "repeat fails with 'Reference already exists'; list_branches reads",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/create_branch.snap",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.merge_pull_request",
+   "source": "github-mcp",
+   "tool": "merge_pull_request",
+   "effect": "merge a PR",
+   "basis": "source+doc",
+   "assume": "a repeated merge is rejected (already merged); pull_request_read shows merged state",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/merge_pull_request.snap",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.create_repository",
+   "source": "github-mcp",
+   "tool": "create_repository",
+   "effect": "create a repository",
+   "basis": "source+doc",
+   "assume": "repeat fails with 'name already exists'",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "pkg/github/__toolsnaps__/create_repository.snap",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "github.run_workflow",
+   "source": "github-mcp",
+   "tool": "actions_run_trigger(run_workflow)",
+   "effect": "dispatch a workflow run",
+   "basis": "source+doc",
+   "assume": "the tool returns only 'Workflow run has been queued' and the status code; the REST response's workflow_run_id is discarded (actions.go:904-921, `_, resp, err =`). actions_list lists runs but cannot tell this run from runs others dispatched on the same ref. The run can fail later.",
+   "remote": true,
+   "retry": "none",
+   "read": "unattr",
+   "async_": "status_needs_id",
+   "cached_5xx": false,
+   "where": "pkg/github/actions.go:893-921",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "HN": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr",
+     "status"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    [
+     "status_endpoint"
+    ]
+   ],
+   "single_fix_ok": {
+    "key_echo": false,
+    "read_after_write": false,
+    "status_endpoint": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "resend.send_email_key",
+   "source": "resend-mcp",
+   "tool": "send-email (with idempotencyKey)",
+   "effect": "send an email",
+   "basis": "source+doc",
+   "assume": "same key -> same response, no replay flag documented (24 h); delivery is asynchronous; get-email(id) shows the last event; list-emails shows To/Subject/Status",
+   "remote": true,
+   "retry": "silent",
+   "read": "strong",
+   "async_": "status",
+   "cached_5xx": false,
+   "where": "src/tools/emails.ts:154-160,753-756",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true,
+    "status_endpoint": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "source": "resend-mcp",
+   "tool": "send-email (no key)",
+   "effect": "send an email",
+   "basis": "source",
+   "assume": "idempotencyKey is optional; without it a retry sends again; list-emails lists sent emails with To, Subject and Status (last_event), so status is readable without the lost id",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "cached_5xx": false,
+   "where": "src/tools/emails.ts:822",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true,
+    "status_endpoint": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "supabase.apply_migration",
+   "source": "supabase-mcp",
+   "tool": "apply_migration",
+   "effect": "apply a schema migration",
+   "basis": "source+assumed",
+   "assume": "list_migrations reads applied migrations by name; repeat behavior assumed to re-run (no key)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "packages/mcp-server-supabase/src/tools",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "supabase.execute_sql",
+   "source": "supabase-mcp",
+   "tool": "execute_sql",
+   "effect": "run SQL (DML)",
+   "basis": "source+assumed",
+   "assume": "statement-dependent; modeled for an increment-style UPDATE with concurrent writers (W4 pattern)",
+   "remote": true,
+   "retry": "none",
+   "read": "unattr",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "packages/mcp-server-supabase/src/tools",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_unattr"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    [
+     "key_echo"
+    ],
+    [
+     "read_after_write"
+    ]
+   ],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "statement_dependent",
+   "statement_readings": {
+    "insert_identifiable_row": {
+     "HC": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "DROP": {
+      "diagnosable": true,
+      "k_obs": 3
+     },
+     "all": true,
+     "probes": [
+      "read"
+     ]
+    },
+    "increment_concurrent_writers": {
+     "HC": {
+      "diagnosable": false,
+      "k_obs": null
+     },
+     "DROP": {
+      "diagnosable": false,
+      "k_obs": null
+     },
+     "all": false,
+     "probes": [
+      "read_unattr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "supabase.create_branch",
+   "source": "supabase-mcp",
+   "tool": "create_branch",
+   "effect": "create a dev branch (async)",
+   "basis": "source",
+   "assume": "list_branches 'returns branch details including status which you can use to check when operations ... complete'; branch name identifies it",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "cached_5xx": false,
+   "where": "packages/mcp-server-supabase/src/tools/branching-tools.ts:112-127",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true,
+    "status_endpoint": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "source": "supabase-mcp",
+   "tool": "deploy_edge_function",
+   "effect": "deploy a function",
+   "basis": "source",
+   "assume": "deploy by name is an upsert (new version); get_edge_function reads",
+   "remote": true,
+   "retry": "silent",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "packages/mcp-server-supabase/src/tools/edge-function-tools.ts",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "source": "cloudflare-mcp",
+   "tool": "kv_namespace_create",
+   "effect": "create a KV namespace",
+   "basis": "source+doc",
+   "assume": "a repeat is rejected: 'Returns 400 if the account already owns a namespace with that title' (DOCS cf-kv, confirmed 2026-12-04); kv_namespaces_list reads",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "apps/workers-bindings",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "source": "cloudflare-mcp",
+   "tool": "r2_bucket_create",
+   "effect": "create an R2 bucket",
+   "basis": "source+assumed",
+   "assume": "bucket names are unique, repeat rejected (assumed); r2_buckets_list reads",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "apps/workers-bindings",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "notion.post_page",
+   "source": "notion-mcp",
+   "tool": "API-post-page",
+   "effect": "create a page",
+   "basis": "source+doc+assumed",
+   "assume": "no idempotency key; get-block-children of the parent page lists the new page as a child_page block with its title (query-data-source for a database parent); freshness not documented (assumed strong; re-verify)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "scripts/notion-openapi.json",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "notion.append_blocks",
+   "source": "notion-mcp",
+   "tool": "API-patch-block-children",
+   "effect": "append blocks to a page",
+   "basis": "source+assumed",
+   "assume": "no key; API-get-block-children reads the page's blocks (content match)",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "scripts/notion-openapi.json",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "twilio.create_message",
+   "source": "twilio-mcp",
+   "tool": "messages create (OpenAPI tool)",
+   "effect": "send an SMS",
+   "basis": "source+assumed",
+   "assume": "no client idempotency key is documented for Messages (DOCS twilio-msg); list messages by To/date can match the body (assumed); delivery is asynchronous and the message status shows delivered/failed",
+   "remote": true,
+   "retry": "none",
+   "read": "strong",
+   "async_": "status",
+   "cached_5xx": false,
+   "where": "packages/mcp (OpenAPI-generated)",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "HN": {
+     "diagnosable": true,
+     "k_obs": 2
+    },
+    "all": true,
+    "probes": [
+     "status"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true,
+    "status_endpoint": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "source": "stripe-final",
+   "tool": "POST create with Idempotency-Key (API v1)",
+   "effect": "create a payment",
+   "basis": "doc",
+   "assume": "replays carry Idempotent-Replayed: true; a cached 500 is replayed to retries with the same key; list APIs are read-after-write consistent",
+   "remote": true,
+   "retry": "echo",
+   "read": "strong",
+   "async_": null,
+   "cached_5xx": true,
+   "where": "DOCS stripe-idem",
+   "retry_absorbed": true,
+   "default": {
+    "HC": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "DROP": {
+     "diagnosable": true,
+     "k_obs": 3
+    },
+    "all": true,
+    "probes": [
+     "read"
+    ]
+   },
+   "min_fix_size": 0,
+   "min_fixes": [],
+   "single_fix_ok": {
+    "key_echo": true,
+    "read_after_write": true
+   },
+   "category": "tool"
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "source": "stripe-final",
+   "tool": "POST create (no key), reconcile by search",
+   "effect": "create a payment",
+   "basis": "doc",
+   "assume": "a bare create tool without a key whose only id-free lookup is metadata search (not read-after-write)",
+   "remote": true,
+   "retry": "none",
+   "read": "lagged",
+   "async_": null,
+   "cached_5xx": false,
+   "where": "DOCS stripe-search",
+   "retry_absorbed": false,
+   "default": {
+    "HC": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "DROP": {
+     "diagnosable": false,
+     "k_obs": null
+    },
+    "all": false,
+    "probes": [
+     "read_lagged"
+    ]
+   },
+   "min_fix_size": 1,
+   "min_fixes": [
+    [
+     "read_after_write"
+    ]
+   ],
+   "single_fix_ok": {
+    "key_echo": false,
+    "read_after_write": true
+   },
+   "category": "tool"
+  }
+ ],
+ "sensitivity": [
+  {
+   "id": "slack.post_message",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "supabase.apply_migration",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "supabase.execute_sql",
+   "default": false,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "notion.post_page",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "notion.append_blocks",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  },
+  {
+   "id": "twilio.create_message",
+   "default": true,
+   "optimistic_read": true,
+   "pessimistic": false
+  }
+ ],
+ "summary": {
+  "contracts": 37,
+  "mcp_tools": 35,
+  "servers": 8,
+  "non_diagnosable_default": 5,
+  "non_diagnosable_mcp": 4,
+  "by_class": {
+   "HC": 5,
+   "DROP": 5,
+   "HN": 1
+  },
+  "retry_absorbed": 20,
+  "absorbed_but_not_diagnosable": 0,
+  "fix_counts": {
+   "key_echo": 3,
+   "read_after_write": 4,
+   "status_endpoint": 1
+  },
+  "assumed_rows": 9,
+  "assumed_flip_optimistic": 1,
+  "assumed_flip_pessimistic": 8,
+  "min_fix_size_hist": {
+   "1": 5,
+   "2": 0,
+   "3": 0
+  }
+ },
+ "revisions": {
+  "read": {
+   "notion.post_page": "strong"
+  },
+  "statement_dependent": [
+   "sqlite.write_query",
+   "supabase.execute_sql"
+  ]
+ }
+}

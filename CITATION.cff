@@ -6,10 +6,14 @@ authors:
   - family-names: Chen
     given-names: Xiaobo
     orcid: "https://orcid.org/0009-0008-7235-6205"
+  - family-names: Ma
+    given-names: Danqing
+    affiliation: "Northeastern University"
 repository-code: "https://github.com/xiaobo-coder/did-it-commit"
 url: "https://github.com/xiaobo-coder/did-it-commit"
 license: MIT
-date-released: 2026-12-04
+version: "1.0"
+date-released: 2026-12-05
 keywords:
   - LLM agents
   - tool side effects
@@ -24,6 +28,9 @@ preferred-citation:
     - family-names: Chen
       given-names: Xiaobo
       orcid: "https://orcid.org/0009-0008-7235-6205"
+    - family-names: Ma
+      given-names: Danqing
+      affiliation: "Northeastern University"
   status: preprint
   year: 2026
   repository-code: "https://github.com/xiaobo-coder/did-it-commit"
