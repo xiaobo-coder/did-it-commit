@@ -637,7 +637,8 @@
     "key_echo": true,
     "read_after_write": true
    },
-   "category": "tool"
+   "category": "tool",
+   "attribution_assumption": "the only read, get_file_contents, matches the commit by file content (not kept unique); no commit list"
   },
   {
    "id": "github.create_issue",
@@ -817,7 +818,8 @@
     "key_echo": true,
     "read_after_write": true
    },
-   "category": "tool"
+   "category": "tool",
+   "attribution_assumption": "list_commits filters only by sha, author, path, since and until, so after a lost reply the commit is matched by its message (not kept unique); get_file_contents by content"
   },
   {
    "id": "github.create_branch",
@@ -1459,7 +1461,8 @@
     "key_echo": true,
     "read_after_write": true
    },
-   "category": "tool"
+   "category": "tool",
+   "attribution_assumption": "the list is read-after-write consistent; identifying this request's effect after a lost reply assumes an attributable match, such as a unique client reference (Stripe Search and Advanced Error Handling docs)"
   },
   {
    "id": "api.stripe_create_search_only",
@@ -1591,10 +1594,12 @@
   },
   "prestate": [
    "fs.write_file",
+   "github.push_files",
    "gitlab.push_files",
    "memory.add_observations",
    "memory.create_entities",
-   "redis.set"
+   "redis.set",
+   "supabase.deploy_edge_function"
   ]
  }
 }

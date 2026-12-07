@@ -9,9 +9,11 @@ from checker import (Automaton, active_check, check, check_all, greedy_sensors, 
                      minimal_fixes, minimal_sensors, with_delay)
 
 
-def brute_max_ambiguous(g, fclass, M):
+def brute_max_ambiguous(g, fclass, M, obs_only=False):
     """Largest m <= M such that some trace s f t (|t| = m, fault in s f) has a normal trace with
-    the same projection; -1 if none; returns M if ambiguity persists to the horizon."""
+    the same projection; -1 if none; returns M if ambiguity persists to the horizon.
+    |t| counts every event except uncounted (delivery) events; with obs_only=True it counts the observable
+    events of t instead (the measure of k_obs)."""
     isf = lambda e: g.fault.get(e) == fclass
 
     def uo_closure(S):
@@ -40,7 +42,7 @@ def brute_max_ambiguous(g, fclass, M):
                 if m is None:
                     m2 = 0 if isf(e) else None
                 else:
-                    m2 = m + (0 if e in g.uncounted else 1)
+                    m2 = m + ((lab is not None) if obs_only else (0 if e in g.uncounted else 1))
                 if m2 is not None:
                     best = max(best, min(m2, M))
                     if m2 >= M:
@@ -171,6 +173,7 @@ class RandomCrossCheck(unittest.TestCase):
             if r["diagnosable"]:
                 self.assertLess(r["k"], M)
                 self.assertEqual(r["k"], b + 1, msg=str(dict(g.trans)))
+                self.assertEqual(r["k_obs"], brute_max_ambiguous(g, "F", M, obs_only=True) + 1, msg=str(dict(g.trans)))
             else:
                 nondiag += 1
                 self.assertEqual(b, M, msg=str(dict(g.trans)))
@@ -187,6 +190,7 @@ class RandomCrossCheck(unittest.TestCase):
                 r = check(h, "F"); b = brute_max_ambiguous(h, "F", 14)
                 if r["diagnosable"]:
                     self.assertEqual(r["k"], b + 1)
+                    self.assertEqual(r["k_obs"], brute_max_ambiguous(h, "F", 14, obs_only=True) + 1)
                 else:
                     self.assertEqual(b, 14)
 

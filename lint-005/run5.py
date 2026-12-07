@@ -1,11 +1,11 @@
-"""Lint 005 (2026-12-05, revision 3): reruns every contract analysis on the revision-3 coding (lint-003 revisions
-plus lint-005/revisions5.py). Frozen code (diag/checker.py, lint-001/lint.py, lint-002/lint2.py,
+"""Rerun the contract analyses with the coding in lint-003 and lint-005/revisions5.py.
+Frozen code (diag/checker.py, lint-001/lint.py, lint-002/lint2.py,
 lint-003/li_criteria.py, lint-004/analyses.py) is imported, not modified; no earlier result file is rewritten.
 
 Outputs (one directory, given as the argument):
   lint-results-005.json           default (resolved-request) lint, same schema as lint-003/lint-results-003.json
   lint-results-005-inflight.json  three in-flight modes, same schema as lint-003/lint-results-003-inflight.json
-  li-compare-005.json             Li's admission rule, by hand, as lint-003/li_criteria.py
+  li-compare-005.json             simplified admission-rule comparison under two completion-evidence assumptions
   analyses-005.json               per-feature sensitivity with four features (freshness, attribution, duplicate
                                   handling, pre-state), the in-flight premise check, the worked example
                                   github.run_workflow (with the "return the run id" variant) and the redis.set
@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 import contracts  # noqa: E402
 import analyses as A4  # noqa: E402  (applies the lint-003 revisions to contracts.C on import)
 from revisions import STATEMENT_DEPENDENT  # noqa: E402
-from revisions5 import PRESTATE, REV3_ASYNC, apply3  # noqa: E402
+from revisions5 import ADDED_ATTRIBUTION, PRESTATE, REV3_ASYNC, apply3  # noqa: E402
 
 apply3(contracts.C)
 import lint as L  # noqa: E402
@@ -46,10 +46,12 @@ def run(main, out):
     return json.loads(Path(out).read_text())
 
 
-# 1. default and in-flight lints on the revision-3 coding
+# 1. default and in-flight lints
 d = run(L.main, OUT / "lint-results-005.json")
 for r in d["rows"]:
     r["category"] = "statement_dependent" if r["id"] in STATEMENT_DEPENDENT else "tool"
+    if r["id"] in ADDED_ATTRIBUTION:
+        r["attribution_assumption"] = ADDED_ATTRIBUTION[r["id"]]
     if r["id"] in STATEMENT_DEPENDENT:
         c = next(x for x in contracts.C if x["id"] == r["id"])
         r["statement_readings"] = {"insert_identifiable_row": L.lint({**c, "read": "strong"}),
@@ -71,14 +73,16 @@ sys.argv = argv
 # 2. per-feature sensitivity, four features
 def assumptions(c):
     a = A4.assumptions(c)
+    a["attribution"] = a["attribution"] or c["id"] in ADDED_ATTRIBUTION
     a["prestate"] = c["id"] in PRESTATE
     return a
 
 
 def down(c, feats):
     c = A4.down(c, set(feats) - {"prestate"})
+    if "attribution" in feats and c["id"] in ADDED_ATTRIBUTION and c["read"] == "strong":
+        c["read"] = "unattr"
     if "prestate" in feats and c["id"] in PRESTATE:
-        c = dict(c)
         if c["read"] == "strong":
             c["read"] = "unattr"
         if c["retry"] == "echo":
@@ -90,7 +94,7 @@ tool = [c for c in contracts.C if c["id"] not in STATEMENT_DEPENDENT]
 sens = []
 for c in tool:
     a = assumptions(c)
-    row = {"id": c["id"], "assumed": a, "attribution_reason": A4.ATTRIBUTION.get(c["id"]),
+    row = {"id": c["id"], "assumed": a, "attribution_reason": A4.ATTRIBUTION.get(c["id"]) or ADDED_ATTRIBUTION.get(c["id"]),
            "prestate_reason": PRESTATE.get(c["id"]), "default": L.lint(c)["all"]}
     for f in FE:
         row[f] = L.lint(down(c, {f}))["all"]

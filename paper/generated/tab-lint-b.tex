@@ -1,4 +1,4 @@
-\texttt{github.\allowbreak{}push\_\allowbreak{}files} & none & strong & -- & -- & -- & -- \\
+\texttt{github.\allowbreak{}push\_\allowbreak{}files} & none & strong & -- & a, p & -- & -- \\
 \texttt{github.\allowbreak{}create\_\allowbreak{}branch} & echo & strong & -- & -- & -- & -- \\
 \texttt{github.\allowbreak{}merge\_\allowbreak{}pull\_\allowbreak{}request} & echo & strong & -- & -- & -- & -- \\
 \texttt{github.\allowbreak{}create\_\allowbreak{}repository} & echo & strong & -- & -- & -- & -- \\
@@ -8,11 +8,11 @@
 \texttt{supabase.\allowbreak{}apply\_\allowbreak{}migration} & none & strong & -- & f & -- & -- \\
 \texttt{supabase.\allowbreak{}execute\_\allowbreak{}sql} & none & unattr & -- & (stmt.) & statement$^{a}$ & key echo or read-after-write (increment) \\
 \texttt{supabase.\allowbreak{}create\_\allowbreak{}branch} & none & strong & status & -- & -- & -- \\
-\texttt{supabase.\allowbreak{}deploy\_\allowbreak{}edge\_\allowbreak{}function} & absorbed & strong & -- & -- & -- & -- \\
+\texttt{supabase.\allowbreak{}deploy\_\allowbreak{}edge\_\allowbreak{}function} & absorbed & strong & -- & p & -- & -- \\
 \texttt{cloudflare.\allowbreak{}kv\_\allowbreak{}namespace\_\allowbreak{}create} & echo & strong & -- & -- & -- & -- \\
 \texttt{cloudflare.\allowbreak{}r2\_\allowbreak{}bucket\_\allowbreak{}create} & echo & strong & -- & f, d & -- & -- \\
 \texttt{notion.\allowbreak{}post\_\allowbreak{}page} & none & strong & -- & f, a & -- & -- \\
 \texttt{notion.\allowbreak{}append\_\allowbreak{}blocks} & none & strong & -- & f, a & -- & -- \\
 \texttt{twilio.\allowbreak{}create\_\allowbreak{}message} & none & strong & status & f, a & -- & -- \\
-\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}keyed} & echo & strong & -- & -- & -- & -- \\
+\texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}keyed} & echo & strong & -- & a & -- & -- \\
 \texttt{api.\allowbreak{}stripe\_\allowbreak{}create\_\allowbreak{}search\_\allowbreak{}only} & none & lagged & -- & -- & HC, DROP & read-after-write \\

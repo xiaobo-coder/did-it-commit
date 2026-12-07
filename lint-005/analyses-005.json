@@ -1,30 +1,30 @@
 {
  "summary": {
   "tool_configurations": 35,
-  "with_any_assumption": 17,
+  "with_any_assumption": 20,
   "assumed_per_feature": {
    "freshness": 7,
-   "attribution": 9,
+   "attribution": 12,
    "duplicates": 2,
-   "prestate": 5
+   "prestate": 7
   },
   "non_diagnosable": {
    "default": 3,
    "freshness": 10,
-   "attribution": 12,
+   "attribution": 15,
    "duplicates": 4,
-   "prestate": 8,
-   "three_down": 15,
-   "all_down": 20,
+   "prestate": 10,
+   "three_down": 18,
+   "all_down": 23,
    "reads_up": 3
   },
   "changed": {
    "freshness": 7,
-   "attribution": 9,
+   "attribution": 12,
    "duplicates": 1,
-   "prestate": 5,
-   "three_down": 12,
-   "all_down": 17,
+   "prestate": 7,
+   "three_down": 15,
+   "all_down": 20,
    "reads_up": 0
   },
   "changed_ids_all_down": [
@@ -38,17 +38,20 @@
    "gitlab.push_files",
    "github.create_issue",
    "github.add_issue_comment",
+   "github.push_files",
    "resend.send_email_key",
    "resend.send_email_nokey",
    "supabase.apply_migration",
+   "supabase.deploy_edge_function",
    "cloudflare.r2_bucket_create",
    "notion.post_page",
    "notion.append_blocks",
-   "twilio.create_message"
+   "twilio.create_message",
+   "api.stripe_create_keyed"
   ],
   "tiers": {
-   "diagnosable_no_assumption": 15,
-   "diagnosable_conditional": 17,
+   "diagnosable_no_assumption": 12,
+   "diagnosable_conditional": 20,
    "non_diagnosable": 3
   }
  },
@@ -341,19 +344,19 @@
    "id": "gitlab.push_files",
    "assumed": {
     "freshness": false,
-    "attribution": false,
+    "attribution": true,
     "duplicates": false,
     "prestate": true
    },
-   "attribution_reason": null,
+   "attribution_reason": "the only read, get_file_contents, matches the commit by file content (not kept unique); no commit list",
    "prestate_reason": "get_file_contents is matched by content; if the branch already held that content, the read looks the same either way",
    "default": true,
    "freshness": true,
-   "attribution": true,
+   "attribution": false,
    "duplicates": true,
    "prestate": false,
    "all_down": false,
-   "three_down": true,
+   "three_down": false,
    "reads_up": true,
    "classes_down": [
     "HC",
@@ -450,21 +453,24 @@
    "id": "github.push_files",
    "assumed": {
     "freshness": false,
-    "attribution": false,
+    "attribution": true,
     "duplicates": false,
-    "prestate": false
+    "prestate": true
    },
-   "attribution_reason": null,
-   "prestate_reason": null,
+   "attribution_reason": "list_commits filters only by sha, author, path, since and until, so after a lost reply the commit is matched by its message (not kept unique); get_file_contents by content",
+   "prestate_reason": "get_file_contents is matched by content; if the branch already held that content, the file read looks the same either way",
    "default": true,
    "freshness": true,
-   "attribution": true,
+   "attribution": false,
    "duplicates": true,
-   "prestate": true,
-   "all_down": true,
-   "three_down": true,
+   "prestate": false,
+   "all_down": false,
+   "three_down": false,
    "reads_up": true,
-   "classes_down": []
+   "classes_down": [
+    "HC",
+    "DROP"
+   ]
   },
   {
    "id": "github.create_branch",
@@ -647,19 +653,22 @@
     "freshness": false,
     "attribution": false,
     "duplicates": false,
-    "prestate": false
+    "prestate": true
    },
    "attribution_reason": null,
-   "prestate_reason": null,
+   "prestate_reason": "get_edge_function shows the files and a version number; a redeploy of unchanged files is visible only if the agent knows the version before the call (version increment assumed from the tool description, edge-function-tools.ts:90, and the version field, platform/types.ts:72)",
    "default": true,
    "freshness": true,
    "attribution": true,
    "duplicates": true,
-   "prestate": true,
-   "all_down": true,
+   "prestate": false,
+   "all_down": false,
    "three_down": true,
    "reads_up": true,
-   "classes_down": []
+   "classes_down": [
+    "HC",
+    "DROP"
+   ]
   },
   {
    "id": "cloudflare.kv_namespace_create",
@@ -778,21 +787,24 @@
    "id": "api.stripe_create_keyed",
    "assumed": {
     "freshness": false,
-    "attribution": false,
+    "attribution": true,
     "duplicates": false,
     "prestate": false
    },
-   "attribution_reason": null,
+   "attribution_reason": "the list is read-after-write consistent; identifying this request's effect after a lost reply assumes an attributable match, such as a unique client reference (Stripe Search and Advanced Error Handling docs)",
    "prestate_reason": null,
    "default": true,
    "freshness": true,
-   "attribution": true,
+   "attribution": false,
    "duplicates": true,
    "prestate": true,
-   "all_down": true,
-   "three_down": true,
+   "all_down": false,
+   "three_down": false,
    "reads_up": true,
-   "classes_down": []
+   "classes_down": [
+    "HC",
+    "DROP"
+   ]
   },
   {
    "id": "api.stripe_create_search_only",

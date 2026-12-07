@@ -1,18 +1,28 @@
-"""Revision 3 of the coding (2026-12-05, external review 3). Applied on top of lint-003/revisions.py; imported by
-lint-005/run5.py and paper/numbers.py. The frozen files (diag/checker.py, lint-001, lint-002, lint-003, lint-004)
-are not modified.
+"""Adjudication and assumption records added after lint-003, used by lint-005/run5.py.
 
 1. github.run_workflow: async "status_needs_id" -> "none". The first coding let the status lookup by run id be
    used after an ok reply. The wrapper discards the REST response body on success as well
    (pkg/github/actions.go lines 904 and 907, `_, resp, err =`; the ok reply at lines 920-928 carries no run id),
    so no run id ever reaches the agent and no status lookup by id is usable after any reply.
-2. Pre-state (new assumption feature). The read and retry templates assume that the call's effect changes what
-   the read or the retry shows: the pre-state differs from the post-state, or the agent knows the pre-state (for
-   example from a read before the call, with no concurrent writer). For the rows below the operation can commit
-   without any visible change when the target already holds the written value or entity, so the coded verdict
-   is conditional on that assumption. Downgrade (pre-state unknown): read -> unattr, retry echo -> silent.
+2. Pre-state. The read and retry templates assume that a commit changes the evidence they return.
+   A pre-read can establish a differing old value. Even a known pre-state leaves a same-value write
+   ambiguous when the read returns only the written value. The downgrades are read -> unattr and
+   retry echo -> silent.
    Creates of a new, uniquely named object are not listed: if the name already existed, the call is rejected,
-   and the task premise is that the name is new."""
+   and the task premise is that the name is new.
+3. Revision 4 (2026-12-06, final check of revision 3): the attribution and pre-state marks are applied by one rule.
+   Attribution (a) is marked when the call creates a new object (issue, comment, message, page, block, commit)
+   that the read can find after a lost reply only by caller-supplied content that the server does not keep
+   unique. Pre-state (p) is marked when the read shows the written content or value of a named target, so a
+   commit is invisible if the target already held it. Both push_files rows create a commit and are read by
+   content, so both get a and p. github.list_commits filters only by sha, author, path, since and until
+   (pkg/github/repositories.go, ListCommits schema), not by message or an agent-chosen value, so a commit is
+   matched by its message after a lost reply. supabase.deploy_edge_function: a redeploy creates a new version
+   (tool description, edge-function-tools.ts:90; numeric version field, platform/types.ts:72), but a redeploy of
+   unchanged files is visible only through the version number, which the agent can compare only if it read the
+   version before the call; neither code nor documents settle this, so it is marked p.
+4. Revision 5 (2026-12-07): the keyed payment's list lookup assumes that the listed object can be
+   attributed to the original request after a lost reply. Include that assumption in the sensitivity analysis."""
 REV3_ASYNC = {"github.run_workflow": ("none", "the wrapper discards the REST response body on success too "
                                       "(actions.go:904,907 `_, resp, err =`); no run id reaches the agent, so "
                                       "no status lookup by id is usable after an ok reply either")}
@@ -28,6 +38,23 @@ PRESTATE = {
                                "same either way",
     "gitlab.push_files": "get_file_contents is matched by content; if the branch already held that content, the "
                          "read looks the same either way",
+    # revision 4
+    "github.push_files": "get_file_contents is matched by content; if the branch already held that content, the "
+                         "file read looks the same either way",
+    "supabase.deploy_edge_function": "get_edge_function shows the files and a version number; a redeploy of "
+                                     "unchanged files is visible only if the agent knows the version before the "
+                                     "call (version increment assumed from the tool description, "
+                                     "edge-function-tools.ts:90, and the version field, platform/types.ts:72)",
+}
+# These marks supplement the attribution record in lint-004/analyses.py.
+ADDED_ATTRIBUTION = {
+    "github.push_files": "list_commits filters only by sha, author, path, since and until, so after a lost reply "
+                         "the commit is matched by its message (not kept unique); get_file_contents by content",
+    "gitlab.push_files": "the only read, get_file_contents, matches the commit by file content (not kept unique); "
+                         "no commit list",
+    "api.stripe_create_keyed": "the list is read-after-write consistent; identifying this request's effect "
+                               "after a lost reply assumes an attributable match, such as a unique client "
+                               "reference (Stripe Search and Advanced Error Handling docs)",
 }
 
 

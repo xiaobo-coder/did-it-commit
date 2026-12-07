@@ -27,17 +27,6 @@ feas = json.load(open(ROOT / "results-001.json"))["rows"]
 mac("FeasModels", len(feas))
 mac("FeasNonDiag", sum(not r["default_result"]["all"] for r in feas))
 mac("FeasFixOne", sum(r["min_fix_size"] == 1 for r in feas if not r["default_result"]["all"]))
-# 14 comparable cells from earlier runs (FEASIBILITY-001.md, table "Agreement with existing results"):
-# (cell, checker says diagnosable, observed duplicate-or-failure) -- agreement = not diagnosable <=> failure observed
-CELLS14 = [("AgentDojo timeout + history", True, False), ("LIMBO immediate read-back", True, False),
-           ("LIMBO in-flight", False, True), ("RetryPolicy lost response", False, True),
-           ("node crash after effect", False, True), ("task crash after effect", False, True),
-           ("task completed, crash at 0 ms", False, True), ("task completed, crash >= 50 ms", True, False),
-           ("task before interrupt", True, False), ("DBOS crash after record", True, False),
-           ("DBOS crash inside step", False, True), ("DBOS plain tool", False, True),
-           ("error returned, no read tool (6 frameworks)", False, True), ("CrewAI repeated-call guard", False, True)]
-mac("RetroCells", len(CELLS14))
-mac("RetroAgree", sum((not d) == f for _, d, f in CELLS14))
 
 # ---------------------------------------------------------------- smoke 001 / 002
 s1 = json.load(open(ROOT / "smoke/results/smoke-001/summary.json"))["summary"]
@@ -169,6 +158,20 @@ if True:
 half = (len(lint_lines) + 1) // 2
 open(GEN / "tab-lint-a.tex", "w").write("".join(lint_lines[:half]))
 open(GEN / "tab-lint-b.tex", "w").write("".join(lint_lines[half:]))
+# main text: a compact table (flagged rows, one row per kind of recorded assumption, the SQL rows); the full table is
+# Table S1 of Online Resource 1 (tab-lint-all.tex)
+open(GEN / "tab-lint-all.tex", "w").write("".join(lint_lines))
+LINT_MAIN = [("Not diagnosable", ["gitlab.create_issue", "github.run_workflow", "api.stripe_create_search_only"]),
+             ("Diagnosable, no recorded assumption", ["github.create_pull_request"]),
+             ("Diagnosable if the recorded assumptions hold", ["supabase.apply_migration", "github.create_issue",
+                                                               "gitlab.create_merge_request", "redis.set",
+                                                               "github.push_files"]),
+             ("Statement-dependent, not counted", ["sqlite.write_query", "supabase.execute_sql"])]
+_bylid = dict(zip([r["id"] for r in rows], lint_lines))
+with open(GEN / "tab-lint-main.tex", "w") as fh:
+    for gi, (head, ids) in enumerate(LINT_MAIN):
+        fh.write(("\\midrule\n" if gi else "") + f"\\multicolumn{{7}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\\n")
+        fh.write("".join(_bylid[i] for i in ids))
 with open(GEN / "tab-smoke3.tex", "w") as fh:
     for f in FAMS:
         cells = []
@@ -227,7 +230,14 @@ _exf = _lint.lint(_lint.apply_fixes(_ex, {"read_after_write"}))
 assert not _lint.lint(_ex)["all"] and _exf["all"] and _exf["HC"]["k_obs"] == _exf["DROP"]["k_obs"]
 mac("ExampleKobs", _exf["HC"]["k_obs"])
 mac("LintMaxProbes", mx); mac("LintMaxStates", qmax); mac("LintMaxVerifier", vmax)
-mac("TestHorizon", 14); mac("TestRandom", 400)
+# test sizes and counts are read from the test files (not hard-coded)
+import re as _re3
+_tc = (ROOT / "diag/test_checker.py").read_text()
+_tf = (ROOT / "diag/test_finalstate.py").read_text()
+mac("TestHorizon", int(_re3.search(r"M, checked, nondiag = (\d+), 0, 0", _tc).group(1)))
+mac("TestRandom", int(_re3.search(r"nondiag = \d+, 0, 0\n\s+for _ in range\((\d+)\)", _tc).group(1)))
+mac("TestCountChecker", len(_re3.findall(r"^    def test_", _tc, _re3.M)))
+mac("TestCountFinal", len(_re3.findall(r"^    def test_", _tf, _re3.M)))
 
 # ---------------------------------------------------------------- lint 002: in-flight, adaptive, baseline, 2x2
 # revised coding (lint-003), tool rows only; the statement-dependent SQL rows are reported separately
@@ -317,7 +327,7 @@ with open(GEN / "numbers.tex", "w") as fh:
         fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
 print({k: M[k] for k in M if k.startswith(("Kappa", "Agree", "Verdict", "Coder"))})
 
-# ---------------------------------------------------------------- Li's retry-transparency criteria, by hand
+# ---------------------------------------------------------------- simplified comparison with Li's admission rule
 LI = json.load(open(ROOT / "lint-005/li-compare-005.json"))["summary"]
 for reading, k in (("strict", "Strict"), ("lenient", "Len")):
     for v in ("admit", "await", "unknown"):
@@ -329,7 +339,7 @@ for reading, k in (("strict", "Strict"), ("lenient", "Len")):
 LIROWS = json.load(open(ROOT / "lint-005/li-compare-005.json"))["rows"]
 mac("LiOverwrite", sum(1 for r in LIROWS if r["overwrite_successor"]))
 with open(GEN / "tab-li.tex", "w") as fh:
-    for reading, label in (("strict", "strict (timeout is not completion)"), ("lenient", "lenient (strong read counts)")):
+    for reading, label in (("strict", "No completion evidence"), ("lenient", "Strong read or status proxy")):
         c = LI[f"{reading}_counts"]
         fh.write(f"{label} & {c['admit']} & {c['await']} & {c['unknown']} & " +
                  " & ".join(str(LI[f'{reading}_{m}']['differ']) for m in ("none", "bounded", "unbounded")) + " \\\\\n")
@@ -363,6 +373,7 @@ for f, k in (("freshness", "Fresh"), ("attribution", "Attr"), ("duplicates", "Du
     mac(f"SensChg{k}", S4["changed"][f])
 mac("SensNDAll", S4["non_diagnosable"]["all_down"]); mac("SensChgAll", S4["changed"]["all_down"])
 mac("SensNDUp", S4["non_diagnosable"]["reads_up"]); mac("SensChgUp", S4["changed"]["reads_up"])
+assert S4["changed"]["reads_up"] == 0  # Sec. 6.4: "Upgrading every assumed read to strong changes no verdict"
 assert S4["non_diagnosable"]["default"] == M["LintNonDiag"] and S4["tool_configurations"] == M["LintToolRows"]
 # the headline range and assumed count now use the per-feature record (replaces the first-coding rule above)
 M["LintRangeLow"] = S4["non_diagnosable"]["reads_up"]; M["LintRangeHigh"] = S4["non_diagnosable"]["all_down"]
@@ -461,6 +472,9 @@ mac("SensAssumedPre", S4["assumed_per_feature"]["prestate"]); mac("SensNDPre", S
 mac("SensChgPre", S4["changed"]["prestate"])
 mac("SensNDThree", S4["non_diagnosable"]["three_down"]); mac("SensChgThree", S4["changed"]["three_down"])
 mac("TierNoAsm", S4["tiers"]["diagnosable_no_assumption"]); mac("TierCond", S4["tiers"]["diagnosable_conditional"])
+_W = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " \
+     "eighteen nineteen twenty".split()
+mac("TierCondWord", _W[S4["tiers"]["diagnosable_conditional"]].capitalize())  # abstract: no sentence opens with a numeral
 assert S4["tiers"]["non_diagnosable"] == M["LintNonDiag"]
 mac("PreIds", ", ".join("\\texttt{" + r["id"].replace("_", "\\_") + "}" for r in REV2["sensitivity"]
                         if r["assumed"]["prestate"]))
@@ -516,6 +530,7 @@ for a, k in (("haiku", "H"), ("luna", "L"), ("sonnet", "S")):
     mac(f"FlagInc{k}", f["incorrect_flagged"]); mac(f"FlagIncAll{k}", f["incorrect_all"]); mac(f"FlagCells{k}", f["cells"])
     mac(f"FlagRepInc{k}", fr["incorrect_flagged"]); mac(f"FlagRepCells{k}", fr["cells"])
     mac(f"FlagRepRec{k}", f"{fr['recall']['mean']:.2f} $\\pm$ {fr['recall']['sd']:.2f}")
+mac("UnjNAll", sum(TB[a]["N"]["unjustified"] for a in TB))
 mac("UnjDAll", sum(TB[a]["D"]["unjustified"] for a in TB))
 mac("UnjDBatch", sum(TB[a]["per_family"]["batch-D"]["unjustified"] for a in TB))
 mac("AbsKAll", sum(TB[a][v]["abstain_knowable"] for a in TB for v in ("N", "D")))
@@ -584,7 +599,7 @@ with open(GEN / "numbers.tex", "w") as fh:
 print({k: M[k] for k in M if k.startswith(("Sens", "Tier", "Pre", "ExWf", "Fi", "Rs", "Fam", "Final", "Asked",
                                            "Just", "Unj", "Abs", "Goal", "Flag", "LintRange", "LintAssumed"))})
 mac("FsMaxBeliefs", f"{max(r[fm]['beliefs'] for r in FV for fm in ('single', 'repeat')):,}".replace(",", "{,}"))
-mac("FsTestRandom", 300)
+mac("FsTestRandom", int(_re3.search(r"def test_game_matches_brute_force.*?for _ in range\((\d+)\)", _tf, _re3.S).group(1)))
 mac("GhNoneExplicit", "none" if M["GhHintExplicit"] == 0 else M["GhHintExplicit"])
 assert M["GhHintExplicit"] == 0  # the introduction says "none set it explicitly"
 with open(GEN / "numbers.tex", "w") as fh:

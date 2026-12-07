@@ -23,7 +23,7 @@ replay flag on keyed retries), status by reference, or a documented in-flight bo
 Release v1.0 is the version cited in the paper: it contains the exact configuration inventory, evidence pointers,
 analysis scripts and outputs used for the results in the paper.
 
-Everything runs on the Python standard library (tested with Python 3.9 and 3.12). No third-party packages, no network.
+Everything runs on the Python standard library (tested with Python 3.9.6). No third-party packages, no network.
 
 ## Layout
 
@@ -43,6 +43,7 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `lint-003/lint-results-003.json`, `lint-results-003-inflight.json` | Lint results of the revised coding (default mode; three in-flight modes) |
 | `lint-004/analyses.py`, `analyses-results.json` | Per-feature assumption record (freshness, attribution, duplicate handling) and sensitivity analysis on the 35 tool configurations; check of the in-flight premise (`in_progress` replies) with a policy-restricted adaptive check; the worked example `github.run_workflow` (witness pairs, minimum fix) |
 | `lint-005/revisions5.py`, `run5.py` | Revision 3, the final coding used for every contract result in the paper: `github.run_workflow` async recoded to `none` (the wrapper drops the run id on success too), and a fourth assumption feature, pre-state, for overwrite-type tools; reruns the default and in-flight lints, Li's rule, the four-feature sensitivity analysis, the in-flight premise check and the worked example |
+| `lint-005/revisions5.py` (revision 4 part) | One rule for the attribution and pre-state marks: both `push_files` tools carry attribution and pre-state, `supabase.deploy_edge_function` carries pre-state (reasons in the file) |
 | `lint-005/*.json` | Outputs of `run5.py` (`lint-results-005*.json`, `li-compare-005.json`, `analyses-005.json`) |
 | `lint-005/redis-fi.sh`, `redis-fi-005.jsonl`, `redis_fi_check.py`, `redis-fi-check-005.json` | Fault injection on Redis `SET` (one local `redis:6.2-alpine` container, `--network none`) and its comparison with the `redis.set` models under a known and an unknown pre-state |
 | `lint-003/li_criteria.py`, `li-compare-003.json` | The published admission rule of Li's retry-transparency checker (arXiv:2611.23307), applied by hand to the 37 rows and compared with our verdicts |
@@ -59,6 +60,7 @@ Everything runs on the Python standard library (tested with Python 3.9 and 3.12)
 | `paper/numbers.py` | Recomputes every number, table and plot series of the paper from the files above |
 | `paper/runtime.py`, `paper/witness.py` | Checker runtime on the 37 contracts; example output with a witness pair |
 | `paper/generated/` | Output of `numbers.py`, `runtime.py` and `witness.py`: LaTeX macros, table rows, plot data, the checker output of Listing 2 (`witness-workflow.txt`) |
+| `paper/online-resource-1.pdf` | Online Resource 1 of the paper (full contract table, Li comparison, pilot development, secondary pilot tables) |
 | `paper/figures-tables.tex` | Standalone LaTeX source that renders the data-driven tables and the figure |
 | `MANIFEST.sha256` | SHA-256 of every file in the repository |
 
@@ -70,7 +72,8 @@ Run everything from the repository root. All commands are free and need no netwo
 # 0. File integrity (SHA-256 of every file)
 shasum -a 256 -c MANIFEST.sha256
 
-# 1. Checker unit tests (13 tests, about 5 s) and the lint cross-check
+# 1. Checker unit tests (13 tests, about 10 s; the random cross-checks compare k and k_obs with a brute-force diagnoser)
+#    and the lint cross-check
 python3 -I diag/test_checker.py
 python3 -I lint-001/test_lint.py                    # prints ALL OK
 
@@ -126,11 +129,11 @@ What each step reproduces:
 | Paper item | Produced by | Output |
 |---|---|---|
 | Feasibility on workflow models | `diag/run_feasibility.py` | `results-001.json` -> macros `Feas*` |
-| Lint table (37 contracts, final coding) | `lint-005/run5.py` -> `paper/numbers.py` | `generated/tab-lint-a.tex`, `tab-lint-b.tex` |
+| Lint table (37 contracts, final coding; selection in the paper, all rows in Online Resource 1) | `lint-005/run5.py` -> `paper/numbers.py` | `generated/tab-lint-main.tex`, `tab-lint-all.tex` (also `tab-lint-a.tex`, `tab-lint-b.tex`) |
 | Count and its range (assumptions, codings) | `lint-005/run5.py`, `lint-001/agreement.py` -> `paper/numbers.py` | macros `LintNonDiag*`, `LintRange*`, `Sens*`, `CoderRange*` |
 | In-flight premise and adaptive check | `lint-005/run5.py` -> `paper/numbers.py` | macros `InPremise*`, `InProg*`, `StripeAdaptKobs`, `InUnb*` |
-| Worked example and Listing 2 (`github.run_workflow`) | `lint-005/run5.py` -> `paper/numbers.py` |
-| Fault injection on Redis `SET` | `lint-005/redis-fi.sh`, `redis_fi_check.py` -> `paper/numbers.py` | macros `Fi*` | `generated/witness-workflow.txt`, macros `ExWf*` |
+| Worked example and Listing 2 (`github.run_workflow`) | `lint-005/run5.py` -> `paper/numbers.py` | `generated/witness-workflow.txt`, macros `ExWf*` |
+| Fault injection on Redis `SET` | `lint-005/redis-fi.sh`, `redis_fi_check.py` -> `paper/numbers.py` | macros `Fi*` |
 | Retry-absorbing vs diagnosable table | `lint-005/run5.py` -> `paper/numbers.py` | `generated/tab-2x2.tex` |
 | Comparison with Li's admission rule | `lint-005/run5.py` (runs `lint-003/li_criteria.py`) -> `paper/numbers.py` | `generated/tab-li.tex`, macros `Li*` |
 | Pilot outcomes (correct / incorrect / unknown, justified / unjustified certainty, abstention) | `smoke-003/rescore3.py` -> `paper/numbers.py` | `generated/tab-pilot.tex`, macros `Cor*`, `Inc*`, `Unc*`, `Just*`, `Unj*`, `Abs*`, `Goal*` |
@@ -172,7 +175,9 @@ environment-specific settings and absolute paths of the original run were remove
 local CLI config), `smoke-003/smoke.py` (import path of the live adapter, unused by the main pilot) and
 `smoke-003/run-003.sh` (absolute paths). The run logic is unchanged. The hashed plan and run-configuration lint
 files (`SMOKE-PLAN-003.md`, `run-lint-smoke-003.json`) are not included; the design is summarized below. The other 11
-hashed files match: `shasum -a 256 -c FREEZE-SHA256SUMS-003` reports only these six exceptions.
+hashed files match: `shasum -a 256 -c FREEZE-SHA256SUMS-003` reports only these six exceptions, plus one
+"improperly formatted" line, which is the freeze time stamp at the end of the file. The per-trajectory rescoring
+(`smoke-003/rescore3.py`) was added after the run; it is post hoc and uses only the logs.
 
 **Main pilot design.** 8 families x {N, D} x {fault, benign} x 3 repeats = 96 episodes per model, at most 8 tool
 steps. N is the variant the checker flags as not diagnosable for the first attempt; D adds the checker's minimal fix.
