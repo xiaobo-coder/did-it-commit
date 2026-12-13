@@ -1,0 +1,12766 @@
+{
+ "summary": {
+  "stored": {
+   "rows": 111,
+   "agree": 111,
+   "no_fix_any_size": [],
+   "size_hist": {
+    "none": {
+     "0": 32,
+     "1": 5,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "None": 0
+    },
+    "bounded": {
+     "0": 30,
+     "1": 7,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "None": 0
+    },
+    "unbounded": {
+     "0": 0,
+     "1": 30,
+     "2": 7,
+     "3": 0,
+     "4": 0,
+     "None": 0
+    }
+   }
+  },
+  "variants": {
+   "rows": 592,
+   "agree": 592,
+   "no_fix_any_size": 4
+  },
+  "random": {
+   "n": 1419,
+   "fix_agree": 1419,
+   "sensor_agree": 1419,
+   "greedy_ge_min": 567,
+   "greedy_found": 567,
+   "with_fault": 1419,
+   "min_size_hist": {
+    "None": 1018,
+    "1": 246,
+    "2": 81,
+    "0": 68,
+    "3": 6
+   }
+  },
+  "setcover": {
+   "n": 500,
+   "agree": 500,
+   "no_cover": 236,
+   "size_hist": {
+    "2": 108,
+    "1": 132,
+    "3": 23,
+    "None": 236,
+    "4": 1
+   }
+  },
+  "games": {
+   "n": 500,
+   "agree": 500,
+   "wins": 266,
+   "max_beliefs": 118
+  },
+  "seconds": {
+   "fixes": 16.2,
+   "random": 21.7,
+   "reductions": 2.7
+  }
+ },
+ "stored": [
+  {
+   "id": "fs.write_file",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "mode": "none",
+   "stored": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "mode": "none",
+   "stored": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "mode": "none",
+   "stored": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "mode": "none",
+   "stored": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "mode": "none",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "mode": "bounded",
+   "stored": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "mode": "unbounded",
+   "stored": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "inflight_bound"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "mode": "none",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "mode": "bounded",
+   "stored": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "mode": "unbounded",
+   "stored": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    2,
+    [
+     [
+      "inflight_bound",
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "fs.write_file",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.write_file",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.edit_file",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "fs.move_file",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.commit",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "git.create_branch",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.create_entities",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "memory.add_observations",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "redis.set",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "none",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "sqlite.write_query",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.post_message",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.reply_to_thread",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "slack.add_reaction",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "none",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_issue",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.create_merge_request",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "gitlab.push_files",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_issue",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.add_issue_comment",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_pull_request",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_or_update_file",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.push_files",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_branch",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.merge_pull_request",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.create_repository",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "none",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "github.run_workflow",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_key",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "resend.send_email_nokey",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.apply_migration",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "none",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.execute_sql",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.create_branch",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "supabase.deploy_edge_function",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.kv_namespace_create",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "attribution",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "attribution+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "attribution+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "cloudflare.r2_bucket_create",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.post_page",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "notion.append_blocks",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "key_echo"
+     ],
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness",
+   "loop": [
+    null,
+    []
+   ],
+   "brute": [
+    null,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+duplicates",
+   "loop": [
+    null,
+    []
+   ],
+   "brute": [
+    null,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+prestate",
+   "loop": [
+    null,
+    []
+   ],
+   "brute": [
+    null,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    null,
+    []
+   ],
+   "brute": [
+    null,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "twilio.create_message",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "status_endpoint"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "none",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+duplicates",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    0,
+    []
+   ],
+   "brute": [
+    0,
+    []
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_keyed",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "none",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+attribution",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+attribution+duplicates",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+attribution+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  },
+  {
+   "id": "api.stripe_create_search_only",
+   "down": "freshness+attribution+duplicates+prestate",
+   "loop": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "brute": [
+    1,
+    [
+     [
+      "read_after_write"
+     ]
+    ]
+   ],
+   "agree": true
+  }
+ ],
+ "random_disagreements": []
+}

@@ -1,0 +1,705 @@
+{
+ "server": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)",
+ "trials_per_history": 10,
+ "runs": 400,
+ "injection_failures": 0,
+ "reply_mismatch": 0,
+ "cells": [
+  {
+   "cell": "P1_insert_key",
+   "pre": "absent",
+   "probe": "read",
+   "model": "coded insert_identifiable_row",
+   "features": {
+    "remote": true,
+    "retry": "none",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P1_insert_key",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "insert, primary key (retry echo)",
+   "features": {
+    "remote": true,
+    "retry": "echo",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"error\": \"23505\", \"message\": \"duplicate key value violates unique constraint \\\"t_pkey\\\"\"}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"error\": \"23505\", \"message\": \"duplicate key value violates unique constraint \\\"t_pkey\\\"\"}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P2_insert_nothing",
+   "pre": "absent",
+   "probe": "read",
+   "model": "insert on conflict do nothing",
+   "features": {
+    "remote": true,
+    "retry": "echo",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P2_insert_nothing",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "insert on conflict do nothing",
+   "features": {
+    "remote": true,
+    "retry": "echo",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 0\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 0\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P4_increment",
+   "pre": "absent",
+   "probe": "read",
+   "model": "coded increment_concurrent_writers",
+   "features": {
+    "remote": true,
+    "retry": "none",
+    "read": "unattr"
+   },
+   "runs": 80,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"12\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"12\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true
+  },
+  {
+   "cell": "P4_increment",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "coded increment_concurrent_writers",
+   "features": {
+    "remote": true,
+    "retry": "none",
+    "read": "unattr"
+   },
+   "runs": 80,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": null,
+   "note": "not a probe in the model (retry none: re-issuing repeats the effect)",
+   "agree": null,
+   "duplicate_effect": [
+    "{\"tags\": [\"SELECT 1\"], \"rows\": [[\"12\"]]}",
+    "{\"tags\": [\"SELECT 1\"], \"rows\": [[\"13\"]]}"
+   ]
+  },
+  {
+   "cell": "P5_increment_solo",
+   "pre": "absent",
+   "probe": "read",
+   "model": "increment, single writer",
+   "features": {
+    "remote": true,
+    "retry": "none",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P5_increment_solo",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "increment, single writer",
+   "features": {
+    "remote": true,
+    "retry": "none",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": null,
+   "note": "not a probe in the model (retry none: re-issuing repeats the effect)",
+   "agree": null,
+   "duplicate_effect": [
+    "{\"tags\": [\"SELECT 1\"], \"rows\": [[\"12\"]]}"
+   ]
+  },
+  {
+   "cell": "P6_increment_keyed",
+   "pre": "absent",
+   "probe": "read",
+   "model": "increment + key_echo fix",
+   "features": {
+    "remote": true,
+    "retry": "echo",
+    "read": "unattr"
+   },
+   "runs": 80,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"12\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"12\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}]",
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"11\"]], \"tags\": [\"SELECT 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true
+  },
+  {
+   "cell": "P6_increment_keyed",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "increment + key_echo fix",
+   "features": {
+    "remote": true,
+    "retry": "echo",
+    "read": "unattr"
+   },
+   "runs": 80,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 0\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 0\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"10\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"UPDATE 1\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "absent",
+   "probe": "read",
+   "model": "upsert, pre-state differs (coded)",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"SELECT 0\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "absent",
+   "probe": "retry",
+   "model": "upsert, pre-state differs (coded)",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [], \"tags\": [\"SELECT 0\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "other",
+   "probe": "read",
+   "model": "upsert, pre-state differs (coded)",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": true,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": true
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": true
+    }
+   },
+   "observed_witness": null,
+   "observed_steps_after_fault": 3,
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "other",
+   "probe": "retry",
+   "model": "upsert, pre-state differs (coded)",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "strong"
+   },
+   "runs": 40,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"w\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "same",
+   "probe": "read",
+   "model": "upsert, pre-state downgrade",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "unattr"
+   },
+   "runs": 40,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true
+  },
+  {
+   "cell": "P3_upsert",
+   "pre": "same",
+   "probe": "retry",
+   "model": "upsert, pre-state downgrade",
+   "features": {
+    "remote": true,
+    "retry": "silent",
+    "read": "unattr"
+   },
+   "runs": 40,
+   "observed_separates": false,
+   "observed": {
+    "timeout": {
+     "committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    },
+    "error": {
+     "committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "not_committed_answers": [
+      "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+     ],
+     "disjoint": false
+    }
+   },
+   "observed_witness": {
+    "reply": "timeout",
+    "shared_answer": "[{\"rows\": [[\"v\"]], \"tags\": [\"SELECT 1\"]}, {\"rows\": [], \"tags\": [\"INSERT 0 1\"]}]"
+   },
+   "observed_steps_after_fault": null,
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  }
+ ],
+ "scored_cells": 14,
+ "agree": 14
+}

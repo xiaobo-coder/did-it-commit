@@ -1,0 +1,22 @@
+{
+ "setcover": {
+  "n": 500,
+  "agree": 500,
+  "no_cover": 236,
+  "size_hist": {
+   "2": 108,
+   "1": 132,
+   "3": 23,
+   "None": 236,
+   "4": 1
+  },
+  "disagreements": []
+ },
+ "games": {
+  "n": 500,
+  "agree": 500,
+  "wins": 266,
+  "disagreements": [],
+  "max_beliefs": 118
+ }
+}

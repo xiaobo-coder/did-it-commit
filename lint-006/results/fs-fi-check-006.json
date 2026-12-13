@@ -1,0 +1,312 @@
+{
+ "meta": {
+  "python": "3.12.16",
+  "workdir_fs": [
+   "tmpfs"
+  ]
+ },
+ "runs": 90,
+ "trials": 10,
+ "injection_failures": 0,
+ "cells": [
+  {
+   "pre": "absent",
+   "probe": "read",
+   "observed_separates": true,
+   "committed": [
+    "[{\"error\": \"ENOENT\"}, {\"content\": \"v\\n\"}]"
+   ],
+   "dropped": [
+    "[{\"error\": \"ENOENT\"}, {\"error\": \"ENOENT\"}]"
+   ],
+   "model": "coded (pre-state differs)",
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "pre": "absent",
+   "probe": "list",
+   "observed_separates": true,
+   "committed": [
+    "[\"f.txt\"]"
+   ],
+   "dropped": [
+    "[]"
+   ],
+   "model": "list_directory as the read (names only: strong iff the file was absent)",
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true,
+   "naive_coded_prediction": true,
+   "naive_agree": true
+  },
+  {
+   "pre": "absent",
+   "probe": "retry",
+   "observed_separates": false,
+   "committed": [
+    "[{\"error\": \"ENOENT\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "dropped": [
+    "[{\"error\": \"ENOENT\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "model": "coded (pre-state differs)",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  },
+  {
+   "pre": "absent",
+   "probe": "file_info_ms",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  },
+  {
+   "pre": "absent",
+   "probe": "file_info_ns",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  },
+  {
+   "pre": "other",
+   "probe": "read",
+   "observed_separates": true,
+   "committed": [
+    "[{\"content\": \"w\\n\"}, {\"content\": \"v\\n\"}]"
+   ],
+   "dropped": [
+    "[{\"content\": \"w\\n\"}, {\"content\": \"w\\n\"}]"
+   ],
+   "model": "coded (pre-state differs)",
+   "predicted_separates": true,
+   "k_obs": 3,
+   "model_witness": null,
+   "agree": true
+  },
+  {
+   "pre": "other",
+   "probe": "list",
+   "observed_separates": false,
+   "committed": [
+    "[\"f.txt\"]"
+   ],
+   "dropped": [
+    "[\"f.txt\"]"
+   ],
+   "model": "list_directory as the read (names only: strong iff the file was absent)",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true,
+   "naive_coded_prediction": true,
+   "naive_agree": false
+  },
+  {
+   "pre": "other",
+   "probe": "retry",
+   "observed_separates": false,
+   "committed": [
+    "[{\"content\": \"w\\n\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "dropped": [
+    "[{\"content\": \"w\\n\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "model": "coded (pre-state differs)",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  },
+  {
+   "pre": "other",
+   "probe": "file_info_ms",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  },
+  {
+   "pre": "other",
+   "probe": "file_info_ns",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  },
+  {
+   "pre": "same",
+   "probe": "read",
+   "observed_separates": false,
+   "committed": [
+    "[{\"content\": \"v\\n\"}, {\"content\": \"v\\n\"}]"
+   ],
+   "dropped": [
+    "[{\"content\": \"v\\n\"}, {\"content\": \"v\\n\"}]"
+   ],
+   "model": "pre-state downgrade",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true
+  },
+  {
+   "pre": "same",
+   "probe": "list",
+   "observed_separates": false,
+   "committed": [
+    "[\"f.txt\"]"
+   ],
+   "dropped": [
+    "[\"f.txt\"]"
+   ],
+   "model": "list_directory as the read (names only: strong iff the file was absent)",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "read_unattr",
+    "value",
+    "read_unattr"
+   ],
+   "agree": true,
+   "naive_coded_prediction": false,
+   "naive_agree": true
+  },
+  {
+   "pre": "same",
+   "probe": "retry",
+   "observed_separates": false,
+   "committed": [
+    "[{\"content\": \"v\\n\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "dropped": [
+    "[{\"content\": \"v\\n\"}, \"Successfully wrote to f.txt\"]"
+   ],
+   "model": "pre-state downgrade",
+   "predicted_separates": false,
+   "k_obs": null,
+   "model_witness": [
+    "call",
+    "timeout",
+    "retry_same_key",
+    "ok"
+   ],
+   "agree": true
+  },
+  {
+   "pre": "same",
+   "probe": "file_info_ms",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  },
+  {
+   "pre": "same",
+   "probe": "file_info_ns",
+   "observed_separates": true,
+   "committed": [
+    "[true]"
+   ],
+   "dropped": [
+    "[false]"
+   ],
+   "model": "exploratory (outside the coded probe set; needs a get_file_info before the call)",
+   "agree": null
+  }
+ ],
+ "partial": {
+  "absent": {
+   "read": [
+    "{\"content\": \"\"}"
+   ],
+   "distinct_from_committed_and_dropped": true,
+   "after_retry": [
+    "{\"content\": \"v\\n\"}"
+   ]
+  },
+  "other": {
+   "read": [
+    "{\"content\": \"\"}"
+   ],
+   "distinct_from_committed_and_dropped": true,
+   "after_retry": [
+    "{\"content\": \"v\\n\"}"
+   ]
+  },
+  "same": {
+   "read": [
+    "{\"content\": \"\"}"
+   ],
+   "distinct_from_committed_and_dropped": true,
+   "after_retry": [
+    "{\"content\": \"v\\n\"}"
+   ]
+  }
+ },
+ "retry_final_content": [
+  "{\"content\": \"v\\n\"}"
+ ],
+ "same_prestate_min_mtime_gap_ms": 2.017489,
+ "scored": 9,
+ "agree": 9,
+ "naive_list_mismatches": [
+  "other"
+ ]
+}

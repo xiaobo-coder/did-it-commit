@@ -1,0 +1,29 @@
+% lint-006 experiment B and addendum B2 (results/xcheck-006.json, results/props-006.json).
+\begin{table}[t]
+\centering
+\caption{Independent cross-check of the verifier and random tests of the new statements.}
+\label{tab:xcheck}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Suite & Instances & Comparisons & Result \\
+\midrule
+Lint configurations, coded and 15 downgrades & 592 & \multirow{3}{*}{4\,948} & \multirow{3}{*}{0 disagreements} \\
+Lint configurations, in flight ($T = 2$, unbounded) & 74 & & \\
+Lint configurations, delayed ($d \in \{1,2\}$, FIFO, reorder) & 148 & & \\
+Random automata (2--8 states) & 10\,000 & 10\,000 & 0 disagreements \\
+Random automata, delayed & 2\,000 & 2\,000 & 0 disagreements \\
+\midrule
+Refinement, Proposition~\ref{prop:mono}(a) & 624 & 624 & 0 counterexamples \\
+Refinement, post-hoc generator & 1\,136 & 1\,136 & 0 counterexamples \\
+Probe sets, Proposition~\ref{prop:mono}(b) & 10\,779 & 43\,116 & both directions found \\
+Confirmability rounds, Proposition~\ref{prop:confirm} & 10\,000 & 10\,000 & 0 counterexamples \\
+Delay state bound, Definition~\ref{def:delay} & 59\,364 & 59\,364 & 0 violations \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{\linewidth}\footnotesize
+Upper part: diagnosability, $k$ and $k_\mathrm{obs}$ from the checker compared with two new procedures on an observer product (states $(q, f, B)$ with $B$ the fault-free states consistent with the observations), one by cycle search and one by unfolding Definition~\ref{def:diag} layer by layer; a comparison is one (automaton, static probe subset, class) triple, and the 814 configuration variants contain 105 distinct automata. All 37 lint verdicts in the three in-flight modes matched. Lower part: refinement splits every answer label in two, optionally also making unobservable non-fault events visible; instances are the diagnosable ones with a reachable fault, each refined both ways. Probe sets: 1\,169 instances lose diagnosability when a probe is added (257 with the fault reachable in the smaller automaton) and 485 gain it. Confirmability: rounds until the attractor stabilizes $\le$ the number of reachable beliefs, and the least round equals a minimax search over histories and the checker's call count, on every instance. Delay: reachable states $\le |Q| \sum_{i \le d} |\Delta|^i$, $d \in \{1,2,3\}$, attained with equality on some instances.
+\end{minipage}
+\end{table}

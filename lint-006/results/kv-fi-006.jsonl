@@ -1,0 +1,81 @@
+{"trial":1,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":1,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":1,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":1,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":1,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":1,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":1,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":1,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":2,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":2,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":2,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":2,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":2,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":2,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":2,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":2,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":3,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":3,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":3,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":3,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":3,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":3,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":3,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":3,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":4,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":4,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":4,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":4,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":4,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":4,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":4,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":4,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":5,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":5,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":5,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":5,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":5,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":5,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":5,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":5,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":6,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":6,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":6,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":6,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":6,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":6,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":6,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":6,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":7,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":7,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":7,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":7,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":7,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":7,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":7,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":7,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":8,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":8,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":8,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":8,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":8,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":8,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":8,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":8,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":9,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":9,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":9,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":9,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":9,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":9,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":9,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":9,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":10,"cell":"unique","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":10,"cell":"unique","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":10,"cell":"queued","concurrent":0,"history":"committed_lost","before":"a m ","read":"a m m ","retry_reply":"4"}
+{"trial":10,"cell":"queued","concurrent":0,"history":"dropped","before":"a m ","read":"a m ","retry_reply":"3"}
+{"trial":10,"cell":"concurrent","concurrent":0,"history":"committed_lost","before":"a ","read":"a m ","retry_reply":"3"}
+{"trial":10,"cell":"concurrent","concurrent":0,"history":"dropped","before":"a ","read":"a ","retry_reply":"2"}
+{"trial":10,"cell":"concurrent","concurrent":1,"history":"committed_lost","before":"a ","read":"a m m ","retry_reply":"4"}
+{"trial":10,"cell":"concurrent","concurrent":1,"history":"dropped","before":"a ","read":"a m ","retry_reply":"3"}
+{"server":"Redis server v=6.2.24"}

@@ -1,0 +1,25 @@
+% Mechanization paragraph and table for the paper (inserted at the end of Section "Validation against
+% implementation evidence"). Requires booktabs, tabularx, array and the paper's \tabfont.
+
+\paragraph{Mechanization.}\label{sec:mech} The proofs are a separate question from the models. We checked the diagnosability results of Section~\ref{sec:diagfirst} and Lemma~\ref{lem:labelmap} in Lean~4 (version 4.36.0, core library only, about 1\,200 lines, folder \texttt{lean-mech}); Table~\ref{tab:lean} lists them. The definitions follow Definitions~\ref{def:automaton}, \ref{def:diag} and~\ref{def:verifier}. Runs are finite event words, and the length measure is a parameter, so one proof covers both counting conventions. The general theorems hold for any automaton, so they apply to $G^\circ$ and to every $(G|_S)^\circ$. Proposition~\ref{prop:verifier} is checked in two forms. The bounded form needs no finiteness: for every $n$, $D_\ell(n)$ holds iff the verifier has no path that enters the faulty region by an $F$ move and then takes $n$ counted (or observable) moves. The exact bounds $k = M + 1$ and $k_\mathrm{obs} = M_\mathrm{obs} + 1$ follow from it. The cycle form assumes finitely many states and uses a pigeonhole argument written in core Lean. The two-state witness of Proposition~\ref{prop:mono}(b) is checked on the concrete automaton; the second claim of part~(b) is checked on a four-state automaton instead of the running example. No proof uses \texttt{sorry} or \texttt{native\_decide}, and \texttt{\#print axioms} reports only Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A clean build takes about 5\,s. Not checked are the delay transform with the bound $k_\mathrm{obs} \le k + d$ for $d \ge 1$, Propositions~\ref{prop:inflight} and~\ref{prop:cost}, the confirmability results, the template semantics with Lemma~\ref{lem:compiler} and Theorem~\ref{thm:mono}, Theorem~\ref{thm:fix}, and the checker code.
+
+\begin{table}[t]
+\caption{Results checked in Lean~4 (\texttt{lean-mech})}
+\label{tab:lean}
+\centering
+\tabfont
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Paper result & Lean theorem & Scope \\
+\midrule
+Lemma~\ref{lem:pairing} & \texttt{pairing} & from any verifier node \\
+Prop.~\ref{prop:verifier}, bounded form & \texttt{D\_iff\_not\_Amb} & both measures, any automaton \\
+Prop.~\ref{prop:verifier}(a) & \texttt{not\_diagnosable\_iff\_cycle} & finite $Q$; ($\Leftarrow$) for any automaton \\
+Prop.~\ref{prop:verifier}(b) & \texttt{bound\_iff}, \texttt{diagnosable\_bound}, \texttt{diagnosable\_kobs} & $k$; $k_\mathrm{obs}$ for the immediate channel \\
+Eq.~\eqref{eq:bounds}, $d = 0$ & \texttt{kobs\_le\_k} & immediate channel \\
+Prop.~\ref{prop:mono}(a) & \texttt{D\_refine}, \texttt{bound\_refine} & every $n$; $k' \le k$ \\
+Prop.~\ref{prop:mono}(b) & \texttt{TwoState.nonmono\_add\_probe}, \texttt{FourState.nonmono\_remove\_probe} & concrete automata \\
+Lemma~\ref{lem:labelmap} & \texttt{D\_of\_sim}, \texttt{bound\_of\_sim} & both measures \\
+\bottomrule
+\end{tabularx}
+\end{table}

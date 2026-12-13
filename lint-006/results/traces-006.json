@@ -1,0 +1,32 @@
+{
+ "note": "Source traces (experiment D). Read-only snapshots in the data-untrusted folder at the commits listed in lint-001/contracts.py SOURCES; no third-party code was executed. Coded features from lint-001/contracts.py with the lint-003/005 revisions.",
+ "traces": [
+  {"id": "fs.write_file", "repo": "modelcontextprotocol/servers", "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+   "coded": {"remote": false, "retry": "silent", "read": "strong", "async": null, "prestate_mark": true},
+   "evidence": [
+    {"feature": "remote=false", "where": "src/filesystem/index.ts:22,280", "finding": "stdio transport; local filesystem, no HTTP error branch"},
+    {"feature": "retry=silent", "where": "src/filesystem/server.ts:558-590; lib.ts:653-667", "finding": "exclusive create, else overwrite in place; the reply is always 'Successfully wrote to <path>' (server.ts:582); annotation idempotentHint true (server.ts:569)"},
+    {"feature": "read=strong", "where": "src/filesystem/server.ts:406 (read_text_file); lib.ts:641-651", "finding": "reads the same file through the same pinned-directory code"},
+    {"feature": "pre-state mark", "where": "lib.ts:670-705; pinned-directory.ts:325-350", "finding": "overwrite keeps the inode and only truncates and rewrites, so content and name are unchanged when the file already held the content"},
+    {"feature": "not modeled", "where": "lib.ts:694-695", "finding": "'a crash mid-write leaves a partly written file': a third outcome (truncated file) that the two-outcome template omits; reproduced by fault injection A2 (partial)"},
+    {"feature": "not in the probe set", "where": "lib.ts:633 (modified: stats.mtime); server.ts get_file_info", "finding": "get_file_info exposes the modification time, which separates a committed same-content write if the agent read it before the call (A2 exploratory)"}],
+   "matches_coding": true},
+  {"id": "memory.create_entities", "repo": "modelcontextprotocol/servers", "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+   "coded": {"remote": false, "retry": "echo", "read": "strong", "async": null, "prestate_mark": true},
+   "evidence": [
+    {"feature": "retry=echo", "where": "src/memory/index.ts:1190-1211, 163-178, 1618-1640", "finding": "createEntities filters names that already exist; the tool adds the skippedEntitiesNotice and a 'skipped' field, so a retry after a commit replies differently from a first create"},
+    {"feature": "read=strong", "where": "src/memory/index.ts:1863 (read_graph), 1936 (open_nodes)", "finding": "both read the same graph file under the same lock"},
+    {"feature": "pre-state mark", "where": "src/memory/index.ts:1193-1200", "finding": "if the name existed before the call, the retry is skipped and the graph is unchanged either way, so neither the notice nor read_graph separates the histories"},
+    {"feature": "annotation", "where": "src/memory/index.ts:1614", "finding": "idempotentHint true"}],
+   "matches_coding": true},
+  {"id": "supabase.execute_sql", "repo": "supabase-community/supabase-mcp", "commit": "6a35d3fb8f52df30c4a8b0eb7d254324dbd89485",
+   "coded": {"remote": true, "retry": "none", "read": "unattr (increment reading) / strong (insert reading)", "async": null},
+   "evidence": [
+    {"feature": "remote=true", "where": "packages/mcp-server-supabase/src/platform/api-platform.ts:209-233", "finding": "POST /v1/projects/{ref}/database/query on the management API; failures raise 'Failed to execute SQL query'"},
+    {"feature": "retry=none", "where": "api-platform.ts:215-226; tools/database-operation-tools.ts:313-317", "finding": "the request body has query, parameters and read_only, no idempotency key; annotation idempotentHint false"},
+    {"feature": "reply format", "where": "api-platform.ts:233; database-operation-tools.ts:681-690", "finding": "the tool returns only the result rows (response.data) inside an untrusted-data boundary; no affected-row count is visible in the client code. An INSERT ... ON CONFLICT DO NOTHING or a keyed UPDATE therefore replies the same either way unless the statement adds RETURNING (A1 post-hoc view)"},
+    {"feature": "not modeled", "where": "database-operation-tools.ts:617-667", "finding": "destructive statements may be gated by a user confirmation (elicitation); a declined call is a definitive non-commit reply, like a 4xx"}],
+   "matches_coding": true,
+   "caveat": "Whether the management API adds a row count is not visible in the client; treated as assumed."}
+ ]
+}

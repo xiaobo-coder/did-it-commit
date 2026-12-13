@@ -20,8 +20,51 @@ When a question is not decidable from the agent's tools, the checker reports a w
 minimum-cardinality set of candidate fix templates under the modeled assumptions: read-after-write, key echo (a
 replay flag on keyed retries), status by reference, or a documented in-flight bound.
 
-Release v1.0 is the version cited in the paper: it contains the exact configuration inventory, evidence pointers,
-analysis scripts and outputs used for the results in the paper.
+Release v1.0 is the version cited in the paper. It contains the configuration inventory, evidence pointers,
+analysis scripts and outputs, plus the validation experiments of `lint-006/`, the formal checks of `lint-007/` and
+the Lean 4 mechanization in `lean-mech/` (see below).
+
+## What this release includes beyond the original study
+
+All new files are in `lint-006/`, `lint-007/`, `lean-mech/`, `diag/test_indep.py` and `diag/test_opsem.py`; no v1.0 file changed except this README,
+`CITATION.cff` and `MANIFEST.sha256`. The frozen checker and the earlier lints are imported, never modified.
+
+- **Fault injection on three implementations** (`lint-006/pg_fi`, `fs_fi`, `kv_fi`): PostgreSQL 16 behind a
+  wire-level proxy (400 injected calls), a reimplementation of the reference file server's `write_file` path
+  (90 calls) and a Redis queue append (80 calls), each in local containers with `--network none`. All 29 scored
+  cells agree with the checker's predictions.
+- **Independent verifier** (`lint-006/indep.py`, `lint-006/xcheck.py`, tests in `diag/test_indep.py`): two
+  procedures on an observer product that share no code with `diag/checker.py`. No disagreement on 4,948 lint
+  comparisons (814 configuration variants), 10,000 random automata and 2,000 delayed ones.
+- **Property tests** (`lint-006/props.py`): observation refinement, non-monotone probe sets, the confirmability
+  round bound and the delay state bound on random instances; no counterexample.
+- **Scalability** (`lint-006/scale.py`, `scale_tex.py`): verifier size and time on random automata up to 2,000
+  states, the in-flight bound, delays and the probe count.
+- **Source traces** (`lint-006/results/traces-006.json`): file and line evidence for the coded features of
+  `fs.write_file`, `memory.create_entities` and `supabase.execute_sql` (pointers and short phrases only).
+- `lint-006/DESIGN.md` and `DESIGN-B2.md` (pre-declared designs), `FREEZE-SHA256SUMS-*` (code hashes written before
+  each run), `RESULTS.md` (all numbers and deviations), `tex/` (LaTeX tables and paragraphs).
+
+- **Template semantics and compiler correctness** (`lint-007/opsem.py`, `equiv.py`, `run7a.py`, tests in
+  `diag/test_opsem.py`): an operational semantics of one tool call, written without the template code, and its
+  comparison with the compiled automata. Bisimilar and trace equal on all 2,688 configurations and in-flight
+  settings of the template language and on the 814 lint variants; downgrade monotonicity checked on 4,896 pairs.
+  Writing the semantics exposed four unstated restrictions of the templates (see `lint-007/RESULTS.md`).
+- **Fix search and reductions** (`lint-007/run7b.py`): the minimum-cardinality fix search against brute force
+  (111 stored results, 592 downgrade variants, 1,419 random instances), and sanity checks of the set-cover and
+  imperfect-information-game constructions used in the complexity results.
+- **Lean 4 mechanization** (`lean-mech/`, core Lean 4.36.0, no Mathlib): machine-checked proofs of the pairing
+  lemma, the twin-plant verifier test with its exact bounds (bounded form for any automaton, cycle form for finite
+  state sets), observation refinement and non-monotonicity in the probe set (the paper's two-state witness and a
+  four-state instance), and simulation under a label map. No `sorry`, no `native_decide`; only Lean's standard
+  axioms. `lean-mech/README.md` maps each theorem to the paper and lists what is not mechanized.
+
+**Published copies.** `lint-006/DESIGN.md`, `DESIGN-B2.md` and `RESULTS.md` are lightly edited copies: a venue name,
+a local folder path and internal file names were replaced by neutral wording; nothing else changed. The hashes in
+`DESIGN.md.sha256` (`2446cb89...`) and `DESIGN-B2.md.sha256` (`e4502a47...`) are those of the unedited originals
+written before the runs, so they do not match the published copies. The same holds for `lint-007/DESIGN.md`
+(one venue name replaced; `DESIGN.md.sha256`, `31da83bf...`, is the hash of the original). All `FREEZE-SHA256SUMS-*` code hashes match the
+published code. The paper's edit plan for these results is not included.
 
 Everything runs on the Python standard library (tested with Python 3.9.6). No third-party packages, no network.
 
@@ -62,6 +105,11 @@ Everything runs on the Python standard library (tested with Python 3.9.6). No th
 | `paper/generated/` | Output of `numbers.py`, `runtime.py` and `witness.py`: LaTeX macros, table rows, plot data, the checker output of Listing 2 (`witness-workflow.txt`) |
 | `paper/online-resource-1.pdf` | Online Resource 1 of the paper (full contract table, Li comparison, pilot development, secondary pilot tables) |
 | `paper/figures-tables.tex` | Standalone LaTeX source that renders the data-driven tables and the figure |
+| `lint-006/` | Validation experiments: fault injection (`pg_fi/`, `fs_fi/`, `kv_fi/`, predictions in `models6.py`), independent verifier (`indep.py`, `xcheck.py`), property tests (`props.py`), scalability (`scale.py`, `scale_tex.py`), outputs in `results/`, LaTeX in `tex/`, designs, freeze hashes and `RESULTS.md` |
+| `lint-007/` | Formal checks: operational semantics of the templates (`opsem.py`), bisimulation and trace equivalence (`equiv.py`), compiler correctness and downgrade monotonicity (`run7a.py`), fix search and reductions (`run7b.py`), outputs in `results/`, design, code hashes and `RESULTS.md` |
+| `lean-mech/` | Lean 4 mechanization of the diagnosability results: definitions (`DidItCommit/Defs.lean`), verifier and its characterization (`Verifier.lean`), refinement and simulation (`Refinement.lean`), probe-set witnesses (`Witness.lean`), `#print axioms` check (`AxiomsCheck.lean`, output in `axioms-output.txt`), the paper's paragraph and table (`paper-snippet.tex`) |
+| `diag/test_opsem.py` | Tests of the operational semantics against the templates, including relaxed variants that must differ, and of the two reductions |
+| `diag/test_indep.py` | Tests of the independent verifier against the checker, including a deliberately broken variant that must disagree |
 | `MANIFEST.sha256` | SHA-256 of every file in the repository |
 
 ## Reproduce
@@ -122,7 +170,36 @@ cd ..                                                               # back to th
 python3 -I paper/runtime.py
 # optional: output for the first-coding notion.post_page row (an earlier example; not used in the paper)
 python3 -I paper/witness.py && git status --short paper/generated/witness-notion.txt   # no change expected
+
+# 9. Validation experiments (lint-006); formal checks (lint-007): see 10 below
+python3 -I diag/test_indep.py                                         # 4 tests, under 1 s
+# 9a. fault-injection comparisons from the saved logs (byte-identical outputs expected)
+for x in "pg_fi/pg_fi_check.py pg-fi-006.jsonl pg-fi-check-006.json" \
+         "pg_fi/pg_fi_views.py pg-fi-006.jsonl pg-fi-views-006.json" \
+         "fs_fi/fs_fi_check.py fs-fi-006.jsonl fs-fi-check-006.json" \
+         "kv_fi/kv_fi_check.py kv-fi-006.jsonl kv-fi-check-006.json"; do
+  set -- $x; python3 -I lint-006/$1 lint-006/results/$2 /tmp/$3 && cmp /tmp/$3 lint-006/results/$3
+done
+# optional, needs Docker and local postgres:16, python:3.12-slim and redis:6.2-alpine images (nothing is downloaded):
+#   sh lint-006/pg_fi/pg_fi.sh > /tmp/pg.jsonl; sh lint-006/fs_fi/fs_fi.sh > /tmp/fs.jsonl; sh lint-006/kv_fi/kv_fi.sh > /tmp/kv.jsonl
+# 9b. independent cross-check (about 85 s) and property tests (about 20 s); outputs equal the saved ones
+#     except the "seconds" timing fields
+python3 -I lint-006/xcheck.py /tmp/xcheck.json
+python3 -I lint-006/props.py /tmp/props.json
+# 9c. scalability table from the saved measurements (byte-identical); re-measuring takes several minutes
+#     and gives different times
+python3 -I lint-006/scale_tex.py lint-006/results/scale-006.json /tmp/tab-scale.tex && cmp /tmp/tab-scale.tex lint-006/tex/tab-scale.tex
+# python3 -I lint-006/scale.py /tmp/scale.json
+
+# 10. Formal checks (lint-007): template semantics, compiler correctness, monotonicity, fix search
+python3 -I diag/test_opsem.py                                         # 7 tests, under 1 s
+python3 -I lint-007/run7a.py /tmp/l7 && python3 -I lint-007/run7b.py /tmp/l7   # about 7 min; compare with lint-007/results
+
+# 11. Lean 4 mechanization (needs Lean 4.36.0 and Lake, e.g. through elan; no network, no Mathlib)
+cd lean-mech && lake build && lake env lean AxiomsCheck.lean   # about 5 s; compare with axioms-output.txt
 ```
+
+Step 9a uses POSIX `sh`/`bash` word splitting; in zsh run it with `bash -c '...'`.
 
 What each step reproduces:
 

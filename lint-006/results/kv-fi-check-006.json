@@ -1,0 +1,136 @@
+{
+ "server": "Redis server v=6.2.24",
+ "runs": 80,
+ "cells": [
+  {
+   "cell": "unique",
+   "reading": "presence",
+   "observed_separates": true,
+   "committed": [
+    "true"
+   ],
+   "dropped": [
+    "false"
+   ],
+   "read_feature": "strong",
+   "predicted_separates": true,
+   "agree": true
+  },
+  {
+   "cell": "unique",
+   "reading": "count_delta",
+   "observed_separates": true,
+   "committed": [
+    "1"
+   ],
+   "dropped": [
+    "0"
+   ],
+   "read_feature": "strong",
+   "predicted_separates": true,
+   "agree": true
+  },
+  {
+   "cell": "unique",
+   "reading": "retry_reply",
+   "observed_separates": true,
+   "committed": [
+    "[\"a \", \"3\"]"
+   ],
+   "dropped": [
+    "[\"a \", \"2\"]"
+   ],
+   "note": "retry none: re-issuing repeats the effect; the reply (new length) is not a probe in the model",
+   "agree": null
+  },
+  {
+   "cell": "queued",
+   "reading": "presence",
+   "observed_separates": false,
+   "committed": [
+    "true"
+   ],
+   "dropped": [
+    "true"
+   ],
+   "read_feature": "unattr",
+   "predicted_separates": false,
+   "agree": true
+  },
+  {
+   "cell": "queued",
+   "reading": "count_delta",
+   "observed_separates": true,
+   "committed": [
+    "1"
+   ],
+   "dropped": [
+    "0"
+   ],
+   "read_feature": "strong",
+   "predicted_separates": true,
+   "agree": true
+  },
+  {
+   "cell": "queued",
+   "reading": "retry_reply",
+   "observed_separates": true,
+   "committed": [
+    "[\"a m \", \"4\"]"
+   ],
+   "dropped": [
+    "[\"a m \", \"3\"]"
+   ],
+   "note": "retry none: re-issuing repeats the effect; the reply (new length) is not a probe in the model",
+   "agree": null
+  },
+  {
+   "cell": "concurrent",
+   "reading": "presence",
+   "observed_separates": false,
+   "committed": [
+    "true"
+   ],
+   "dropped": [
+    "false",
+    "true"
+   ],
+   "read_feature": "unattr",
+   "predicted_separates": false,
+   "agree": true
+  },
+  {
+   "cell": "concurrent",
+   "reading": "count_delta",
+   "observed_separates": false,
+   "committed": [
+    "1",
+    "2"
+   ],
+   "dropped": [
+    "0",
+    "1"
+   ],
+   "read_feature": "unattr",
+   "predicted_separates": false,
+   "agree": true
+  },
+  {
+   "cell": "concurrent",
+   "reading": "retry_reply",
+   "observed_separates": false,
+   "committed": [
+    "[\"a \", \"3\"]",
+    "[\"a \", \"4\"]"
+   ],
+   "dropped": [
+    "[\"a \", \"2\"]",
+    "[\"a \", \"3\"]"
+   ],
+   "note": "retry none: re-issuing repeats the effect; the reply (new length) is not a probe in the model",
+   "agree": null
+  }
+ ],
+ "scored": 6,
+ "agree": 6
+}

@@ -1,0 +1,376 @@
+{
+ "strict": {
+  "pairs": 4896,
+  "violations": []
+ },
+ "strict_lint": {
+  "pairs": 2405,
+  "violations": []
+ },
+ "liberal": {
+  "Q1-Q4": {
+   "pairs": 4896,
+   "violations": []
+  },
+  "Q1": {
+   "pairs": 4896,
+   "violations": []
+  },
+  "Q2": {
+   "pairs": 4896,
+   "violations": []
+  },
+  "Q3": {
+   "pairs": 4896,
+   "violations": []
+  },
+  "Q4": {
+   "pairs": 4896,
+   "violations": []
+  }
+ },
+ "impact": {
+  "Q1-Q4": {
+   "variants": 666,
+   "all_changed": [
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+prestate",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution+prestate",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+prestate",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates+prestate",
+     false,
+     true
+    ]
+   ],
+   "class_changed": [
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+prestate",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution+prestate",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+prestate",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates+prestate",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ]
+   ],
+   "kobs_changed": 8
+  },
+  "Q1": {
+   "variants": 666,
+   "all_changed": [
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+prestate",
+     false,
+     true
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution+prestate",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+prestate",
+     false,
+     true
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates+prestate",
+     false,
+     true
+    ]
+   ],
+   "class_changed": [
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+prestate",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "cloudflare.r2_bucket_create",
+     "down:freshness+attribution+prestate",
+     {
+      "DROP": true,
+      "HC": false
+     },
+     {
+      "DROP": true,
+      "HC": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+prestate",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ],
+    [
+     "twilio.create_message",
+     "down:freshness+duplicates+prestate",
+     {
+      "DROP": true,
+      "HC": false,
+      "HN": false
+     },
+     {
+      "DROP": true,
+      "HC": true,
+      "HN": true
+     }
+    ]
+   ],
+   "kobs_changed": 8
+  },
+  "Q2": {
+   "variants": 666,
+   "all_changed": [],
+   "class_changed": [],
+   "kobs_changed": 0
+  },
+  "Q3": {
+   "variants": 666,
+   "all_changed": [],
+   "class_changed": [],
+   "kobs_changed": 0
+  },
+  "Q4": {
+   "variants": 666,
+   "all_changed": [],
+   "class_changed": [],
+   "kobs_changed": 0
+  }
+ },
+ "seconds": {
+  "strict": 153.1,
+  "liberal_and_impact": 170.5
+ }
+}

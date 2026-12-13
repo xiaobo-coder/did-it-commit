@@ -1,0 +1,6 @@
+name = "DidItCommit"
+version = "1.0.0"
+defaultTargets = ["DidItCommit"]
+
+[[lean_lib]]
+name = "DidItCommit"

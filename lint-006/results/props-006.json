@@ -1,0 +1,187 @@
+{
+ "i_refinement": {
+  "split": {
+   "base_diagnosable_with_fault": 312,
+   "claim_violations": [],
+   "k_decreased": 46,
+   "kobs_increased": 0,
+   "kobs_gt_k": 0,
+   "indep_disagreements": 0
+  },
+  "split+reveal": {
+   "base_diagnosable_with_fault": 312,
+   "claim_violations": [],
+   "k_decreased": 62,
+   "kobs_increased": 1,
+   "kobs_gt_k": 0,
+   "indep_disagreements": 0
+  }
+ },
+ "ii_probe_monotonicity": {
+  "breaks_when_added": 1169,
+  "fixes_when_added": 485,
+  "instances": 10779,
+  "indep_disagreements": 0,
+  "breaks_when_added_fault_reachable": 257,
+  "smallest_break_witness_any": {
+   "i": 772,
+   "states": 2,
+   "transitions": 2,
+   "S": [],
+   "S_prime": [
+    "p"
+   ],
+   "automaton": {
+    "init": "0",
+    "edges": [
+     [
+      "0",
+      "e0",
+      "1",
+      "p",
+      null
+     ],
+     [
+      "1",
+      "e1",
+      "1",
+      null,
+      "F"
+     ]
+    ]
+   },
+   "witness_in_S_prime": {
+    "faulty_trace": [
+     "e0",
+     "e1",
+     "e1"
+    ],
+    "normal_trace": [
+     "e0"
+    ],
+    "shared_observation": [
+     "p"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "e1"
+     ],
+     "normal_trace": [],
+     "shared_observation": []
+    }
+   },
+   "k_in_S": 0
+  },
+  "smallest_break_witness_fault_reachable": {
+   "i": 1264,
+   "states": 2,
+   "transitions": 4,
+   "S": [],
+   "S_prime": [
+    "q"
+   ],
+   "automaton": {
+    "init": "0",
+    "edges": [
+     [
+      "0",
+      "e0",
+      "1",
+      "b",
+      null
+     ],
+     [
+      "0",
+      "e1",
+      "0",
+      "q",
+      null
+     ],
+     [
+      "1",
+      "e2",
+      "0",
+      null,
+      "F"
+     ],
+     [
+      "1",
+      "e3",
+      "1",
+      "q",
+      null
+     ]
+    ]
+   },
+   "witness_in_S_prime": {
+    "faulty_trace": [
+     "e0",
+     "e2",
+     "e1"
+    ],
+    "normal_trace": [
+     "e0",
+     "e3"
+    ],
+    "shared_observation": [
+     "b",
+     "q"
+    ],
+    "cycle": {
+     "faulty_trace": [
+      "e1"
+     ],
+     "normal_trace": [
+      "e3"
+     ],
+     "shared_observation": [
+      "q"
+     ]
+    }
+   },
+   "k_in_S": 1
+  }
+ },
+ "iii_confirmability": {
+  "instances": 10000,
+  "rounds_gt_N": [],
+  "least_ne_minimax": [],
+  "verdict_ne_finalstate": [],
+  "ncalls_ne_finalstate": [],
+  "confirmable": 6469,
+  "max_N": 41,
+  "max_rounds": 5,
+  "max_ncalls": 5,
+  "rounds_gt_N_count": 0,
+  "least_ne_minimax_count": 0,
+  "verdict_ne_finalstate_count": 0,
+  "ncalls_ne_finalstate_count": 0
+ },
+ "iv_delay_bound": {
+  "cases": 59364,
+  "bound_violations": [],
+  "max_ratio": 1.0,
+  "obs_not_counted_nor_delivery": 0,
+  "indep_state_count_differs": 0,
+  "bound_violations_count": 0
+ },
+ "posthoc_i_refinement_biased_generator": {
+  "split": {
+   "base_diagnosable_with_fault": 568,
+   "claim_violations": [],
+   "k_decreased": 68,
+   "kobs_increased": 0,
+   "kobs_gt_k": 0,
+   "indep_disagreements": 0
+  },
+  "split+reveal": {
+   "base_diagnosable_with_fault": 568,
+   "claim_violations": [],
+   "k_decreased": 92,
+   "kobs_increased": 1,
+   "kobs_gt_k": 0,
+   "indep_disagreements": 0
+  }
+ },
+ "seconds": 20.6
+}

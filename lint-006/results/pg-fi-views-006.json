@@ -1,0 +1,190 @@
+[
+ {
+  "cell": "P1_insert_key",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": true,
+  "implied_retry_feature": "echo",
+  "retry_replies": [
+   "{\"affected_rows\": 1}",
+   "{\"error\": \"23505\"}"
+  ],
+  "model_with_implied_feature_separates": true,
+  "agree": true
+ },
+ {
+  "cell": "P1_insert_key",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": true,
+  "implied_retry_feature": "echo",
+  "retry_replies": [
+   "{\"error\": \"23505\"}",
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": true,
+  "agree": true
+ },
+ {
+  "cell": "P2_insert_nothing",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": true,
+  "implied_retry_feature": "echo",
+  "retry_replies": [
+   "{\"affected_rows\": 0}",
+   "{\"affected_rows\": 1}"
+  ],
+  "model_with_implied_feature_separates": true,
+  "agree": true
+ },
+ {
+  "cell": "P2_insert_nothing",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"affected_rows\": 1}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "other",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"affected_rows\": 1}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "other",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "same",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"affected_rows\": 1}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P3_upsert",
+  "pre": "same",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ },
+ {
+  "cell": "P4_increment",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "none (repeats the effect)",
+  "retry_replies": [
+   "{\"affected_rows\": 1}"
+  ]
+ },
+ {
+  "cell": "P4_increment",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "none (repeats the effect)",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ]
+ },
+ {
+  "cell": "P5_increment_solo",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "none (repeats the effect)",
+  "retry_replies": [
+   "{\"affected_rows\": 1}"
+  ]
+ },
+ {
+  "cell": "P5_increment_solo",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "none (repeats the effect)",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ]
+ },
+ {
+  "cell": "P6_increment_keyed",
+  "pre": "absent",
+  "view": "affected_rows (sqlite.write_query)",
+  "retry_reply_separates": true,
+  "implied_retry_feature": "echo",
+  "retry_replies": [
+   "{\"affected_rows\": 0}",
+   "{\"affected_rows\": 1}"
+  ],
+  "model_with_implied_feature_separates": true,
+  "agree": true
+ },
+ {
+  "cell": "P6_increment_keyed",
+  "pre": "absent",
+  "view": "rows_only (supabase.execute_sql)",
+  "retry_reply_separates": false,
+  "implied_retry_feature": "silent",
+  "retry_replies": [
+   "{\"rows\": []}"
+  ],
+  "model_with_implied_feature_separates": false,
+  "agree": true
+ }
+]
